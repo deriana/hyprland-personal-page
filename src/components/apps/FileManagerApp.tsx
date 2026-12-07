@@ -183,7 +183,7 @@ export const FileManagerApp: React.FC<FileManagerAppProps> = ({
         {/* File Grid / List */}
         <div className="flex-1 p-3 overflow-y-auto hypr-scroll">
           {viewMode === 'grid' ? (
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2.5">
               {items.map((item) => {
                 const isSelected = selectedFile?.name === item.name;
                 return (

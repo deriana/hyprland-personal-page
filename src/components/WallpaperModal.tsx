@@ -47,7 +47,7 @@ export const WallpaperModal: React.FC<WallpaperModalProps> = ({
         );
         onClose();
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Gagal memuat URL gambar');
+        setError(err instanceof Error ? err.message : 'Failed to load image URL');
       } finally {
         setApplyingId(null);
       }
@@ -60,14 +60,14 @@ export const WallpaperModal: React.FC<WallpaperModalProps> = ({
       const res = await fetch(`/api/booru-search?q=${encodeURIComponent(qParam)}`);
       const data = await res.json();
       if (!res.ok || data.error) {
-        throw new Error(data.error || 'Gagal mencari wallpaper');
+        throw new Error(data.error || 'Failed to search wallpapers');
       }
       setResults(data.results || []);
       if (!data.results || data.results.length === 0) {
-        setError('Tidak ada hasil. Coba tag lain atau klik Shuffle untuk random.');
+        setError('No results found. Try another tag or click Shuffle for random.');
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Gagal menghubungi Safebooru');
+      setError(err instanceof Error ? err.message : 'Failed to reach Safebooru');
     } finally {
       setLoading(false);
     }
@@ -96,7 +96,7 @@ export const WallpaperModal: React.FC<WallpaperModalProps> = ({
       await onSelectWallpaper(proxiedUrl, shortTag);
       onClose();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Gagal menerapkan wallpaper');
+      setError(err instanceof Error ? err.message : 'Failed to apply wallpaper');
     } finally {
       setApplyingId(null);
     }
@@ -133,7 +133,7 @@ export const WallpaperModal: React.FC<WallpaperModalProps> = ({
                   onClose();
                 }}
                 className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold hover:bg-white/10 transition cursor-pointer"
-                title="Kembali ke wallpaper bawaan"
+                title="Reset to default wallpaper"
               >
                 <RotateCcw className="w-3 h-3" />
                 <span>Default</span>
@@ -164,7 +164,7 @@ export const WallpaperModal: React.FC<WallpaperModalProps> = ({
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Cari tag (contoh: scenery, genshin_impact, forest) atau paste URL gambar..."
+                placeholder="Search Safebooru tags (e.g. forest, night_sky) or paste an image URL..."
                 className="w-full bg-transparent outline-none text-xs placeholder:opacity-55"
                 autoFocus
               />
@@ -178,7 +178,7 @@ export const WallpaperModal: React.FC<WallpaperModalProps> = ({
                 color: theme.swatches[0],
               }}
             >
-              {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : 'Cari'}
+              {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : 'Search'}
             </button>
             <button
               type="button"
@@ -210,7 +210,7 @@ export const WallpaperModal: React.FC<WallpaperModalProps> = ({
           {loading ? (
             <div className="flex items-center justify-center py-12 gap-2 text-xs opacity-75">
               <Loader2 className="w-4 h-4 animate-spin" />
-              <span>Mengambil wallpaper random dari Safebooru...</span>
+              <span>Fetching random wallpapers from Safebooru...</span>
             </div>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">

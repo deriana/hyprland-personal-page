@@ -99,6 +99,8 @@ export function App() {
   const [isMuted, setIsMuted] = useState<boolean>(() =>
     readStorage<boolean>(STORAGE_KEYS.isMuted, false)
   );
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
   const [musicModalOpen, setMusicModalOpen] = useState(false);
   const [wallpaperModalOpen, setWallpaperModalOpen] = useState(false);
   const [customWallpaperUrl, setCustomWallpaperUrl] = useState<string | null>(() =>
@@ -243,8 +245,50 @@ export function App() {
   const handleSelectTrack = useCallback((track: MusicTrack) => {
     setAutoplayOnLoad(true);
     setCurrentTrack(track);
+    setCurrentTime(0);
+    setDuration(0);
     setIsPlaying(true);
   }, []);
+
+  const handleSeek = useCallback(
+    (seconds: number) => {
+      const clamped = Math.max(0, seconds);
+      setCurrentTime(clamped);
+      sendYtCommand('seekTo', [clamped, true]);
+    },
+    [sendYtCommand]
+  );
+
+  // Listen to YouTube IFrame API infoDelivery events (currentTime & duration)
+  useEffect(() => {
+    const onMessage = (e: MessageEvent) => {
+      if (typeof e.origin !== 'string' || !e.origin.includes('youtube.com')) return;
+      try {
+        const data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
+        if (data?.event === 'infoDelivery' && data.info) {
+          if (typeof data.info.currentTime === 'number') {
+            setCurrentTime(data.info.currentTime);
+          }
+          if (typeof data.info.duration === 'number' && data.info.duration > 0) {
+            setDuration(data.info.duration);
+          }
+        }
+      } catch {
+        // ignore non-JSON messages
+      }
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, []);
+
+  // Smooth local 1s tick fallback while playing
+  useEffect(() => {
+    if (!isPlaying || !currentTrack) return;
+    const t = setInterval(() => {
+      setCurrentTime((prev) => (duration > 0 ? Math.min(duration, prev + 1) : prev + 1));
+    }, 1000);
+    return () => clearInterval(t);
+  }, [isPlaying, currentTrack, duration]);
 
   const handleSelectTheme = useCallback((next: ThemePalette) => {
     setThemeHistory((prev) =>
@@ -275,7 +319,7 @@ export function App() {
     try {
       const extracted = await extractPaletteFromImage(src, theme, 'Wallpaper Sync');
       handleSelectTheme(extracted);
-      setFlashMsg('Palette disesuaikan dengan wallpaper');
+      setFlashMsg('Palette synced with active wallpaper');
       setTimeout(() => setFlashMsg(null), 1800);
     } catch {
       // ignore
@@ -301,7 +345,7 @@ export function App() {
     setShowWidgets(true);
     setActiveWorkspace(1);
     setWindows(getDefaultWindows());
-    setFlashMsg('Session berhasil di-reset ke default');
+    setFlashMsg('Session reset to default');
     setTimeout(() => setFlashMsg(null), 2200);
   }, [getDefaultWindows]);
 
@@ -527,7 +571,9 @@ export function App() {
           {win.appId === 'about' && (
             <AboutApp theme={theme} onOpenApp={openApp} />
           )}
-          {win.appId === 'projects' && <ProjectsApp theme={theme} />}
+          {win.appId === 'projects' && (
+            <ProjectsApp theme={theme} isMaximized={win.isMaximized} />
+          )}
           {win.appId === 'resume' && <ResumeApp theme={theme} />}
           {win.appId === 'contact' && <ContactApp theme={theme} />}
         </HyprWindow>
@@ -598,6 +644,9 @@ export function App() {
         theme={theme}
         currentTrack={currentTrack}
         isPlaying={isPlaying}
+        currentTime={currentTime}
+        duration={duration}
+        onSeek={handleSeek}
         volume={volume}
         isMuted={isMuted}
         onVolumeChange={handleVolumeChange}
@@ -623,6 +672,10 @@ export function App() {
           title={currentTrack.title}
           allow="autoplay; encrypted-media"
           onLoad={() => {
+            ytIframeRef.current?.contentWindow?.postMessage(
+              JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }),
+              '*'
+            );
             sendYtCommand('setVolume', [volume]);
             if (isMuted) sendYtCommand('mute');
           }}

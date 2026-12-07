@@ -11,6 +11,7 @@ export interface ProjectItem {
   metrics: string;
   repoUrl: string;
   liveUrl: string;
+  banner: string;
 }
 
 export interface ExperienceItem {
@@ -46,7 +47,7 @@ export const PROFILE = {
   distro: 'CachyOS Linux',
   kernel: '6.12.4-cachyos',
   availability: 'Open for Senior / Staff Roles & Consulting',
-  bio: 'Saya membangun aplikasi web berkinerja tinggi, arsitektur backend yang tangguh, serta antarmuka interaktif dengan sentuhan estetika Linux desktop rice. Fokus pada TypeScript, React, Rust, Go, dan infrastruktur cloud-native.',
+  bio: 'I build high-performance web applications, resilient backend architectures, and interactive interfaces inspired by Linux desktop ricing. Focused on TypeScript, React, Rust, Go, and cloud-native infrastructure.',
   todayProgress: 72,
 };
 
@@ -60,15 +61,16 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Featured',
     stack: ['React 19', 'TypeScript', 'Tailwind CSS', 'CSS Variables'],
     summary:
-      'Simulasi desktop environment Wayland/Hyprland di browser lengkap dengan tiling & floating window manager, terminal interaktif, file manager, dan live palette switcher.',
+      'Browser-based Wayland/Hyprland desktop environment simulation featuring a tiling & floating window manager, interactive terminal, file manager, and live palette switcher.',
     highlights: [
-      'Multi-workspace (1–5) dengan perpindahan jendela instan',
-      'Terminal interaktif mendukung perintah UNIX & portfolio CLI',
-      'Dynamic 5-swatch theme engine yang mengubah seluruh shell secara real-time',
+      'Multi-workspace (1–5) with instant window switching',
+      'Interactive terminal supporting UNIX commands & portfolio CLI',
+      'Dynamic 5-swatch theme engine updating the entire shell in real time',
     ],
     metrics: '60 FPS • < 120KB gzipped',
     repoUrl: 'https://github.com/deryana-dev/hyprshell-webos',
     liveUrl: 'https://deryana.dev',
+    banner: '/projects/hyprshell.svg',
   },
   {
     id: 'orbiteam-sync',
@@ -79,15 +81,16 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Production',
     stack: ['Go', 'Keycloak', 'PostgreSQL', 'Redis', 'Docker'],
     summary:
-      'Platform orkestrasi sinkronisasi akun, RBAC, dan audit trail lintas puluhan microservice pemerintahan dengan zero-downtime migration.',
+      'Account synchronization, RBAC, and audit trail orchestration platform across dozens of enterprise microservices with zero-downtime migration.',
     highlights: [
-      'Menangani 250k+ event sinkronisasi harian dengan idempotency key',
+      'Handles 250k+ daily sync events with idempotency keys',
       'Automated circuit-breaker & dead-letter queue retry worker',
-      'Mengurangi waktu provisioning user baru hingga 84%',
+      'Reduced new user provisioning time by 84%',
     ],
     metrics: '99.98% Uptime • 18ms p95',
     repoUrl: 'https://github.com/deryana-dev/orbiteam-sync',
     liveUrl: 'https://orbiteam.deryana.dev',
+    banner: '/projects/orbiteam.svg',
   },
   {
     id: 'cachypulse-ebpf',
@@ -98,15 +101,16 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Open Source',
     stack: ['Rust', 'eBPF', 'Ratatui', 'Tokio', 'Prometheus'],
     summary:
-      'Agen telemetri kernel-level super ringan untuk memantau CPU, memory pressure, I/O latency, dan socket throughput langsung dari terminal TUI.',
+      'Ultra-lightweight kernel-level telemetry agent for monitoring CPU, memory pressure, I/O latency, and socket throughput directly from a terminal TUI.',
     highlights: [
-      'Overhead CPU di bawah 0.4% pada beban produksi tinggi',
-      'Ekspor metrik native ke OpenTelemetry & Prometheus',
-      'TUI interaktif terinspirasi dari btop dan Hyprland widgets',
+      'CPU overhead under 0.4% at high production load',
+      'Native metric export to OpenTelemetry & Prometheus',
+      'Interactive TUI inspired by btop and Hyprland widgets',
     ],
     metrics: '1.4k ★ GitHub • 8MB RAM',
     repoUrl: 'https://github.com/deryana-dev/cachypulse',
     liveUrl: 'https://crates.io/crates/cachypulse',
+    banner: '/projects/cachypulse.svg',
   },
   {
     id: 'kopicloud-pos',
@@ -117,15 +121,16 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Production',
     stack: ['Next.js', 'IndexedDB', 'Node.js', 'Prisma', 'WebSocket'],
     summary:
-      'Sistem kasir modern untuk jaringan kedai kopi dengan sinkronisasi otomatis saat koneksi kembali, cetak struk thermal WebUSB, dan analitik real-time.',
+      'Modern point-of-sale system for coffee shop chains with automatic offline-to-online sync, WebUSB thermal receipt printing, and real-time analytics.',
     highlights: [
-      'Tetap berjalan 100% saat internet terputus menggunakan CRDT sync',
-      'Digunakan oleh 45+ outlet aktif di Jabodetabek',
-      'Dashboard owner real-time dengan prediksi stok bahan baku',
+      'Runs 100% offline during network outages using CRDT sync',
+      'Deployed across 45+ active outlets in Greater Jakarta',
+      'Real-time owner dashboard with inventory forecasting',
     ],
     metrics: '45+ Outlets • 12k tx/day',
     repoUrl: 'https://github.com/deryana-dev/kopicloud-pos',
     liveUrl: 'https://kopicloud.id',
+    banner: '/projects/kopicloud.svg',
   },
   {
     id: 'neuralnotes-cli',
@@ -136,15 +141,16 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Open Source',
     stack: ['TypeScript', 'SQLite', 'Vector Search', 'Neovim'],
     summary:
-      'Alat pencatat berbasis markdown untuk developer yang mengindeks ribuan catatan secara lokal dengan pencarian semantik instan.',
+      'Markdown-based developer note-taking tool that indexes thousands of local notes with instant semantic search.',
     highlights: [
-      'Integrasi langsung dengan Telescope.nvim dan fzf',
-      'Enkripsi end-to-end opsional untuk catatan sensitif',
-      'Pencarian sub-20ms untuk 10.000+ file markdown',
+      'Direct integration with Telescope.nvim and fzf',
+      'Optional end-to-end encryption for sensitive notes',
+      'Sub-20ms search across 10,000+ markdown files',
     ],
     metrics: '820 ★ GitHub • Zero Cloud Lock-in',
     repoUrl: 'https://github.com/deryana-dev/neuralnotes',
     liveUrl: 'https://npmjs.com/package/neuralnotes',
+    banner: '/projects/neuralnotes.svg',
   },
 ];
 
@@ -152,14 +158,14 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     role: 'Senior Full-Stack & Platform Engineer',
     company: 'Nusantara Digital Labs',
-    period: '2024 — Sekarang',
+    period: '2024 — Present',
     location: 'Jakarta (Hybrid)',
     summary:
-      'Memimpin arsitektur frontend & microservice untuk sistem enterprise berskala nasional.',
+      'Leading frontend & microservice architecture for national-scale enterprise systems.',
     achievements: [
-      'Merancang design system React + TypeScript yang mempercepat rilis fitur 2.3x.',
-      'Mengoptimalkan query PostgreSQL & caching Redis sehingga latency turun 62%.',
-      'Membangun pipeline CI/CD terotomasi dengan SonarQube & container security scan.',
+      'Designed a React + TypeScript design system that accelerated feature delivery by 2.3x.',
+      'Optimized PostgreSQL queries & Redis caching, cutting latency by 62%.',
+      'Built automated CI/CD pipelines with SonarQube & container security scanning.',
     ],
   },
   {
@@ -168,10 +174,10 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: '2022 — 2024',
     location: 'Remote',
     summary:
-      'Mengelola infrastruktur Kubernetes, layanan Go, dan integrasi SSO Keycloak.',
+      'Managed Kubernetes infrastructure, Go services, and Keycloak SSO integrations.',
     achievements: [
-      'Migrasi monolith ke arsitektur microservice berbasis Go & gRPC.',
-      'Meningkatkan reliabilitas deployment dengan canary release dan Prometheus alerting.',
+      'Migrated monolith to Go & gRPC microservice architecture.',
+      'Improved deployment reliability using canary releases and Prometheus alerting.',
     ],
   },
   {
@@ -180,10 +186,10 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: '2020 — 2022',
     location: 'Bandung',
     summary:
-      'Membangun antarmuka web interaktif, animasi mikro, dan dashboard analitik.',
+      'Built interactive web interfaces, micro-animations, and analytics dashboards.',
     achievements: [
-      'Mengembangkan 15+ proyek web klien dengan skor Lighthouse Performance 95+.',
-      'Memperkenalkan standar aksesibilitas dan pengujian komponen otomatis.',
+      'Delivered 15+ client web projects with 95+ Lighthouse Performance scores.',
+      'Introduced accessibility standards and automated component testing.',
     ],
   },
 ];
@@ -240,7 +246,7 @@ export const VIRTUAL_FS: VfsNode = {
       size: '2.4 KB',
       modified: 'Dec 07 13:10',
       openApp: 'about',
-      content: `# Deryana Pratama (@deryana.dev)\n\nRole     : Full-Stack & Systems Engineer\nLocation : Jakarta, Indonesia (WIB / UTC+7)\nOS       : CachyOS Linux (x86_64) • Hyprland 0.45\n\n## Ringkasan\nSaya adalah engineer yang menggabungkan ketajaman arsitektur backend\ndengan estetika antarmuka frontend yang presisi. Terbiasa bekerja dengan\nTypeScript, React, Go, Rust, PostgreSQL, serta ekosistem Linux/Wayland.\n\n## Prinsip Kerja\n- Clean, maintainable, and observable systems\n- Sub-100ms user interaction feel\n- Keyboard-first productivity`,
+      content: `# Deryana Pratama (@deryana.dev)\n\nRole     : Full-Stack & Systems Engineer\nLocation : Jakarta, Indonesia (WIB / UTC+7)\nOS       : CachyOS Linux (x86_64) • Hyprland 0.45\n\n## Summary\nI am an engineer combining backend architecture precision with clean\nfrontend craft. Experienced with TypeScript, React, Go, Rust, PostgreSQL,\nand the Linux/Wayland ecosystem.\n\n## Core Principles\n- Clean, maintainable, and observable systems\n- Sub-100ms user interaction feel\n- Keyboard-first productivity`,
     },
     {
       name: 'Resume.pdf',
@@ -249,7 +255,7 @@ export const VIRTUAL_FS: VfsNode = {
       modified: 'Dec 05 09:20',
       openApp: 'resume',
       content:
-        'Curriculum Vitae — Deryana Pratama (2020–2026). Klik dua kali atau jalankan `open resume` untuk melihat pratinjau lengkap.',
+        'Curriculum Vitae — Deryana Pratama (2020–2026). Double-click or run `open resume` for the full preview.',
     },
     {
       name: 'Projects',
@@ -363,7 +369,7 @@ export const VIRTUAL_FS: VfsNode = {
       size: '512 B',
       modified: 'Dec 07 13:00',
       openApp: 'contact',
-      content: `Email    : hello@deryana.dev\nGitHub   : https://github.com/deryana-dev\nLinkedIn : https://linkedin.com/in/deryana-dev\nLocation : Jakarta, Indonesia\n\nSilakan buka aplikasi Contact atau ketik 'open contact' di terminal untuk mengirim pesan langsung.`,
+      content: `Email    : hello@deryana.dev\nGitHub   : https://github.com/deryana-dev\nLinkedIn : https://linkedin.com/in/deryana-dev\nLocation : Jakarta, Indonesia\n\nOpen the Contact app or type 'open contact' in the terminal to send a message directly.`,
     },
   ],
 };

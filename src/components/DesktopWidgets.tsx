@@ -372,7 +372,7 @@ export const DesktopWidgets: React.FC<DesktopWidgetsProps> = ({
                     setEditingUptime(true);
                   }
                 }}
-                title="Klik untuk atur Uptime (kosongkan untuk live)"
+                title="Click to customize Uptime (leave empty for live)"
                 className="rounded-xl py-1 px-1 transition-colors cursor-pointer"
                 style={{
                   backgroundColor: 'var(--card-muted)',
@@ -578,8 +578,8 @@ export const DesktopWidgets: React.FC<DesktopWidgetsProps> = ({
                 }}
                 title={
                   tab === 'Wallpaper'
-                    ? 'Sesuaikan warna palette dengan wallpaper aktif'
-                    : 'Acak palette tema'
+                    ? 'Sync palette colors with active wallpaper'
+                    : 'Shuffle theme palette'
                 }
                 className="py-1 rounded-full transition cursor-pointer"
                 style={
@@ -701,7 +701,7 @@ export const DesktopWidgets: React.FC<DesktopWidgetsProps> = ({
                   )}
                 </div>
                 <span className="text-[10px] font-bold mt-1">
-                  {weather ? `↑ ${weather.high}° ↓ ${weather.low}°` : 'Izin Lokasi'}
+                  {weather ? `↑ ${weather.high}° ↓ ${weather.low}°` : 'Location'}
                 </span>
               </div>
             </div>
@@ -709,22 +709,22 @@ export const DesktopWidgets: React.FC<DesktopWidgetsProps> = ({
               <button
                 onClick={requestLocationWeather}
                 className="flex items-center gap-1 truncate hover:underline cursor-pointer text-left"
-                title="Klik untuk update cuaca sesuai lokasi Anda"
+                title="Click to update weather for your location"
               >
                 <MapPin className="w-3 h-3 shrink-0" />
                 <span className="truncate">
                   {weather
                     ? weather.city
                     : weatherStatus === 'denied'
-                      ? 'Izin lokasi ditolak'
-                      : 'Aktifkan lokasi'}
+                      ? 'Location denied'
+                      : 'Enable location'}
                 </span>
               </button>
               <button
                 onClick={requestLocationWeather}
                 disabled={weatherLoading}
                 className="p-0.5 rounded hover:bg-black/10 transition cursor-pointer shrink-0"
-                title="Refresh cuaca"
+                title="Refresh weather"
               >
                 <RefreshCw className={`w-3 h-3 opacity-80 ${weatherLoading ? 'animate-spin' : ''}`} />
               </button>

@@ -16,12 +16,35 @@ interface MusicModalProps {
   theme: ThemePalette;
   currentTrack: MusicTrack | null;
   isPlaying: boolean;
+  currentTime: number;
+  duration: number;
+  onSeek: (seconds: number) => void;
   volume: number;
   isMuted: boolean;
   onVolumeChange: (vol: number) => void;
   onToggleMute: () => void;
   onSelectTrack: (track: MusicTrack) => void;
   onTogglePlay: () => void;
+}
+
+function formatSeconds(sec: number): string {
+  const s = Math.max(0, Math.floor(sec));
+  const hrs = Math.floor(s / 3600);
+  const mins = Math.floor((s % 3600) / 60);
+  const rem = s % 60;
+  if (hrs > 0) {
+    return `${hrs}:${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+  }
+  return `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+}
+
+function parseDurationText(text?: string): number {
+  if (!text) return 0;
+  const parts = text.split(':').map(Number);
+  if (parts.some(Number.isNaN)) return 0;
+  if (parts.length === 2) return parts[0] * 60 + parts[1];
+  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  return 0;
 }
 
 function extractYouTubeId(input: string): string | null {
@@ -40,6 +63,9 @@ export const MusicModal: React.FC<MusicModalProps> = ({
   theme,
   currentTrack,
   isPlaying,
+  currentTime,
+  duration,
+  onSeek,
   volume,
   isMuted,
   onVolumeChange,
@@ -93,17 +119,17 @@ export const MusicModal: React.FC<MusicModalProps> = ({
       const res = await fetch(`/api/yt-search?q=${encodeURIComponent(trimmed)}`);
       const data = await res.json();
       if (!res.ok || data.error) {
-        throw new Error(data.error || 'Gagal mengambil hasil dari YouTube');
+        throw new Error(data.error || 'Failed to fetch results from YouTube');
       }
       setResults(data.results || []);
       if (!data.results || data.results.length === 0) {
-        setError('Tidak ada hasil ditemukan. Coba kata kunci lain atau paste link YouTube.');
+        setError('No results found. Try another keyword or paste a YouTube link.');
       }
     } catch (err) {
       setError(
         err instanceof Error
-          ? `${err.message} (atau paste link YouTube langsung)`
-          : 'Gagal mencari di YouTube'
+          ? `${err.message} (or paste a YouTube link directly)`
+          : 'Failed to search YouTube'
       );
     } finally {
       setLoading(false);
@@ -150,82 +176,109 @@ export const MusicModal: React.FC<MusicModalProps> = ({
           </button>
         </div>
 
-        {/* Now Playing Bar */}
+        {/* Now Playing Bar + Timeline Scrubber */}
         <div
-          className="px-4 py-2.5 flex items-center justify-between gap-3 border-b"
+          className="px-4 py-2.5 border-b space-y-2"
           style={{
             backgroundColor: `color-mix(in srgb, ${theme.swatches[1]} 65%, transparent)`,
             borderColor: `color-mix(in srgb, ${theme.swatches[3]} 20%, transparent)`,
           }}
         >
-          <div className="flex items-center gap-2.5 min-w-0">
-            {currentTrack?.thumbnail ? (
-              <img
-                src={currentTrack.thumbnail}
-                alt={currentTrack.title}
-                className="w-10 h-10 rounded-lg object-cover shrink-0 border"
-                style={{ borderColor: theme.swatches[3] }}
-              />
-            ) : (
-              <div
-                className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0"
-                style={{ backgroundColor: theme.swatches[2] }}
-              >
-                <Music className="w-4 h-4" style={{ color: theme.swatches[4] }} />
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 min-w-0">
+              {currentTrack?.thumbnail ? (
+                <img
+                  src={currentTrack.thumbnail}
+                  alt={currentTrack.title}
+                  className="w-10 h-10 rounded-lg object-cover shrink-0 border"
+                  style={{ borderColor: theme.swatches[3] }}
+                />
+              ) : (
+                <div
+                  className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0"
+                  style={{ backgroundColor: theme.swatches[2] }}
+                >
+                  <Music className="w-4 h-4" style={{ color: theme.swatches[4] }} />
+                </div>
+              )}
+              <div className="min-w-0">
+                <p className="text-xs font-bold truncate">
+                  {currentTrack ? currentTrack.title : 'No music playing'}
+                </p>
+                <p className="text-[11px] opacity-75 truncate">
+                  {currentTrack ? currentTrack.author : 'Search a track or paste a YouTube URL'}
+                </p>
               </div>
-            )}
-            <div className="min-w-0">
-              <p className="text-xs font-bold truncate">
-                {currentTrack ? currentTrack.title : 'Belum ada musik diputar'}
-              </p>
-              <p className="text-[11px] opacity-75 truncate">
-                {currentTrack ? currentTrack.author : 'Cari lagu atau paste URL YouTube'}
-              </p>
             </div>
-          </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5">
+            <div className="flex items-center gap-2 shrink-0">
+              <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5">
+                <button
+                  onClick={onToggleMute}
+                  className="p-0.5 rounded-full hover:bg-white/10 transition cursor-pointer"
+                  title={isMuted ? 'Unmute' : 'Mute'}
+                >
+                  {isMuted || volume === 0 ? (
+                    <VolumeX className="w-3.5 h-3.5 opacity-75" />
+                  ) : volume < 50 ? (
+                    <Volume1 className="w-3.5 h-3.5" style={{ color: theme.swatches[3] }} />
+                  ) : (
+                    <Volume2 className="w-3.5 h-3.5" style={{ color: theme.swatches[3] }} />
+                  )}
+                </button>
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  value={isMuted ? 0 : volume}
+                  onChange={(e) => onVolumeChange(Number(e.target.value))}
+                  className="w-16 h-1 rounded-full cursor-pointer accent-current"
+                  style={{ color: theme.swatches[3] }}
+                />
+                <span className="text-[10px] font-mono-code w-7 text-right opacity-80">
+                  {isMuted ? 0 : volume}%
+                </span>
+              </div>
+
               <button
-                onClick={onToggleMute}
-                className="p-0.5 rounded-full hover:bg-white/10 transition cursor-pointer"
-                title={isMuted ? 'Unmute' : 'Mute'}
+                onClick={onTogglePlay}
+                disabled={!currentTrack}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold shrink-0 transition hover:brightness-110 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
+                style={{
+                  backgroundColor: theme.swatches[3],
+                  color: theme.swatches[0],
+                }}
               >
-                {isMuted || volume === 0 ? (
-                  <VolumeX className="w-3.5 h-3.5 opacity-75" />
-                ) : volume < 50 ? (
-                  <Volume1 className="w-3.5 h-3.5" style={{ color: theme.swatches[3] }} />
-                ) : (
-                  <Volume2 className="w-3.5 h-3.5" style={{ color: theme.swatches[3] }} />
-                )}
+                {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                <span>{isPlaying ? 'Pause' : 'Play'}</span>
               </button>
-              <input
-                type="range"
-                min={0}
-                max={100}
-                value={isMuted ? 0 : volume}
-                onChange={(e) => onVolumeChange(Number(e.target.value))}
-                className="w-16 h-1 rounded-full cursor-pointer accent-current"
-                style={{ color: theme.swatches[3] }}
-              />
-              <span className="text-[10px] font-mono-code w-7 text-right opacity-80">
-                {isMuted ? 0 : volume}%
-              </span>
             </div>
-
-            <button
-              onClick={onTogglePlay}
-              disabled={!currentTrack}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold shrink-0 transition hover:brightness-110 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
-              style={{
-                backgroundColor: theme.swatches[3],
-                color: theme.swatches[0],
-              }}
-            >
-              {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-              <span>{isPlaying ? 'Pause' : 'Play'}</span>
-            </button>
           </div>
+
+          {currentTrack && (() => {
+            const totalDuration = duration > 0 ? duration : parseDurationText(currentTrack.duration) || 240;
+            const clampedCurrent = Math.min(totalDuration, Math.max(0, currentTime));
+            return (
+              <div className="flex items-center gap-2.5">
+                <span className="text-[10px] font-mono-code opacity-80 w-10 shrink-0">
+                  {formatSeconds(clampedCurrent)}
+                </span>
+                <input
+                  type="range"
+                  min={0}
+                  max={Math.max(1, Math.floor(totalDuration))}
+                  value={Math.floor(clampedCurrent)}
+                  onChange={(e) => onSeek(Number(e.target.value))}
+                  className="w-full h-1.5 rounded-full cursor-pointer accent-current"
+                  style={{ color: theme.swatches[3] }}
+                  title="Seek track position"
+                />
+                <span className="text-[10px] font-mono-code opacity-65 w-10 text-right shrink-0">
+                  {formatSeconds(totalDuration)}
+                </span>
+              </div>
+            );
+          })()}
         </div>
 
         {/* Search Input */}
@@ -243,7 +296,7 @@ export const MusicModal: React.FC<MusicModalProps> = ({
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Cari lagu di YouTube atau paste URL YouTube..."
+                placeholder="Search YouTube tracks or paste a YouTube URL..."
                 className="w-full bg-transparent outline-none text-xs placeholder:opacity-55"
                 autoFocus
               />
@@ -257,7 +310,7 @@ export const MusicModal: React.FC<MusicModalProps> = ({
                 color: theme.swatches[0],
               }}
             >
-              {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : 'Cari'}
+              {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : 'Search'}
             </button>
           </form>
         </div>
@@ -272,7 +325,7 @@ export const MusicModal: React.FC<MusicModalProps> = ({
 
           {!loading && results.length === 0 && !error && (
             <p className="text-xs opacity-60 text-center py-6">
-              Ketik judul lagu atau klik salah satu saran di atas untuk scrape &amp; putar langsung dari YouTube.
+              Type a song title or paste a YouTube link to play directly.
             </p>
           )}
 

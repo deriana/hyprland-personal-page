@@ -42,19 +42,19 @@ const APPS: { id: AppId; name: string; desc: string; icon: React.ReactNode }[] =
   {
     id: 'projects',
     name: 'Projects Showcase',
-    desc: 'Proyek unggulan, arsitektur, & demo',
+    desc: 'Featured projects, architecture, & live demos',
     icon: <Briefcase className="w-4 h-4" />,
   },
   {
     id: 'resume',
     name: 'Resume / CV',
-    desc: 'Pengalaman kerja & sertifikasi',
+    desc: 'Work experience & certifications',
     icon: <FileText className="w-4 h-4" />,
   },
   {
     id: 'contact',
     name: 'Contact & Hire',
-    desc: 'Kirim pesan & tautan sosial media',
+    desc: 'Send a message & social media links',
     icon: <Mail className="w-4 h-4" />,
   },
 ];
@@ -106,7 +106,7 @@ export const AppLauncher: React.FC<AppLauncherProps> = ({
                 onClose();
               }
             }}
-            placeholder="Rofi Launcher — cari aplikasi atau tema..."
+            placeholder="Rofi Launcher — search apps or themes..."
             className="flex-1 bg-transparent outline-none text-sm font-semibold placeholder:opacity-55"
           />
           <kbd

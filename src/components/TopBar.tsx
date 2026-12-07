@@ -133,7 +133,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           <button
             onClick={onOpenMusicModal}
             className="flex items-center gap-1.5 min-w-0 cursor-pointer"
-            title="Cari & Putar Musik"
+            title="Search & Play Music"
           >
             <Music className="w-3 h-3 shrink-0 opacity-75" />
             <span className="truncate">
@@ -288,24 +288,24 @@ export const TopBar: React.FC<TopBarProps> = ({
                 onClick={() => setShowNotif(false)}
                 className="text-[11px] opacity-60 hover:opacity-100 cursor-pointer"
               >
-                Tutup
+                Close
               </button>
             </div>
             <ul className="space-y-2">
               <li className="p-2 rounded-lg bg-black/5">
-                <p className="font-bold">Selamat datang di HyprShell!</p>
+                <p className="font-bold">Welcome to HyprShell!</p>
                 <p className="opacity-75 mt-0.5">
-                  Coba buka Terminal, File Manager, atau ganti tema di widget Palette.
+                  Try opening Terminal, File Manager, or switching themes in the Palette widget.
                 </p>
               </li>
               <li className="p-2 rounded-lg bg-black/5">
-                <p className="font-bold">Shortcut Keyboard</p>
+                <p className="font-bold">Keyboard Shortcuts</p>
                 <p className="opacity-75 mt-0.5">
-                  Tekan <kbd className="px-1 py-0.5 rounded bg-black/10 font-mono-code">Ctrl+K</kbd> untuk App Launcher.
+                  Press <kbd className="px-1 py-0.5 rounded bg-black/10 font-mono-code">Ctrl+K</kbd> for App Launcher.
                 </p>
               </li>
               <li className="p-2 rounded-lg bg-black/5">
-                <p className="font-bold">Status Portfolio</p>
+                <p className="font-bold">Portfolio Status</p>
                 <p className="opacity-75 mt-0.5">
                   Open for Senior / Staff Engineering & Consulting.
                 </p>

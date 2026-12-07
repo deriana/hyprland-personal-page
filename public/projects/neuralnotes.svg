@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#13111C"/>
+      <stop offset="100%" stop-color="#28213D"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="400" fill="url(#bg)"/>
+  <!-- Search Bar -->
+  <rect x="110" y="54" width="580" height="48" rx="14" fill="#1C1929" stroke="#A78BFA" stroke-width="2"/>
+  <circle cx="144" cy="78" r="10" stroke="#A78BFA" stroke-width="2.5"/>
+  <rect x="172" y="72" width="220" height="12" rx="6" fill="#E9D5FF" fill-opacity="0.75"/>
+  <!-- Left Notes List -->
+  <rect x="110" y="124" width="260" height="222" rx="16" fill="#181524" stroke="#7C3AED" stroke-opacity="0.5"/>
+  <rect x="130" y="146" width="220" height="42" rx="10" fill="#A78BFA" fill-opacity="0.22" stroke="#A78BFA"/>
+  <rect x="130" y="202" width="220" height="36" rx="10" fill="#231F36"/>
+  <rect x="130" y="250" width="220" height="36" rx="10" fill="#231F36"/>
+  <rect x="130" y="298" width="220" height="32" rx="10" fill="#231F36"/>
+  <!-- Right Knowledge Graph -->
+  <rect x="394" y="124" width="296" height="222" rx="16" fill="#181524" stroke="#7C3AED" stroke-opacity="0.5"/>
+  <path d="M542 235 L465 180 M542 235 L620 185 M542 235 L480 295 M542 235 L615 290" stroke="#A78BFA" stroke-width="2" stroke-opacity="0.7"/>
+  <circle cx="542" cy="235" r="18" fill="#A78BFA"/>
+  <circle cx="465" cy="180" r="11" fill="#38BDF8"/>
+  <circle cx="620" cy="185" r="11" fill="#34D399"/>
+  <circle cx="480" cy="295" r="11" fill="#F472B6"/>
+  <circle cx="615" cy="290" r="11" fill="#FBBF24"/>
+</svg>

@@ -146,7 +146,7 @@ export async function extractPaletteFromImage(
       }
     };
 
-    img.onerror = () => reject(new Error('Gagal memuat gambar untuk ekstrak warna'));
+    img.onerror = () => reject(new Error('Failed to load image for color extraction'));
     img.src = imageUrl;
   });
 }
