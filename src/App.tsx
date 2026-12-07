@@ -13,6 +13,7 @@ import { CavaVisualizer } from './components/CavaVisualizer';
 import { ContextMenu } from './components/ContextMenu';
 import { DesktopWidgets } from './components/DesktopWidgets';
 import { HyprWindow } from './components/HyprWindow';
+import { MobileShell } from './components/MobileShell';
 import { MusicModal, type MusicTrack } from './components/MusicModal';
 import { TopBar } from './components/TopBar';
 import { WallpaperBackdrop } from './components/WallpaperBackdrop';
@@ -111,7 +112,17 @@ export function App() {
   );
   const ytIframeRef = useRef<HTMLIFrameElement | null>(null);
   const [launcherOpen, setLauncherOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
+  const [mobileActiveApp, setMobileActiveApp] = useState<AppId | null>(null);
   const [contextMenuPos, setContextMenuPos] = useState<{ x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
   const [flashMsg, setFlashMsg] = useState<string | null>(null);
 
   const getDefaultWindows = useCallback((): WindowInstance[] => {
@@ -477,42 +488,62 @@ export function App() {
 
   return (
     <div
-      onContextMenu={handleDesktopContextMenu}
+      onContextMenu={isMobile ? undefined : handleDesktopContextMenu}
       className="relative w-screen h-screen overflow-hidden"
     >
       <WallpaperBackdrop theme={theme} wallpaperUrl={customWallpaperUrl} />
 
-      <TopBar
-        onOpenApp={openApp}
-        onOpenLauncher={() => setLauncherOpen(true)}
-        theme={theme}
-        colorMode={colorMode}
-        onToggleColorMode={() => setColorMode((m) => (m === 'dark' ? 'light' : 'dark'))}
-        isPlaying={isPlaying}
-        onTogglePlay={handleTogglePlay}
-        volume={volume}
-        isMuted={isMuted}
-        onVolumeChange={handleVolumeChange}
-        onToggleMute={handleToggleMute}
-        currentTrack={currentTrack}
-        onOpenMusicModal={() => setMusicModalOpen(true)}
-        showWidgets={showWidgets}
-        onToggleWidgets={() => setShowWidgets((s) => !s)}
-        onOpenWallpaperModal={() => setWallpaperModalOpen(true)}
-        onScreenshot={handleScreenshot}
-        onResetSession={handleResetSession}
-      />
-
-      {showWidgets && (
-        <DesktopWidgets
+      {isMobile ? (
+        <MobileShell
           theme={theme}
+          colorMode={colorMode}
+          onToggleColorMode={() => setColorMode((m) => (m === 'dark' ? 'light' : 'dark'))}
           onSelectTheme={handleSelectTheme}
-          onUndoTheme={handleUndoTheme}
-          canUndoTheme={themeHistory.length > 1}
-          onOpenApp={openApp}
           onSyncWallpaperPalette={handleSyncWallpaperPalette}
+          currentTrack={currentTrack}
+          isPlaying={isPlaying}
+          onTogglePlay={handleTogglePlay}
+          onOpenMusicModal={() => setMusicModalOpen(true)}
+          onOpenWallpaperModal={() => setWallpaperModalOpen(true)}
+          onOpenLauncher={() => setLauncherOpen(true)}
+          onResetSession={handleResetSession}
+          activeApp={mobileActiveApp}
+          onOpenApp={(appId) => setMobileActiveApp(appId)}
+          onCloseApp={() => setMobileActiveApp(null)}
         />
-      )}
+      ) : (
+        <>
+          <TopBar
+            onOpenApp={openApp}
+            onOpenLauncher={() => setLauncherOpen(true)}
+            theme={theme}
+            colorMode={colorMode}
+            onToggleColorMode={() => setColorMode((m) => (m === 'dark' ? 'light' : 'dark'))}
+            isPlaying={isPlaying}
+            onTogglePlay={handleTogglePlay}
+            volume={volume}
+            isMuted={isMuted}
+            onVolumeChange={handleVolumeChange}
+            onToggleMute={handleToggleMute}
+            currentTrack={currentTrack}
+            onOpenMusicModal={() => setMusicModalOpen(true)}
+            showWidgets={showWidgets}
+            onToggleWidgets={() => setShowWidgets((s) => !s)}
+            onOpenWallpaperModal={() => setWallpaperModalOpen(true)}
+            onScreenshot={handleScreenshot}
+            onResetSession={handleResetSession}
+          />
+
+          {showWidgets && (
+            <DesktopWidgets
+              theme={theme}
+              onSelectTheme={handleSelectTheme}
+              onUndoTheme={handleUndoTheme}
+              canUndoTheme={themeHistory.length > 1}
+              onOpenApp={openApp}
+              onSyncWallpaperPalette={handleSyncWallpaperPalette}
+            />
+          )}
 
       {/* Windows Layer */}
       {visibleWindows.map((win) => (
@@ -637,6 +668,8 @@ export function App() {
       </div>
 
       <CavaVisualizer theme={theme} isPlaying={isPlaying} currentTrack={currentTrack} />
+        </>
+      )}
 
       <MusicModal
         isOpen={musicModalOpen}
@@ -686,24 +719,29 @@ export function App() {
       <AppLauncher
         isOpen={launcherOpen}
         onClose={() => setLauncherOpen(false)}
-        onOpenApp={openApp}
+        onOpenApp={(appId) => {
+          if (isMobile) setMobileActiveApp(appId);
+          else openApp(appId);
+        }}
         onSelectTheme={handleSelectTheme}
         theme={theme}
       />
 
-      <ContextMenu
-        position={contextMenuPos}
-        onClose={() => setContextMenuPos(null)}
-        theme={theme}
-        showWidgets={showWidgets}
-        onOpenApp={openApp}
-        onOpenLauncher={() => setLauncherOpen(true)}
-        onOpenMusicModal={() => setMusicModalOpen(true)}
-        onToggleWidgets={() => setShowWidgets((s) => !s)}
-        onNextTheme={handleNextTheme}
-        onScreenshot={handleScreenshot}
-        onResetSession={handleResetSession}
-      />
+      {!isMobile && (
+        <ContextMenu
+          position={contextMenuPos}
+          onClose={() => setContextMenuPos(null)}
+          theme={theme}
+          showWidgets={showWidgets}
+          onOpenApp={openApp}
+          onOpenLauncher={() => setLauncherOpen(true)}
+          onOpenMusicModal={() => setMusicModalOpen(true)}
+          onToggleWidgets={() => setShowWidgets((s) => !s)}
+          onNextTheme={handleNextTheme}
+          onScreenshot={handleScreenshot}
+          onResetSession={handleResetSession}
+        />
+      )}
 
       {/* Hyprshot Toast */}
       {flashMsg && (
