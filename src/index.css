@@ -33,9 +33,10 @@ body {
   color: var(--card-text);
   border: none;
   border-radius: 18px;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+  contain: layout style;
   transition: background-color 250ms ease, color 250ms ease;
 }
 
@@ -105,4 +106,12 @@ body {
   animation-name: cavaPulse;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cava-bar,
+  .animate-float-slow,
+  .hypr-window-enter {
+    animation: none !important;
+  }
 }

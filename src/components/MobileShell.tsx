@@ -25,7 +25,7 @@ import {
   User,
 } from 'lucide-react';
 import avatarImg from '../assets/avatar.jpg';
-import profileBanner from '../assets/profile-banner.png';
+import profileBanner from '../assets/profile-banner.jpg';
 import { PROFILE } from '../data/portfolio';
 import { THEME_PALETTES, type ThemePalette } from '../data/themes';
 import type { AppId } from '../types/window';

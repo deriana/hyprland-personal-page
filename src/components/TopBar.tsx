@@ -69,7 +69,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   const [showVolume, setShowVolume] = useState(false);
 
   useEffect(() => {
-    const t = setInterval(() => setNow(new Date()), 1000);
+    const t = setInterval(() => setNow(new Date()), 10000);
     return () => clearInterval(t);
   }, []);
 

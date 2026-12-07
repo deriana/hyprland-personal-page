@@ -28,7 +28,7 @@ import {
   X,
 } from 'lucide-react';
 import avatarImg from '../../assets/avatar.jpg';
-import profileBanner from '../../assets/profile-banner.png';
+import profileBanner from '../../assets/profile-banner.jpg';
 import {
   EXPERIENCES,
   PROFILE,

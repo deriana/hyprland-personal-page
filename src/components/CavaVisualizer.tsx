@@ -8,7 +8,7 @@ interface CavaVisualizerProps {
   currentTrack?: MusicTrack | null;
 }
 
-const BAR_COUNT = 48;
+const BAR_COUNT = 32;
 
 export const CavaVisualizer: React.FC<CavaVisualizerProps> = React.memo(
   ({ theme, isPlaying, currentTrack }) => {
@@ -49,7 +49,10 @@ export const CavaVisualizer: React.FC<CavaVisualizerProps> = React.memo(
         )}
 
         {/* GPU-composited Cava Audio Bars */}
-        <div className="w-full h-12 px-2 flex items-end justify-between gap-[3px] opacity-80">
+        <div
+          className="w-full h-12 px-2 flex items-end justify-between gap-1 opacity-80"
+          style={{ contain: 'layout style' }}
+        >
           {barConfigs.map((cfg, i) => (
             <div
               key={i}

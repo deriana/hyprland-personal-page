@@ -24,7 +24,7 @@ import {
   User,
 } from 'lucide-react';
 import avatarImg from '../assets/avatar.jpg';
-import profileBanner from '../assets/profile-banner.png';
+import profileBanner from '../assets/profile-banner.jpg';
 import { PROFILE } from '../data/portfolio';
 import { THEME_PALETTES, type ThemePalette } from '../data/themes';
 import type { AppId } from '../types/window';
@@ -232,7 +232,13 @@ export const DesktopWidgets: React.FC<DesktopWidgetsProps> = ({
   const minutes = String(now.getMinutes()).padStart(2, '0');
   const ampm = hours24 >= 12 ? 'PM' : 'AM';
   const greeting =
-    hours24 < 12 ? 'GOOD MORNING' : hours24 < 17 ? 'GOOD AFTERNOON' : 'GOOD EVENING';
+    hours24 >= 5 && hours24 < 12
+      ? 'GOOD MORNING'
+      : hours24 >= 12 && hours24 < 17
+        ? 'GOOD AFTERNOON'
+        : hours24 >= 17 && hours24 < 21
+          ? 'GOOD EVENING'
+          : 'GOOD NIGHT';
   const fullDateStr = now.toLocaleDateString('en-US', {
     weekday: 'long',
     month: 'short',
@@ -267,23 +273,23 @@ export const DesktopWidgets: React.FC<DesktopWidgetsProps> = ({
   return (
     <>
       {/* CENTERED HERO CLOCK */}
-      <div className="hidden md:flex flex-col items-center fixed left-1/2 top-20 -translate-x-1/2 z-[5] pointer-events-none select-none text-center">
+      <div className="hidden md:flex flex-col items-center fixed left-1/2 top-16 -translate-x-1/2 z-[5] pointer-events-none select-none text-center">
         <div className="relative inline-flex items-baseline justify-center">
           <span
             className="text-6xl lg:text-7xl font-black tracking-tight leading-none tabular-nums"
             style={{
               color: theme.swatches[4],
-              WebkitTextStroke: `2px ${theme.swatches[0]}`,
-              textShadow: `0 8px 28px ${theme.swatches[0]}`,
+              textShadow: `0 10px 32px ${theme.swatches[0]}, 0 2px 10px rgba(0,0,0,0.45)`,
             }}
           >
-            {hours12}:{minutes}
+            {hours12}
+            <span className="opacity-75 mx-0.5">:</span>
+            {minutes}
           </span>
           <span
-            className="absolute -right-12 bottom-1.5 text-xs font-extrabold px-2 py-0.5 rounded-full border backdrop-blur-md"
+            className="absolute -right-11 bottom-1.5 text-[11px] font-extrabold tracking-wider px-2 py-0.5 rounded-full backdrop-blur-md"
             style={{
-              backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 78%, transparent)`,
-              borderColor: theme.swatches[3],
+              backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 72%, transparent)`,
               color: theme.swatches[3],
             }}
           >
@@ -291,10 +297,9 @@ export const DesktopWidgets: React.FC<DesktopWidgetsProps> = ({
           </span>
         </div>
         <div
-          className="mt-1.5 px-3 py-0.5 rounded-full text-[11px] font-bold tracking-wide backdrop-blur-sm border"
+          className="mt-2 px-3.5 py-1 rounded-full text-[11px] font-bold tracking-wider backdrop-blur-md"
           style={{
-            backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 60%, transparent)`,
-            borderColor: `color-mix(in srgb, ${theme.swatches[3]} 30%, transparent)`,
+            backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 65%, transparent)`,
             color: theme.swatches[4],
           }}
         >
@@ -305,12 +310,12 @@ export const DesktopWidgets: React.FC<DesktopWidgetsProps> = ({
       {/* LEFT WIDGET STACK */}
       <div className="hidden md:flex flex-col gap-3 fixed left-4 top-14 bottom-16 w-[248px] z-10 pointer-events-auto overflow-y-auto hypr-scroll pr-1">
         {/* 1. Profile Card */}
-        <div className="rice-card overflow-hidden shrink-0 group transition-transform duration-300 hover:-translate-y-0.5">
+        <div className="rice-card overflow-hidden shrink-0">
           <div className="h-20 relative overflow-hidden">
             <img
               src={profileBanner}
               alt="Profile banner"
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              className="w-full h-full object-cover"
             />
             <div
               className="absolute inset-0"

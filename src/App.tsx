@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import {
   Briefcase,
   FileText,
@@ -8,28 +8,48 @@ import {
   Terminal,
   User,
 } from 'lucide-react';
-import { AppLauncher } from './components/AppLauncher';
 import { CavaVisualizer } from './components/CavaVisualizer';
-import { ContextMenu } from './components/ContextMenu';
 import { DesktopWidgets } from './components/DesktopWidgets';
 import { HyprWindow } from './components/HyprWindow';
-import { MobileShell } from './components/MobileShell';
-import { MusicModal, type MusicTrack } from './components/MusicModal';
+import type { MusicTrack } from './components/MusicModal';
 import { TopBar } from './components/TopBar';
 import { WallpaperBackdrop } from './components/WallpaperBackdrop';
-import { WallpaperModal } from './components/WallpaperModal';
 import defaultWallpaperImg from './assets/wallpaper.jpg';
 import { extractPaletteFromImage } from './utils/extractPalette';
-import { FileManagerApp } from './components/apps/FileManagerApp';
-import {
-  AboutApp,
-  ContactApp,
-  ProjectsApp,
-  ResumeApp,
-} from './components/apps/PortfolioApps';
 import { TerminalApp } from './components/apps/TerminalApp';
 import { THEME_PALETTES, type ThemePalette } from './data/themes';
 import type { AppId, WindowInstance } from './types/window';
+
+const MobileShell = lazy(() =>
+  import('./components/MobileShell').then((m) => ({ default: m.MobileShell }))
+);
+const AppLauncher = lazy(() =>
+  import('./components/AppLauncher').then((m) => ({ default: m.AppLauncher }))
+);
+const ContextMenu = lazy(() =>
+  import('./components/ContextMenu').then((m) => ({ default: m.ContextMenu }))
+);
+const MusicModal = lazy(() =>
+  import('./components/MusicModal').then((m) => ({ default: m.MusicModal }))
+);
+const WallpaperModal = lazy(() =>
+  import('./components/WallpaperModal').then((m) => ({ default: m.WallpaperModal }))
+);
+const FileManagerApp = lazy(() =>
+  import('./components/apps/FileManagerApp').then((m) => ({ default: m.FileManagerApp }))
+);
+const AboutApp = lazy(() =>
+  import('./components/apps/PortfolioApps').then((m) => ({ default: m.AboutApp }))
+);
+const ProjectsApp = lazy(() =>
+  import('./components/apps/PortfolioApps').then((m) => ({ default: m.ProjectsApp }))
+);
+const ResumeApp = lazy(() =>
+  import('./components/apps/PortfolioApps').then((m) => ({ default: m.ResumeApp }))
+);
+const ContactApp = lazy(() =>
+  import('./components/apps/PortfolioApps').then((m) => ({ default: m.ContactApp }))
+);
 
 const APP_META: Record<
   AppId,
@@ -494,23 +514,25 @@ export function App() {
       <WallpaperBackdrop theme={theme} wallpaperUrl={customWallpaperUrl} />
 
       {isMobile ? (
-        <MobileShell
-          theme={theme}
-          colorMode={colorMode}
-          onToggleColorMode={() => setColorMode((m) => (m === 'dark' ? 'light' : 'dark'))}
-          onSelectTheme={handleSelectTheme}
-          onSyncWallpaperPalette={handleSyncWallpaperPalette}
-          currentTrack={currentTrack}
-          isPlaying={isPlaying}
-          onTogglePlay={handleTogglePlay}
-          onOpenMusicModal={() => setMusicModalOpen(true)}
-          onOpenWallpaperModal={() => setWallpaperModalOpen(true)}
-          onOpenLauncher={() => setLauncherOpen(true)}
-          onResetSession={handleResetSession}
-          activeApp={mobileActiveApp}
-          onOpenApp={(appId) => setMobileActiveApp(appId)}
-          onCloseApp={() => setMobileActiveApp(null)}
-        />
+        <Suspense fallback={null}>
+          <MobileShell
+            theme={theme}
+            colorMode={colorMode}
+            onToggleColorMode={() => setColorMode((m) => (m === 'dark' ? 'light' : 'dark'))}
+            onSelectTheme={handleSelectTheme}
+            onSyncWallpaperPalette={handleSyncWallpaperPalette}
+            currentTrack={currentTrack}
+            isPlaying={isPlaying}
+            onTogglePlay={handleTogglePlay}
+            onOpenMusicModal={() => setMusicModalOpen(true)}
+            onOpenWallpaperModal={() => setWallpaperModalOpen(true)}
+            onOpenLauncher={() => setLauncherOpen(true)}
+            onResetSession={handleResetSession}
+            activeApp={mobileActiveApp}
+            onOpenApp={(appId) => setMobileActiveApp(appId)}
+            onCloseApp={() => setMobileActiveApp(null)}
+          />
+        </Suspense>
       ) : (
         <>
           <TopBar
@@ -588,25 +610,27 @@ export function App() {
             )
           }
         >
-          {win.appId === 'terminal' && (
-            <TerminalApp
-              theme={theme}
-              onOpenApp={openApp}
-              onSelectWorkspace={setActiveWorkspace}
-              onSelectTheme={handleSelectTheme}
-            />
-          )}
-          {win.appId === 'files' && (
-            <FileManagerApp theme={theme} onOpenApp={openApp} />
-          )}
-          {win.appId === 'about' && (
-            <AboutApp theme={theme} onOpenApp={openApp} />
-          )}
-          {win.appId === 'projects' && (
-            <ProjectsApp theme={theme} isMaximized={win.isMaximized} />
-          )}
-          {win.appId === 'resume' && <ResumeApp theme={theme} />}
-          {win.appId === 'contact' && <ContactApp theme={theme} />}
+          <Suspense fallback={null}>
+            {win.appId === 'terminal' && (
+              <TerminalApp
+                theme={theme}
+                onOpenApp={openApp}
+                onSelectWorkspace={setActiveWorkspace}
+                onSelectTheme={handleSelectTheme}
+              />
+            )}
+            {win.appId === 'files' && (
+              <FileManagerApp theme={theme} onOpenApp={openApp} />
+            )}
+            {win.appId === 'about' && (
+              <AboutApp theme={theme} onOpenApp={openApp} />
+            )}
+            {win.appId === 'projects' && (
+              <ProjectsApp theme={theme} isMaximized={win.isMaximized} />
+            )}
+            {win.appId === 'resume' && <ResumeApp theme={theme} />}
+            {win.appId === 'contact' && <ContactApp theme={theme} />}
+          </Suspense>
         </HyprWindow>
       ))}
 
@@ -671,31 +695,37 @@ export function App() {
         </>
       )}
 
-      <MusicModal
-        isOpen={musicModalOpen}
-        onClose={() => setMusicModalOpen(false)}
-        theme={theme}
-        currentTrack={currentTrack}
-        isPlaying={isPlaying}
-        currentTime={currentTime}
-        duration={duration}
-        onSeek={handleSeek}
-        volume={volume}
-        isMuted={isMuted}
-        onVolumeChange={handleVolumeChange}
-        onToggleMute={handleToggleMute}
-        onSelectTrack={handleSelectTrack}
-        onTogglePlay={handleTogglePlay}
-      />
+      <Suspense fallback={null}>
+        {musicModalOpen && (
+          <MusicModal
+            isOpen={musicModalOpen}
+            onClose={() => setMusicModalOpen(false)}
+            theme={theme}
+            currentTrack={currentTrack}
+            isPlaying={isPlaying}
+            currentTime={currentTime}
+            duration={duration}
+            onSeek={handleSeek}
+            volume={volume}
+            isMuted={isMuted}
+            onVolumeChange={handleVolumeChange}
+            onToggleMute={handleToggleMute}
+            onSelectTrack={handleSelectTrack}
+            onTogglePlay={handleTogglePlay}
+          />
+        )}
 
-      <WallpaperModal
-        isOpen={wallpaperModalOpen}
-        onClose={() => setWallpaperModalOpen(false)}
-        theme={theme}
-        onSelectWallpaper={handleSelectWallpaper}
-        onResetWallpaper={handleResetWallpaper}
-        hasCustomWallpaper={Boolean(customWallpaperUrl)}
-      />
+        {wallpaperModalOpen && (
+          <WallpaperModal
+            isOpen={wallpaperModalOpen}
+            onClose={() => setWallpaperModalOpen(false)}
+            theme={theme}
+            onSelectWallpaper={handleSelectWallpaper}
+            onResetWallpaper={handleResetWallpaper}
+            hasCustomWallpaper={Boolean(customWallpaperUrl)}
+          />
+        )}
+      </Suspense>
 
       {currentTrack && (
         <iframe
@@ -716,32 +746,36 @@ export function App() {
         />
       )}
 
-      <AppLauncher
-        isOpen={launcherOpen}
-        onClose={() => setLauncherOpen(false)}
-        onOpenApp={(appId) => {
-          if (isMobile) setMobileActiveApp(appId);
-          else openApp(appId);
-        }}
-        onSelectTheme={handleSelectTheme}
-        theme={theme}
-      />
+      <Suspense fallback={null}>
+        {launcherOpen && (
+          <AppLauncher
+            isOpen={launcherOpen}
+            onClose={() => setLauncherOpen(false)}
+            onOpenApp={(appId) => {
+              if (isMobile) setMobileActiveApp(appId);
+              else openApp(appId);
+            }}
+            onSelectTheme={handleSelectTheme}
+            theme={theme}
+          />
+        )}
 
-      {!isMobile && (
-        <ContextMenu
-          position={contextMenuPos}
-          onClose={() => setContextMenuPos(null)}
-          theme={theme}
-          showWidgets={showWidgets}
-          onOpenApp={openApp}
-          onOpenLauncher={() => setLauncherOpen(true)}
-          onOpenMusicModal={() => setMusicModalOpen(true)}
-          onToggleWidgets={() => setShowWidgets((s) => !s)}
-          onNextTheme={handleNextTheme}
-          onScreenshot={handleScreenshot}
-          onResetSession={handleResetSession}
-        />
-      )}
+        {!isMobile && contextMenuPos && (
+          <ContextMenu
+            position={contextMenuPos}
+            onClose={() => setContextMenuPos(null)}
+            theme={theme}
+            showWidgets={showWidgets}
+            onOpenApp={openApp}
+            onOpenLauncher={() => setLauncherOpen(true)}
+            onOpenMusicModal={() => setMusicModalOpen(true)}
+            onToggleWidgets={() => setShowWidgets((s) => !s)}
+            onNextTheme={handleNextTheme}
+            onScreenshot={handleScreenshot}
+            onResetSession={handleResetSession}
+          />
+        )}
+      </Suspense>
 
       {/* Hyprshot Toast */}
       {flashMsg && (
