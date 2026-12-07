@@ -1,56 +1,72 @@
 import React, { useEffect, useState } from 'react';
 import {
-  BatteryCharging,
-  Bell,
   Calendar as CalendarIcon,
   Camera,
-  ChevronDown,
-  CloudDrizzle,
-  Cpu,
   FolderOpen,
+  Image as ImageIcon,
+  Info,
   LayoutGrid,
-  MemoryStick,
+  Moon,
   Music,
   Pause,
   Play,
+  RotateCcw,
   Search,
   Sparkles,
   Sun,
   Terminal,
+  Volume1,
   Volume2,
+  VolumeX,
 } from 'lucide-react';
 import type { ThemePalette } from '../data/themes';
-import type { AppId, WindowInstance } from '../types/window';
+import type { AppId } from '../types/window';
+import type { MusicTrack } from './MusicModal';
 
 interface TopBarProps {
-  activeWorkspace: number;
-  onSelectWorkspace: (ws: number) => void;
-  windows: WindowInstance[];
   onOpenApp: (appId: AppId) => void;
   onOpenLauncher: () => void;
   theme: ThemePalette;
+  colorMode: 'light' | 'dark';
+  onToggleColorMode: () => void;
   isPlaying: boolean;
   onTogglePlay: () => void;
+  volume: number;
+  isMuted: boolean;
+  onVolumeChange: (vol: number) => void;
+  onToggleMute: () => void;
+  currentTrack: MusicTrack | null;
+  onOpenMusicModal: () => void;
   showWidgets: boolean;
   onToggleWidgets: () => void;
+  onOpenWallpaperModal: () => void;
   onScreenshot: () => void;
+  onResetSession: () => void;
 }
 
 export const TopBar: React.FC<TopBarProps> = ({
-  activeWorkspace,
-  onSelectWorkspace,
-  windows,
   onOpenApp,
   onOpenLauncher,
   theme,
+  colorMode,
+  onToggleColorMode,
   isPlaying,
   onTogglePlay,
+  volume,
+  isMuted,
+  onVolumeChange,
+  onToggleMute,
+  currentTrack,
+  onOpenMusicModal,
   showWidgets,
   onToggleWidgets,
+  onOpenWallpaperModal,
   onScreenshot,
+  onResetSession,
 }) => {
   const [now, setNow] = useState(new Date());
   const [showNotif, setShowNotif] = useState(false);
+  const [showVolume, setShowVolume] = useState(false);
 
   useEffect(() => {
     const t = setInterval(() => setNow(new Date()), 1000);
@@ -69,114 +85,131 @@ export const TopBar: React.FC<TopBarProps> = ({
     day: 'numeric',
   });
 
+  const islandStyle: React.CSSProperties =
+    colorMode === 'light'
+      ? {
+          backgroundColor: 'rgba(252, 252, 253, 0.84)',
+          borderColor: `color-mix(in srgb, ${theme.swatches[0]} 14%, transparent)`,
+          color: theme.swatches[0],
+        }
+      : {
+          backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 78%, transparent)`,
+          borderColor: `color-mix(in srgb, ${theme.swatches[3]} 32%, transparent)`,
+          color: theme.swatches[4],
+        };
+
   return (
-    <header
-      className="fixed top-0 left-0 right-0 z-50 h-9 px-3 flex items-center justify-between text-xs font-semibold backdrop-blur-md border-b"
-      style={{
-        backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 82%, transparent)`,
-        borderColor: `color-mix(in srgb, ${theme.swatches[3]} 28%, transparent)`,
-        color: theme.swatches[4],
-      }}
-    >
-      {/* Left section: Workspace label + Music pill */}
-      <div className="flex items-center gap-2 min-w-0">
+    <header className="fixed top-2.5 left-3 right-3 z-50 grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-xs font-semibold pointer-events-none">
+      {/* Left Island: App Launcher + Music Pill */}
+      <div
+        className="pointer-events-auto justify-self-start flex items-center gap-1.5 px-2 py-1 rounded-full backdrop-blur-md border shadow-lg min-w-0 max-w-full"
+        style={islandStyle}
+      >
         <button
           onClick={onOpenLauncher}
           title="Open App Launcher (Ctrl+K)"
-          className="flex items-center gap-1.5 px-2.5 py-1 rounded-full transition hover:brightness-110 cursor-pointer"
+          className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full transition hover:brightness-110 cursor-pointer"
           style={{
             backgroundColor: `color-mix(in srgb, ${theme.swatches[1]} 85%, transparent)`,
             border: `1px solid color-mix(in srgb, ${theme.swatches[3]} 35%, transparent)`,
           }}
         >
           <LayoutGrid className="w-3.5 h-3.5" style={{ color: theme.swatches[3] }} />
-          <span>Workspace {activeWorkspace}</span>
+          <span>Apps</span>
         </button>
 
-        <button
-          onClick={onTogglePlay}
-          className="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full transition hover:brightness-110 cursor-pointer max-w-[230px]"
-          style={{
-            backgroundColor: `color-mix(in srgb, ${theme.swatches[1]} 75%, transparent)`,
-            border: `1px solid color-mix(in srgb, ${theme.swatches[3]} 25%, transparent)`,
-          }}
-          title="Play / Pause Music"
-        >
-          {isPlaying ? (
-            <Pause className="w-3 h-3 shrink-0" style={{ color: theme.swatches[3] }} />
-          ) : (
-            <Play className="w-3 h-3 shrink-0" style={{ color: theme.swatches[3] }} />
-          )}
-          <Music className="w-3 h-3 shrink-0 opacity-75" />
-          <span className="truncate">{theme.trackTitle}</span>
-          <ChevronDown className="w-3 h-3 shrink-0 opacity-60" />
-        </button>
-      </div>
+        <div className="hidden sm:flex items-center gap-1 pl-1.5 pr-2 py-0.5 rounded-full hover:bg-white/10 transition max-w-[230px] relative">
+          <button
+            onClick={onTogglePlay}
+            className="p-0.5 rounded-full hover:bg-white/15 transition cursor-pointer shrink-0"
+            title={isPlaying ? 'Pause Music' : 'Play Music'}
+          >
+            {isPlaying ? (
+              <Pause className="w-3 h-3" style={{ color: theme.swatches[3] }} />
+            ) : (
+              <Play className="w-3 h-3" style={{ color: theme.swatches[3] }} />
+            )}
+          </button>
+          <button
+            onClick={onOpenMusicModal}
+            className="flex items-center gap-1.5 min-w-0 cursor-pointer"
+            title="Cari & Putar Musik"
+          >
+            <Music className="w-3 h-3 shrink-0 opacity-75" />
+            <span className="truncate">
+              {currentTrack ? currentTrack.title : 'Select Music'}
+            </span>
+          </button>
 
-      {/* Center section: Weather + Workspace Dots + Time & Date */}
-      <div className="flex items-center gap-2.5">
-        <div className="hidden lg:flex items-center gap-1.5 px-2 py-1 rounded-full bg-white/5">
-          <Volume2 className="w-3.5 h-3.5 opacity-80" />
-          <Sun className="w-3.5 h-3.5 opacity-80" />
-        </div>
+          <button
+            onClick={() => setShowVolume((v) => !v)}
+            className="p-1 ml-0.5 rounded-full hover:bg-white/15 transition cursor-pointer shrink-0"
+            title={`Volume: ${isMuted ? 'Muted' : `${volume}%`}`}
+          >
+            {isMuted || volume === 0 ? (
+              <VolumeX className="w-3.5 h-3.5 opacity-75" />
+            ) : volume < 50 ? (
+              <Volume1 className="w-3.5 h-3.5" style={{ color: theme.swatches[3] }} />
+            ) : (
+              <Volume2 className="w-3.5 h-3.5" style={{ color: theme.swatches[3] }} />
+            )}
+          </button>
 
-        <div className="hidden md:flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/5">
-          <CloudDrizzle className="w-3.5 h-3.5" style={{ color: theme.swatches[3] }} />
-          <span>29°C</span>
-        </div>
-
-        {/* Workspace Switcher Dots */}
-        <div
-          className="flex items-center gap-1.5 px-2.5 py-1 rounded-full"
-          style={{
-            backgroundColor: `color-mix(in srgb, ${theme.swatches[1]} 85%, transparent)`,
-            border: `1px solid color-mix(in srgb, ${theme.swatches[3]} 30%, transparent)`,
-          }}
-        >
-          {[1, 2, 3, 4, 5].map((ws) => {
-            const isActive = ws === activeWorkspace;
-            const hasWindows = windows.some((w) => w.workspace === ws && !w.isMinimized);
-            return (
+          {showVolume && (
+            <div
+              className="absolute left-0 top-10 px-3 py-2.5 rounded-2xl border-[2px] backdrop-blur-xl shadow-2xl flex items-center gap-2.5 z-50 w-52 hypr-window-enter"
+              style={{
+                backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 90%, transparent)`,
+                borderColor: theme.swatches[3],
+                color: theme.swatches[4],
+              }}
+            >
               <button
-                key={ws}
-                onClick={() => onSelectWorkspace(ws)}
-                title={`Workspace ${ws}`}
-                className="relative flex items-center justify-center transition-all duration-200 cursor-pointer"
+                onClick={onToggleMute}
+                className="p-1 rounded-full hover:bg-white/10 transition cursor-pointer shrink-0"
+                title={isMuted ? 'Unmute' : 'Mute'}
               >
-                <span
-                  className="block rounded-full transition-all duration-200"
-                  style={{
-                    width: isActive ? '20px' : '7px',
-                    height: '7px',
-                    backgroundColor: isActive
-                      ? theme.swatches[4]
-                      : hasWindows
-                        ? theme.swatches[3]
-                        : `color-mix(in srgb, ${theme.swatches[2]} 55%, transparent)`,
-                  }}
-                />
+                {isMuted || volume === 0 ? (
+                  <VolumeX className="w-3.5 h-3.5 opacity-75" />
+                ) : (
+                  <Volume2 className="w-3.5 h-3.5" style={{ color: theme.swatches[3] }} />
+                )}
               </button>
-            );
-          })}
-        </div>
-
-        <div className="flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/5">
-          <span className="font-mono-code tracking-tight">{timeStr}</span>
-          <span className="hidden sm:inline-flex items-center gap-1 opacity-80">
-            <CalendarIcon className="w-3 h-3" />
-            {dateStr}
-          </span>
+              <input
+                type="range"
+                min={0}
+                max={100}
+                value={isMuted ? 0 : volume}
+                onChange={(e) => onVolumeChange(Number(e.target.value))}
+                className="w-full h-1.5 rounded-full cursor-pointer accent-current"
+                style={{ color: theme.swatches[3] }}
+              />
+              <span className="text-[11px] font-mono-code w-8 text-right shrink-0">
+                {isMuted ? 0 : volume}%
+              </span>
+            </div>
+          )}
         </div>
       </div>
 
-      {/* Right section: Quick App Triggers + System Stats + Notifications */}
-      <div className="flex items-center gap-1.5 relative">
-        <div
-          className="hidden sm:flex items-center gap-1 px-2 py-0.5 rounded-full"
-          style={{
-            backgroundColor: `color-mix(in srgb, ${theme.swatches[1]} 75%, transparent)`,
-          }}
-        >
+      {/* Center Island: Time & Date only */}
+      <div
+        className="pointer-events-auto justify-self-center flex items-center gap-2 px-3.5 py-1 rounded-full backdrop-blur-md border shadow-lg"
+        style={islandStyle}
+      >
+        <span className="font-mono-code tracking-tight">{timeStr}</span>
+        <span className="hidden sm:inline-flex items-center gap-1 opacity-80">
+          <CalendarIcon className="w-3 h-3" />
+          {dateStr}
+        </span>
+      </div>
+
+      {/* Right Island: Quick App Triggers + Tips */}
+      <div
+        className="pointer-events-auto justify-self-end flex items-center gap-1 px-2 py-1 rounded-full backdrop-blur-md border shadow-lg relative"
+        style={islandStyle}
+      >
+        <div className="hidden sm:flex items-center gap-0.5">
           <button
             onClick={() => onOpenApp('terminal')}
             title="Open Terminal (fish)"
@@ -209,6 +242,24 @@ export const TopBar: React.FC<TopBarProps> = ({
             />
           </button>
           <button
+            onClick={onOpenWallpaperModal}
+            title="Change Wallpaper (Safebooru / Danbooru)"
+            className="p-1 rounded-full hover:bg-white/10 transition cursor-pointer"
+          >
+            <ImageIcon className="w-3.5 h-3.5" style={{ color: theme.swatches[3] }} />
+          </button>
+          <button
+            onClick={onToggleColorMode}
+            title={colorMode === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            className="p-1 rounded-full hover:bg-white/10 transition cursor-pointer"
+          >
+            {colorMode === 'dark' ? (
+              <Sun className="w-3.5 h-3.5" style={{ color: theme.swatches[3] }} />
+            ) : (
+              <Moon className="w-3.5 h-3.5" style={{ color: theme.swatches[2] }} />
+            )}
+          </button>
+          <button
             onClick={onScreenshot}
             title="Hyprshot (Capture)"
             className="p-1 rounded-full hover:bg-white/10 transition cursor-pointer"
@@ -217,38 +268,22 @@ export const TopBar: React.FC<TopBarProps> = ({
           </button>
         </div>
 
-        <div className="hidden xl:flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/5 font-mono-code text-[11px]">
-          <span className="flex items-center gap-1">
-            <Cpu className="w-3 h-3" style={{ color: theme.swatches[3] }} /> 20%
-          </span>
-          <span className="flex items-center gap-1">
-            <MemoryStick className="w-3 h-3" style={{ color: theme.swatches[3] }} /> 55%
-          </span>
-          <span className="flex items-center gap-1">
-            <BatteryCharging className="w-3 h-3 text-emerald-400" /> 100%
-          </span>
-        </div>
-
         <button
           onClick={() => setShowNotif((s) => !s)}
-          className="flex items-center gap-1 px-2 py-1 rounded-full font-bold text-[11px] transition hover:brightness-110 cursor-pointer"
+          className="flex items-center justify-center p-1 rounded-full transition hover:brightness-110 cursor-pointer"
           style={{
             backgroundColor: theme.swatches[3],
             color: theme.swatches[0],
           }}
-          title="Notifications & Tips"
+          title="Hyprland Tips & Shortcuts"
         >
-          <Bell className="w-3 h-3" />
-          <span>3</span>
+          <Info className="w-3.5 h-3.5" />
         </button>
 
         {showNotif && (
-          <div
-            className="absolute right-0 top-10 w-72 rice-card p-3 z-50 text-xs"
-            style={{ color: theme.swatches[0] }}
-          >
+          <div className="absolute right-0 top-10 w-72 rice-card p-3 z-50 text-xs">
             <div className="flex items-center justify-between mb-2 pb-1.5 border-b border-black/10">
-              <span className="font-extrabold">Hyprland Notifications</span>
+              <span className="font-extrabold">Hyprland Tips</span>
               <button
                 onClick={() => setShowNotif(false)}
                 className="text-[11px] opacity-60 hover:opacity-100 cursor-pointer"
@@ -276,6 +311,17 @@ export const TopBar: React.FC<TopBarProps> = ({
                 </p>
               </li>
             </ul>
+            <button
+              onClick={() => {
+                onResetSession();
+                setShowNotif(false);
+              }}
+              className="mt-2.5 w-full flex items-center justify-center gap-1.5 py-1.5 rounded-xl border text-[11px] font-bold text-rose-400 hover:bg-rose-500/15 transition cursor-pointer"
+              style={{ borderColor: 'var(--card-border)' }}
+            >
+              <RotateCcw className="w-3 h-3" />
+              <span>Reset Session to Default</span>
+            </button>
           </div>
         )}
       </div>

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Briefcase,
   FileText,
@@ -10,10 +10,15 @@ import {
 } from 'lucide-react';
 import { AppLauncher } from './components/AppLauncher';
 import { CavaVisualizer } from './components/CavaVisualizer';
+import { ContextMenu } from './components/ContextMenu';
 import { DesktopWidgets } from './components/DesktopWidgets';
 import { HyprWindow } from './components/HyprWindow';
+import { MusicModal, type MusicTrack } from './components/MusicModal';
 import { TopBar } from './components/TopBar';
 import { WallpaperBackdrop } from './components/WallpaperBackdrop';
+import { WallpaperModal } from './components/WallpaperModal';
+import defaultWallpaperImg from './assets/wallpaper.jpg';
+import { extractPaletteFromImage } from './utils/extractPalette';
 import { FileManagerApp } from './components/apps/FileManagerApp';
 import {
   AboutApp,
@@ -37,20 +42,77 @@ const APP_META: Record<
   contact: { title: 'Contact & Collaboration', width: 620, height: 470 },
 };
 
+const STORAGE_KEYS = {
+  theme: 'hypr_theme',
+  colorMode: 'hypr_color_mode',
+  wallpaperUrl: 'hypr_wallpaper_url',
+  showWidgets: 'hypr_show_widgets',
+  volume: 'hypr_volume',
+  isMuted: 'hypr_muted',
+  track: 'hypr_music_track',
+  workspace: 'hypr_workspace',
+  windows: 'hypr_windows',
+} as const;
+
+function readStorage<T>(key: string, fallback: T): T {
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw === null) return fallback;
+    return JSON.parse(raw) as T;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeStorage(key: string, value: unknown): void {
+  try {
+    if (value === null || value === undefined) {
+      localStorage.removeItem(key);
+    } else {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+  } catch {
+    // Ignore storage quota / privacy mode errors
+  }
+}
+
 export function App() {
-  const [themeHistory, setThemeHistory] = useState<ThemePalette[]>([
-    THEME_PALETTES[0],
+  const [themeHistory, setThemeHistory] = useState<ThemePalette[]>(() => [
+    readStorage<ThemePalette>(STORAGE_KEYS.theme, THEME_PALETTES[3]),
   ]);
   const theme = themeHistory[themeHistory.length - 1];
 
-  const [activeWorkspace, setActiveWorkspace] = useState(1);
-  const [showWidgets, setShowWidgets] = useState(true);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [activeWorkspace, setActiveWorkspace] = useState<number>(() =>
+    readStorage<number>(STORAGE_KEYS.workspace, 1)
+  );
+  const [colorMode, setColorMode] = useState<'light' | 'dark'>(() =>
+    readStorage<'light' | 'dark'>(STORAGE_KEYS.colorMode, 'dark')
+  );
+  const [showWidgets, setShowWidgets] = useState<boolean>(() =>
+    readStorage<boolean>(STORAGE_KEYS.showWidgets, true)
+  );
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [autoplayOnLoad, setAutoplayOnLoad] = useState(false);
+  const [volume, setVolume] = useState<number>(() =>
+    readStorage<number>(STORAGE_KEYS.volume, 75)
+  );
+  const [isMuted, setIsMuted] = useState<boolean>(() =>
+    readStorage<boolean>(STORAGE_KEYS.isMuted, false)
+  );
+  const [musicModalOpen, setMusicModalOpen] = useState(false);
+  const [wallpaperModalOpen, setWallpaperModalOpen] = useState(false);
+  const [customWallpaperUrl, setCustomWallpaperUrl] = useState<string | null>(() =>
+    readStorage<string | null>(STORAGE_KEYS.wallpaperUrl, null)
+  );
+  const [currentTrack, setCurrentTrack] = useState<MusicTrack | null>(() =>
+    readStorage<MusicTrack | null>(STORAGE_KEYS.track, null)
+  );
+  const ytIframeRef = useRef<HTMLIFrameElement | null>(null);
   const [launcherOpen, setLauncherOpen] = useState(false);
+  const [contextMenuPos, setContextMenuPos] = useState<{ x: number; y: number } | null>(null);
   const [flashMsg, setFlashMsg] = useState<string | null>(null);
-  const [topZ, setTopZ] = useState(30);
 
-  const [windows, setWindows] = useState<WindowInstance[]>(() => {
+  const getDefaultWindows = useCallback((): WindowInstance[] => {
     const isSmall = typeof window !== 'undefined' && window.innerWidth < 900;
     return [
       {
@@ -68,9 +130,18 @@ export function App() {
         zIndex: 25,
       },
     ];
-  });
+  }, []);
 
-  // Sync CSS custom properties with active theme
+  const [windows, setWindows] = useState<WindowInstance[]>(() => {
+    const saved = readStorage<WindowInstance[] | null>(STORAGE_KEYS.windows, null);
+    if (Array.isArray(saved)) return saved;
+    return getDefaultWindows();
+  });
+  const [topZ, setTopZ] = useState(() =>
+    windows.reduce((max, w) => Math.max(max, w.zIndex), 30)
+  );
+
+  // Sync CSS custom properties & persist active theme + color mode
   useEffect(() => {
     const root = document.documentElement.style;
     root.setProperty('--ink', theme.swatches[0]);
@@ -78,13 +149,167 @@ export function App() {
     root.setProperty('--mid', theme.swatches[2]);
     root.setProperty('--accent', theme.swatches[3]);
     root.setProperty('--surface', theme.swatches[4]);
-  }, [theme]);
+
+    if (colorMode === 'light') {
+      root.setProperty('--card', 'rgba(252, 252, 253, 0.86)');
+      root.setProperty('--card-text', theme.swatches[0]);
+      root.setProperty('--card-border', `color-mix(in srgb, ${theme.swatches[0]} 12%, transparent)`);
+      root.setProperty('--card-muted', 'rgba(0, 0, 0, 0.05)');
+      root.setProperty('--app-bg', '#F6F7F9');
+      root.setProperty('--app-surface', '#FFFFFF');
+    } else {
+      root.setProperty('--card', `color-mix(in srgb, ${theme.swatches[0]} 82%, transparent)`);
+      root.setProperty('--card-text', theme.swatches[4]);
+      root.setProperty('--card-border', `color-mix(in srgb, ${theme.swatches[3]} 24%, transparent)`);
+      root.setProperty('--card-muted', 'rgba(255, 255, 255, 0.08)');
+      root.setProperty('--app-bg', `color-mix(in srgb, ${theme.swatches[0]} 94%, black)`);
+      root.setProperty('--app-surface', `color-mix(in srgb, ${theme.swatches[1]} 45%, ${theme.swatches[0]})`);
+    }
+
+    writeStorage(STORAGE_KEYS.theme, theme);
+    writeStorage(STORAGE_KEYS.colorMode, colorMode);
+  }, [theme, colorMode]);
+
+  useEffect(() => {
+    writeStorage(STORAGE_KEYS.wallpaperUrl, customWallpaperUrl);
+  }, [customWallpaperUrl]);
+
+  useEffect(() => {
+    writeStorage(STORAGE_KEYS.showWidgets, showWidgets);
+  }, [showWidgets]);
+
+  useEffect(() => {
+    writeStorage(STORAGE_KEYS.volume, volume);
+  }, [volume]);
+
+  useEffect(() => {
+    writeStorage(STORAGE_KEYS.isMuted, isMuted);
+  }, [isMuted]);
+
+  useEffect(() => {
+    writeStorage(STORAGE_KEYS.track, currentTrack);
+  }, [currentTrack]);
+
+  useEffect(() => {
+    writeStorage(STORAGE_KEYS.workspace, activeWorkspace);
+  }, [activeWorkspace]);
+
+  useEffect(() => {
+    writeStorage(STORAGE_KEYS.windows, windows);
+  }, [windows]);
+
+  const sendYtCommand = useCallback((func: string, args: unknown[] = []) => {
+    if (!ytIframeRef.current?.contentWindow) return;
+    ytIframeRef.current.contentWindow.postMessage(
+      JSON.stringify({ event: 'command', func, args }),
+      '*'
+    );
+  }, []);
+
+  const handleTogglePlay = useCallback(() => {
+    if (!currentTrack) {
+      setMusicModalOpen(true);
+      return;
+    }
+    setIsPlaying((prev) => {
+      const next = !prev;
+      sendYtCommand(next ? 'playVideo' : 'pauseVideo');
+      return next;
+    });
+  }, [currentTrack, sendYtCommand]);
+
+  const handleVolumeChange = useCallback(
+    (nextVol: number) => {
+      const clamped = Math.max(0, Math.min(100, nextVol));
+      setVolume(clamped);
+      if (clamped > 0 && isMuted) {
+        setIsMuted(false);
+        sendYtCommand('unMute');
+      }
+      sendYtCommand('setVolume', [clamped]);
+    },
+    [isMuted, sendYtCommand]
+  );
+
+  const handleToggleMute = useCallback(() => {
+    setIsMuted((prev) => {
+      const next = !prev;
+      sendYtCommand(next ? 'mute' : 'unMute');
+      if (!next) sendYtCommand('setVolume', [volume]);
+      return next;
+    });
+  }, [volume, sendYtCommand]);
+
+  const handleSelectTrack = useCallback((track: MusicTrack) => {
+    setAutoplayOnLoad(true);
+    setCurrentTrack(track);
+    setIsPlaying(true);
+  }, []);
 
   const handleSelectTheme = useCallback((next: ThemePalette) => {
     setThemeHistory((prev) =>
       prev[prev.length - 1].id === next.id ? prev : [...prev, next]
     );
   }, []);
+
+  const handleSelectWallpaper = useCallback(
+    async (imageUrl: string, label?: string) => {
+      setCustomWallpaperUrl(imageUrl);
+      try {
+        const extracted = await extractPaletteFromImage(imageUrl, theme, label);
+        handleSelectTheme(extracted);
+      } catch {
+        // Wallpaper still applies even if palette extraction fails
+      }
+    },
+    [theme, handleSelectTheme]
+  );
+
+  const handleResetWallpaper = useCallback(() => {
+    setCustomWallpaperUrl(null);
+    handleSelectTheme(THEME_PALETTES[3]);
+  }, [handleSelectTheme]);
+
+  const handleSyncWallpaperPalette = useCallback(async () => {
+    const src = customWallpaperUrl || defaultWallpaperImg;
+    try {
+      const extracted = await extractPaletteFromImage(src, theme, 'Wallpaper Sync');
+      handleSelectTheme(extracted);
+      setFlashMsg('Palette disesuaikan dengan wallpaper');
+      setTimeout(() => setFlashMsg(null), 1800);
+    } catch {
+      // ignore
+    }
+  }, [customWallpaperUrl, theme, handleSelectTheme]);
+
+  const handleResetSession = useCallback(() => {
+    try {
+      Object.values(STORAGE_KEYS).forEach((k) => localStorage.removeItem(k));
+      localStorage.removeItem('hypr_session_start');
+      localStorage.removeItem('hypr_custom_uptime');
+    } catch {
+      // ignore
+    }
+    setThemeHistory([THEME_PALETTES[3]]);
+    setColorMode('dark');
+    setCustomWallpaperUrl(null);
+    setCurrentTrack(null);
+    setIsPlaying(false);
+    setAutoplayOnLoad(false);
+    setVolume(75);
+    setIsMuted(false);
+    setShowWidgets(true);
+    setActiveWorkspace(1);
+    setWindows(getDefaultWindows());
+    setFlashMsg('Session berhasil di-reset ke default');
+    setTimeout(() => setFlashMsg(null), 2200);
+  }, [getDefaultWindows]);
+
+  const handleNextTheme = useCallback(() => {
+    const idx = THEME_PALETTES.findIndex((t) => t.id === theme.id);
+    const next = THEME_PALETTES[(idx + 1) % THEME_PALETTES.length];
+    handleSelectTheme(next);
+  }, [theme.id, handleSelectTheme]);
 
   const handleUndoTheme = useCallback(() => {
     setThemeHistory((prev) => (prev.length > 1 ? prev.slice(0, -1) : prev));
@@ -169,6 +394,26 @@ export function App() {
 
   const visibleWindows = windows.filter((w) => w.workspace === activeWorkspace);
   const highestZ = visibleWindows.reduce((m, w) => Math.max(m, w.zIndex), 0);
+  const hasMaximizedWindow = visibleWindows.some((w) => w.isMaximized && !w.isMinimized);
+  const [dockNearBottom, setDockNearBottom] = useState(false);
+
+  useEffect(() => {
+    if (!hasMaximizedWindow) {
+      setDockNearBottom(false);
+      return;
+    }
+    const onMove = (e: MouseEvent) => {
+      if (e.clientY >= window.innerHeight - 56) {
+        setDockNearBottom(true);
+      } else if (e.clientY < window.innerHeight - 116) {
+        setDockNearBottom(false);
+      }
+    };
+    window.addEventListener('mousemove', onMove);
+    return () => window.removeEventListener('mousemove', onMove);
+  }, [hasMaximizedWindow]);
+
+  const isDockHidden = hasMaximizedWindow && !dockNearBottom;
 
   const dockItems: { id: AppId; label: string; icon: React.ReactNode }[] = [
     { id: 'terminal', label: 'Terminal', icon: <Terminal className="w-4 h-4" /> },
@@ -179,22 +424,39 @@ export function App() {
     { id: 'contact', label: 'Contact', icon: <Mail className="w-4 h-4" /> },
   ];
 
+  const handleDesktopContextMenu = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement;
+    if (target.closest('input, textarea')) return;
+    e.preventDefault();
+    setContextMenuPos({ x: e.clientX, y: e.clientY });
+  }, []);
+
   return (
-    <div className="relative w-screen h-screen overflow-hidden">
-      <WallpaperBackdrop theme={theme} />
+    <div
+      onContextMenu={handleDesktopContextMenu}
+      className="relative w-screen h-screen overflow-hidden"
+    >
+      <WallpaperBackdrop theme={theme} wallpaperUrl={customWallpaperUrl} />
 
       <TopBar
-        activeWorkspace={activeWorkspace}
-        onSelectWorkspace={setActiveWorkspace}
-        windows={windows}
         onOpenApp={openApp}
         onOpenLauncher={() => setLauncherOpen(true)}
         theme={theme}
+        colorMode={colorMode}
+        onToggleColorMode={() => setColorMode((m) => (m === 'dark' ? 'light' : 'dark'))}
         isPlaying={isPlaying}
-        onTogglePlay={() => setIsPlaying((p) => !p)}
+        onTogglePlay={handleTogglePlay}
+        volume={volume}
+        isMuted={isMuted}
+        onVolumeChange={handleVolumeChange}
+        onToggleMute={handleToggleMute}
+        currentTrack={currentTrack}
+        onOpenMusicModal={() => setMusicModalOpen(true)}
         showWidgets={showWidgets}
         onToggleWidgets={() => setShowWidgets((s) => !s)}
+        onOpenWallpaperModal={() => setWallpaperModalOpen(true)}
         onScreenshot={handleScreenshot}
+        onResetSession={handleResetSession}
       />
 
       {showWidgets && (
@@ -204,6 +466,7 @@ export function App() {
           onUndoTheme={handleUndoTheme}
           canUndoTheme={themeHistory.length > 1}
           onOpenApp={openApp}
+          onSyncWallpaperPalette={handleSyncWallpaperPalette}
         />
       )}
 
@@ -244,6 +507,11 @@ export function App() {
               prev.map((w) => (w.id === win.id ? { ...w, x, y } : w))
             )
           }
+          onResize={(width, height) =>
+            setWindows((prev) =>
+              prev.map((w) => (w.id === win.id ? { ...w, width, height } : w))
+            )
+          }
         >
           {win.appId === 'terminal' && (
             <TerminalApp
@@ -265,8 +533,14 @@ export function App() {
         </HyprWindow>
       ))}
 
-      {/* Floating Hyprland Dock (Bottom Center) */}
-      <div className="fixed bottom-12 left-1/2 -translate-x-1/2 z-40">
+      {/* Floating Hyprland Dock (Bottom Center — auto-hides when maximized, reveals on bottom mouse hover) */}
+      <div
+        className={`fixed left-1/2 -translate-x-1/2 z-[60] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          hasMaximizedWindow ? 'bottom-4' : 'bottom-12'
+        } ${
+          isDockHidden ? 'translate-y-24 opacity-0 pointer-events-none' : 'translate-y-0 opacity-100'
+        }`}
+      >
         <div
           className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-2xl border-[2.5px] backdrop-blur-md shadow-xl"
           style={{
@@ -316,7 +590,45 @@ export function App() {
         </div>
       </div>
 
-      <CavaVisualizer theme={theme} isPlaying={isPlaying} />
+      <CavaVisualizer theme={theme} isPlaying={isPlaying} currentTrack={currentTrack} />
+
+      <MusicModal
+        isOpen={musicModalOpen}
+        onClose={() => setMusicModalOpen(false)}
+        theme={theme}
+        currentTrack={currentTrack}
+        isPlaying={isPlaying}
+        volume={volume}
+        isMuted={isMuted}
+        onVolumeChange={handleVolumeChange}
+        onToggleMute={handleToggleMute}
+        onSelectTrack={handleSelectTrack}
+        onTogglePlay={handleTogglePlay}
+      />
+
+      <WallpaperModal
+        isOpen={wallpaperModalOpen}
+        onClose={() => setWallpaperModalOpen(false)}
+        theme={theme}
+        onSelectWallpaper={handleSelectWallpaper}
+        onResetWallpaper={handleResetWallpaper}
+        hasCustomWallpaper={Boolean(customWallpaperUrl)}
+      />
+
+      {currentTrack && (
+        <iframe
+          ref={ytIframeRef}
+          key={currentTrack.videoId}
+          src={`https://www.youtube.com/embed/${currentTrack.videoId}?autoplay=${autoplayOnLoad ? 1 : 0}&enablejsapi=1&loop=1&playlist=${currentTrack.videoId}`}
+          title={currentTrack.title}
+          allow="autoplay; encrypted-media"
+          onLoad={() => {
+            sendYtCommand('setVolume', [volume]);
+            if (isMuted) sendYtCommand('mute');
+          }}
+          className="fixed -left-[9999px] -top-[9999px] w-1 h-1 opacity-0 pointer-events-none"
+        />
+      )}
 
       <AppLauncher
         isOpen={launcherOpen}
@@ -324,6 +636,20 @@ export function App() {
         onOpenApp={openApp}
         onSelectTheme={handleSelectTheme}
         theme={theme}
+      />
+
+      <ContextMenu
+        position={contextMenuPos}
+        onClose={() => setContextMenuPos(null)}
+        theme={theme}
+        showWidgets={showWidgets}
+        onOpenApp={openApp}
+        onOpenLauncher={() => setLauncherOpen(true)}
+        onOpenMusicModal={() => setMusicModalOpen(true)}
+        onToggleWidgets={() => setShowWidgets((s) => !s)}
+        onNextTheme={handleNextTheme}
+        onScreenshot={handleScreenshot}
+        onResetSession={handleResetSession}
       />
 
       {/* Hyprshot Toast */}

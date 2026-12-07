@@ -66,22 +66,22 @@ export const FileManagerApp: React.FC<FileManagerAppProps> = ({
   return (
     <div
       className="h-full flex flex-col text-xs"
-      style={{ backgroundColor: theme.swatches[4], color: theme.swatches[0] }}
+      style={{ backgroundColor: 'var(--app-bg)', color: 'var(--card-text)' }}
     >
       {/* Top Toolbar */}
       <div
-        className="flex items-center justify-between gap-2 px-3 py-2 border-b-2 shrink-0"
+        className="flex items-center justify-between gap-2 px-3 py-2 border-b shrink-0"
         style={{
-          backgroundColor: '#fff',
-          borderColor: theme.swatches[0],
+          backgroundColor: 'var(--app-surface)',
+          borderColor: 'var(--card-border)',
         }}
       >
         <div className="flex items-center gap-1.5 min-w-0">
           <button
             onClick={() => setPath((p) => p.slice(0, -1))}
             disabled={path.length === 0}
-            className="p-1.5 rounded-lg border hover:bg-black/5 disabled:opacity-35 cursor-pointer"
-            style={{ borderColor: theme.swatches[0] }}
+            className="p-1.5 rounded-lg border hover:brightness-95 disabled:opacity-35 cursor-pointer"
+            style={{ borderColor: 'var(--card-border)', backgroundColor: 'var(--card-muted)' }}
             title="Up one level"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
@@ -91,8 +91,8 @@ export const FileManagerApp: React.FC<FileManagerAppProps> = ({
           <div
             className="flex items-center gap-1 px-2.5 py-1 rounded-lg border font-mono-code text-[11px] overflow-x-auto"
             style={{
-              backgroundColor: theme.swatches[4],
-              borderColor: theme.swatches[0],
+              backgroundColor: 'var(--card-muted)',
+              borderColor: 'var(--card-border)',
             }}
           >
             <button
@@ -120,8 +120,9 @@ export const FileManagerApp: React.FC<FileManagerAppProps> = ({
             onClick={() => setViewMode('grid')}
             className="p-1.5 rounded-lg border cursor-pointer"
             style={{
-              borderColor: theme.swatches[0],
-              backgroundColor: viewMode === 'grid' ? theme.swatches[3] : '#fff',
+              borderColor: 'var(--card-border)',
+              backgroundColor: viewMode === 'grid' ? theme.swatches[3] : 'var(--card-muted)',
+              color: viewMode === 'grid' ? theme.swatches[0] : undefined,
             }}
           >
             <LayoutGrid className="w-3.5 h-3.5" />
@@ -130,8 +131,9 @@ export const FileManagerApp: React.FC<FileManagerAppProps> = ({
             onClick={() => setViewMode('list')}
             className="p-1.5 rounded-lg border cursor-pointer"
             style={{
-              borderColor: theme.swatches[0],
-              backgroundColor: viewMode === 'list' ? theme.swatches[3] : '#fff',
+              borderColor: 'var(--card-border)',
+              backgroundColor: viewMode === 'list' ? theme.swatches[3] : 'var(--card-muted)',
+              color: viewMode === 'list' ? theme.swatches[0] : undefined,
             }}
           >
             <List className="w-3.5 h-3.5" />
@@ -143,10 +145,10 @@ export const FileManagerApp: React.FC<FileManagerAppProps> = ({
       <div className="flex-1 flex min-h-0">
         {/* Sidebar */}
         <aside
-          className="hidden sm:flex flex-col w-40 p-2.5 gap-1 border-r-2 shrink-0"
+          className="hidden sm:flex flex-col w-40 p-2.5 gap-1 border-r shrink-0"
           style={{
-            backgroundColor: '#FAF6F9',
-            borderColor: theme.swatches[0],
+            backgroundColor: 'var(--app-surface)',
+            borderColor: 'var(--card-border)',
           }}
         >
           <div className="text-[10px] font-extrabold uppercase tracking-wider opacity-55 px-2 mb-1">
@@ -166,7 +168,7 @@ export const FileManagerApp: React.FC<FileManagerAppProps> = ({
                   active
                     ? {
                         backgroundColor: theme.swatches[3],
-                        border: `1.5px solid ${theme.swatches[0]}`,
+                        color: theme.swatches[0],
                       }
                     : undefined
                 }
@@ -191,10 +193,11 @@ export const FileManagerApp: React.FC<FileManagerAppProps> = ({
                     onDoubleClick={() => {
                       if (item.openApp) onOpenApp(item.openApp);
                     }}
-                    className="flex flex-col items-center text-center p-2.5 rounded-xl border-2 transition hover:-translate-y-0.5 cursor-pointer"
+                    className="flex flex-col items-center text-center p-2.5 rounded-xl border transition hover:-translate-y-0.5 cursor-pointer"
                     style={{
-                      backgroundColor: isSelected ? theme.swatches[3] : '#fff',
-                      borderColor: theme.swatches[0],
+                      backgroundColor: isSelected ? theme.swatches[3] : 'var(--app-surface)',
+                      borderColor: 'var(--card-border)',
+                      color: isSelected ? theme.swatches[0] : undefined,
                     }}
                   >
                     {item.type === 'dir' ? (
@@ -226,8 +229,11 @@ export const FileManagerApp: React.FC<FileManagerAppProps> = ({
                 <button
                   key={item.name}
                   onClick={() => handleOpenItem(item)}
-                  className="w-full flex items-center justify-between px-3 py-2 rounded-xl border-2 bg-white hover:brightness-95 cursor-pointer"
-                  style={{ borderColor: theme.swatches[0] }}
+                  className="w-full flex items-center justify-between px-3 py-2 rounded-xl border hover:brightness-95 cursor-pointer"
+                  style={{
+                    borderColor: 'var(--card-border)',
+                    backgroundColor: 'var(--app-surface)',
+                  }}
                 >
                   <div className="flex items-center gap-2 font-bold">
                     {item.type === 'dir' ? (
@@ -250,10 +256,16 @@ export const FileManagerApp: React.FC<FileManagerAppProps> = ({
         {/* File Preview Pane */}
         {selectedFile && (
           <div
-            className="hidden md:flex flex-col w-64 border-l-2 bg-white p-3 shrink-0"
-            style={{ borderColor: theme.swatches[0] }}
+            className="hidden md:flex flex-col w-64 border-l p-3 shrink-0"
+            style={{
+              borderColor: 'var(--card-border)',
+              backgroundColor: 'var(--app-surface)',
+            }}
           >
-            <div className="flex items-center justify-between pb-2 border-b border-black/10">
+            <div
+              className="flex items-center justify-between pb-2 border-b"
+              style={{ borderColor: 'var(--card-border)' }}
+            >
               <span className="font-extrabold truncate">{selectedFile.name}</span>
               <span className="text-[10px] font-mono-code opacity-60">
                 {selectedFile.size}
@@ -265,10 +277,11 @@ export const FileManagerApp: React.FC<FileManagerAppProps> = ({
             {selectedFile.openApp && (
               <button
                 onClick={() => onOpenApp(selectedFile.openApp!)}
-                className="mt-2 w-full flex items-center justify-center gap-1.5 py-2 rounded-xl border-2 font-extrabold transition hover:brightness-95 cursor-pointer"
+                className="mt-2 w-full flex items-center justify-center gap-1.5 py-2 rounded-xl border font-extrabold transition hover:brightness-95 cursor-pointer"
                 style={{
                   backgroundColor: theme.swatches[3],
-                  borderColor: theme.swatches[0],
+                  borderColor: 'var(--card-border)',
+                  color: theme.swatches[0],
                 }}
               >
                 <ExternalLink className="w-3.5 h-3.5" />

@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { Maximize2, Minimize2, Minus, Pin, X } from 'lucide-react';
 import type { ThemePalette } from '../data/themes';
 import type { WindowInstance } from '../types/window';
@@ -13,6 +13,7 @@ interface HyprWindowProps {
   onToggleMaximize: () => void;
   onToggleFloating: () => void;
   onMove: (x: number, y: number) => void;
+  onResize: (width: number, height: number) => void;
   children: React.ReactNode;
 }
 
@@ -26,18 +27,28 @@ export const HyprWindow: React.FC<HyprWindowProps> = ({
   onToggleMaximize,
   onToggleFloating,
   onMove,
+  onResize,
   children,
 }) => {
   const dragRef = useRef<{ startX: number; startY: number; winX: number; winY: number } | null>(
     null
   );
-
-  if (win.isMinimized) return null;
+  const resizeRef = useRef<{
+    dir: 'right' | 'bottom' | 'corner';
+    startX: number;
+    startY: number;
+    startW: number;
+    startH: number;
+  } | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [isResizing, setIsResizing] = useState(false);
+  const [isClosing, setIsClosing] = useState(false);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (win.isMaximized) return;
+    if (win.isMaximized || win.isMinimized || isClosing) return;
     if ((e.target as HTMLElement).closest('button')) return;
     onFocus();
+    setIsDragging(true);
     dragRef.current = {
       startX: e.clientX,
       startY: e.clientY,
@@ -52,41 +63,104 @@ export const HyprWindow: React.FC<HyprWindowProps> = ({
     const dx = e.clientX - dragRef.current.startX;
     const dy = e.clientY - dragRef.current.startY;
     const nextX = Math.max(8, Math.min(window.innerWidth - 160, dragRef.current.winX + dx));
-    const nextY = Math.max(44, Math.min(window.innerHeight - 100, dragRef.current.winY + dy));
+    const nextY = Math.max(52, Math.min(window.innerHeight - 100, dragRef.current.winY + dy));
     onMove(nextX, nextY);
   };
 
   const handlePointerUp = () => {
     dragRef.current = null;
+    setIsDragging(false);
   };
 
-  const style: React.CSSProperties = win.isMaximized
+  const handleResizeDown =
+    (dir: 'right' | 'bottom' | 'corner') => (e: React.PointerEvent<HTMLDivElement>) => {
+      if (win.isMaximized || win.isMinimized || isClosing) return;
+      e.stopPropagation();
+      onFocus();
+      setIsResizing(true);
+      resizeRef.current = {
+        dir,
+        startX: e.clientX,
+        startY: e.clientY,
+        startW: win.width,
+        startH: win.height,
+      };
+      e.currentTarget.setPointerCapture(e.pointerId);
+    };
+
+  const handleResizeMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!resizeRef.current || win.isMaximized) return;
+    const { dir, startX, startY, startW, startH } = resizeRef.current;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    const maxW = Math.max(340, window.innerWidth - win.x - 12);
+    const maxH = Math.max(240, window.innerHeight - win.y - 60);
+    const nextW =
+      dir === 'right' || dir === 'corner'
+        ? Math.max(340, Math.min(maxW, startW + dx))
+        : startW;
+    const nextH =
+      dir === 'bottom' || dir === 'corner'
+        ? Math.max(240, Math.min(maxH, startH + dy))
+        : startH;
+    onResize(nextW, nextH);
+  };
+
+  const handleResizeUp = () => {
+    resizeRef.current = null;
+    setIsResizing(false);
+  };
+
+  const handleClose = () => {
+    if (isClosing) return;
+    setIsClosing(true);
+    window.setTimeout(() => {
+      onClose();
+    }, 180);
+  };
+
+  const rectStyle: React.CSSProperties = win.isMaximized
     ? {
-        left: 12,
-        top: 44,
-        width: 'calc(100vw - 24px)',
-        height: 'calc(100vh - 108px)',
-        zIndex: win.zIndex,
+        left: 10,
+        top: 50,
+        width: 'calc(100vw - 20px)',
+        height: 'calc(100vh - 60px)',
       }
     : {
         left: win.x,
         top: win.y,
         width: win.width,
         height: win.height,
-        zIndex: win.zIndex,
       };
+
+  const transformValue = win.isMinimized
+    ? 'translateY(38vh) scale(0.42)'
+    : isClosing
+      ? 'scale(0.92) translateY(10px)'
+      : 'translateY(0) scale(1)';
 
   return (
     <div
       onMouseDown={onFocus}
+      aria-hidden={win.isMinimized}
       style={{
-        ...style,
+        ...rectStyle,
+        zIndex: win.zIndex,
+        transform: transformValue,
+        opacity: win.isMinimized || isClosing ? 0 : 1,
+        pointerEvents: win.isMinimized || isClosing ? 'none' : 'auto',
         borderColor: isActive ? theme.swatches[3] : theme.swatches[1],
         boxShadow: isActive
           ? `0 18px 48px rgba(0,0,0,0.52), 0 0 0 2px ${theme.swatches[0]}`
           : '0 10px 28px rgba(0,0,0,0.35)',
+        transition:
+          isDragging || isResizing
+            ? 'box-shadow 150ms ease, border-color 150ms ease'
+            : 'left 280ms cubic-bezier(0.22, 1, 0.36, 1), top 280ms cubic-bezier(0.22, 1, 0.36, 1), width 280ms cubic-bezier(0.22, 1, 0.36, 1), height 280ms cubic-bezier(0.22, 1, 0.36, 1), transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease, box-shadow 150ms ease, border-color 150ms ease',
       }}
-      className="fixed rounded-2xl border-[2.5px] overflow-hidden flex flex-col transition-[box-shadow,border-color] duration-150 max-w-[calc(100vw-16px)] max-h-[calc(100vh-100px)]"
+      className={`fixed rounded-2xl border-[2.5px] overflow-hidden flex flex-col hypr-window-enter will-change-transform ${
+        win.isMaximized ? '' : 'max-w-[calc(100vw-16px)] max-h-[calc(100vh-72px)]'
+      }`}
     >
       {/* Hyprland Titlebar */}
       <div
@@ -107,9 +181,6 @@ export const HyprWindow: React.FC<HyprWindowProps> = ({
             style={{ backgroundColor: isActive ? theme.swatches[3] : theme.swatches[2] }}
           />
           <span className="text-xs font-extrabold truncate">{win.title}</span>
-          <span className="hidden sm:inline-block text-[9px] font-mono-code px-1.5 py-0.5 rounded bg-white/10 opacity-75">
-            WS {win.workspace} • {win.isFloating ? 'float' : 'tile'}
-          </span>
         </div>
 
         <div className="flex items-center gap-1.5">
@@ -139,7 +210,7 @@ export const HyprWindow: React.FC<HyprWindowProps> = ({
             )}
           </button>
           <button
-            onClick={onClose}
+            onClick={handleClose}
             title="Close Window"
             className="p-1 rounded-md hover:bg-rose-500/80 transition cursor-pointer"
           >
@@ -150,6 +221,31 @@ export const HyprWindow: React.FC<HyprWindowProps> = ({
 
       {/* Window Content */}
       <div className="flex-1 min-h-0 overflow-hidden">{children}</div>
+
+      {/* Windows-style Resize Handles */}
+      {!win.isMaximized && !win.isMinimized && (
+        <>
+          <div
+            onPointerDown={handleResizeDown('right')}
+            onPointerMove={handleResizeMove}
+            onPointerUp={handleResizeUp}
+            className="absolute top-9 bottom-3 right-0 w-1.5 cursor-ew-resize z-20"
+          />
+          <div
+            onPointerDown={handleResizeDown('bottom')}
+            onPointerMove={handleResizeMove}
+            onPointerUp={handleResizeUp}
+            className="absolute bottom-0 left-3 right-3 h-1.5 cursor-ns-resize z-20"
+          />
+          <div
+            onPointerDown={handleResizeDown('corner')}
+            onPointerMove={handleResizeMove}
+            onPointerUp={handleResizeUp}
+            title="Resize window"
+            className="absolute bottom-0 right-0 w-4 h-4 cursor-nwse-resize z-30"
+          />
+        </>
+      )}
     </div>
   );
 };

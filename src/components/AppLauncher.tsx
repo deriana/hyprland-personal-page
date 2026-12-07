@@ -85,12 +85,14 @@ export const AppLauncher: React.FC<AppLauncherProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg rice-card overflow-hidden"
-        style={{ color: theme.swatches[0] }}
+        className="w-full max-w-lg rice-card overflow-hidden hypr-window-enter"
       >
         <div
-          className="flex items-center gap-2.5 px-4 py-3 border-b-2 bg-white"
-          style={{ borderColor: theme.swatches[0] }}
+          className="flex items-center gap-2.5 px-4 py-3 border-b"
+          style={{
+            backgroundColor: 'var(--app-surface)',
+            borderColor: 'var(--card-border)',
+          }}
         >
           <Search className="w-4 h-4 opacity-60" />
           <input
@@ -105,14 +107,20 @@ export const AppLauncher: React.FC<AppLauncherProps> = ({
               }
             }}
             placeholder="Rofi Launcher — cari aplikasi atau tema..."
-            className="flex-1 bg-transparent outline-none text-sm font-semibold"
+            className="flex-1 bg-transparent outline-none text-sm font-semibold placeholder:opacity-55"
           />
-          <kbd className="text-[10px] font-mono-code px-1.5 py-0.5 rounded bg-black/10">
+          <kbd
+            className="text-[10px] font-mono-code px-1.5 py-0.5 rounded"
+            style={{ backgroundColor: 'var(--card-muted)' }}
+          >
             ESC
           </kbd>
         </div>
 
-        <div className="max-h-80 overflow-y-auto hypr-scroll p-2.5 space-y-3 bg-[#FAF6F9]">
+        <div
+          className="max-h-80 overflow-y-auto hypr-scroll p-2.5 space-y-3"
+          style={{ backgroundColor: 'var(--app-bg)' }}
+        >
           {matchedApps.length > 0 && (
             <div>
               <div className="text-[10px] font-extrabold uppercase tracking-wider opacity-55 px-2 mb-1">
@@ -126,13 +134,21 @@ export const AppLauncher: React.FC<AppLauncherProps> = ({
                       onOpenApp(app.id);
                       onClose();
                     }}
-                    className="w-full flex items-center gap-3 px-3 py-2 rounded-xl border-2 border-transparent hover:border-black/80 hover:bg-white transition text-left cursor-pointer"
+                    className="w-full flex items-center gap-3 px-3 py-2 rounded-xl border border-transparent hover:border-current/20 transition text-left cursor-pointer"
+                    style={{ backgroundColor: 'transparent' }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.backgroundColor = 'var(--app-surface)';
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.backgroundColor = 'transparent';
+                    }}
                   >
                     <div
-                      className="w-8 h-8 rounded-lg border-2 flex items-center justify-center shrink-0"
+                      className="w-8 h-8 rounded-lg border flex items-center justify-center shrink-0"
                       style={{
                         backgroundColor: theme.swatches[3],
-                        borderColor: theme.swatches[0],
+                        borderColor: 'var(--card-border)',
+                        color: theme.swatches[0],
                       }}
                     >
                       {app.icon}
@@ -160,7 +176,13 @@ export const AppLauncher: React.FC<AppLauncherProps> = ({
                       onSelectTheme(t);
                       onClose();
                     }}
-                    className="flex items-center justify-between px-3 py-2 rounded-xl border-2 border-transparent hover:border-black/80 hover:bg-white transition cursor-pointer"
+                    className="flex items-center justify-between px-3 py-2 rounded-xl border border-transparent hover:border-current/20 transition cursor-pointer"
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.backgroundColor = 'var(--app-surface)';
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.backgroundColor = 'transparent';
+                    }}
                   >
                     <span className="flex items-center gap-2 text-xs font-bold">
                       <Palette className="w-3.5 h-3.5" /> {t.name}
