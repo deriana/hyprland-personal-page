@@ -247,12 +247,20 @@ export function pickRandomAzuki(exclude?: string): string {
 export const PROJECTS_PER_PAGE = 4;
 
 export const HELLO_SNIPPETS = [
-  'console.log("Hello, World!");',
-  'fmt.Println("Hello, World!")',
-  'System.out.println("Hello, World!");',
-  'print("Hello, World!")',
-  'echo "Hello, World!";',
-  'println!("Hello, World!");',
+  'console.log("Hello, World!");',       // JavaScript / TypeScript
+  'fmt.Println("Hello, World!")',        // Go
+  'System.out.println("Hello, World!");',// Java
+  'print("Hello, World!")',              // Python
+  'echo "Hello, World!";',               // PHP
+  'println!("Hello, World!");',          // Rust
+  'printf("Hello, World!\\n");',         // C
+  'echo "Hello, World!"',                // Bash / Fish Shell
+  '01001000 01001001',                   // Binary ("HI")
+  '.... . .-.. .-.. ---',                // Morse ("HELLO")
+  '0x48 0x45 0x4C 0x4C 0x4F',            // Hex ("HELLO")
+  'Hello, World!',                       // English
+  'Halo, Dunia!',                        // Indonesian
+  'こんにちは、世界！',                    // Japanese
 ];
 
 export interface NeutralTokens {
