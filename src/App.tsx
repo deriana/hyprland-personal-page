@@ -13,6 +13,7 @@ import { CavaVisualizer } from './components/CavaVisualizer';
 import { DesktopWidgets } from './components/DesktopWidgets';
 import { HyprWindow } from './components/HyprWindow';
 import type { MusicTrack } from './components/MusicModal';
+import { TerminalIntroLoader } from './components/TerminalIntroLoader';
 import { TopBar } from './components/TopBar';
 import { WallpaperBackdrop } from './components/WallpaperBackdrop';
 import defaultWallpaperImg from './assets/wallpaper.jpg';
@@ -195,6 +196,7 @@ export function App() {
     if (Array.isArray(saved)) return saved;
     return getDefaultWindows();
   });
+  const [showIntroLoader, setShowIntroLoader] = useState(true);
   const [topZ, setTopZ] = useState(() =>
     windows.reduce((max, w) => Math.max(max, w.zIndex), 30)
   );
@@ -648,6 +650,10 @@ export function App() {
       className="relative w-screen h-screen overflow-hidden"
     >
       <WallpaperBackdrop theme={theme} wallpaperUrl={customWallpaperUrl} />
+
+      {showIntroLoader && (
+        <TerminalIntroLoader onDone={() => setShowIntroLoader(false)} />
+      )}
 
       {viewMode === 'simple' ? (
         <Suspense fallback={null}>

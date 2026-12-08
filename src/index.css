@@ -27,6 +27,10 @@ body {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
+.font-display {
+  font-family: 'Syne', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
 /* Hyprland Rice Widget Card Style (refined dark frosted glassmorphism) */
 .rice-card {
   background-color: var(--card);

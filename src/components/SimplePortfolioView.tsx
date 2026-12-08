@@ -642,7 +642,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                     />
                   </span>
                   <h1
-                    className={`text-[36px] leading-[42px] md:text-[64px] md:leading-[72px] tracking-[-0.5px] md:tracking-[-1.5px] font-extrabold ${neutral.textHighlight}`}
+                    className={`font-display text-[36px] leading-[42px] md:text-[64px] md:leading-[72px] tracking-[-0.5px] md:tracking-[-1.5px] font-extrabold ${neutral.textHighlight}`}
                   >
                     {PROFILE.fullName}
                   </h1>
