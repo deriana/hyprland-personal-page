@@ -182,7 +182,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
               </div>
 
               {/* Miniature Desktop Shell (Desktop / Tablet) */}
-              <div className="hidden md:flex relative z-10 p-3 sm:p-4 flex-col justify-between gap-3 min-h-[540px] lg:min-h-[580px]">
+              <div className="hidden md:flex relative z-10 p-3 sm:p-4 flex-col justify-between gap-3 min-h-[540px] lg:min-h-[580px] pointer-events-none">
                 {/* Mini TopBar */}
                 <div className="relative flex items-center justify-between gap-2 text-[10px] font-semibold">
                   {/* Left: Unified Apps + Music Pill (matches TopBar.tsx) */}
