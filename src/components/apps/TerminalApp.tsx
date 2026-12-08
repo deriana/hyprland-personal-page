@@ -36,15 +36,20 @@ function resolvePath(parts: string[]): VfsNode | null {
   return curr;
 }
 
-const FASTFETCH_ART = `   /\\        ${PROFILE.name.toLowerCase()}@${PROFILE.host}
-  /  \\       -------------------------
- / /\\ \\      OS      : ${PROFILE.distro}
-/ ____ \\     WM      : ${PROFILE.desktop} (Wayland)
-\\______/     Shell   : ${PROFILE.shell}
-             Role    : ${PROFILE.role}
-             Location: ${PROFILE.location}
-             Uptime  : ${PROFILE.uptime}
-             Status  : ${PROFILE.availability}`;
+const FASTFETCH_ART = `⣇⣿⠘⣿⣿⣿⡿⡿⣟⣟⢟⢟⢝⠵⡝⣿⡿⢂⣼⣿⣷⣌⠩⡫⡻⣝⠹⢿⣿⣷   ${PROFILE.name.toLowerCase()}@${PROFILE.host}
+⡆⣿⣆⠱⣝⡵⣝⢅⠙⣿⢕⢕⢕⢕⢝⣥⢒⠅⣿⣿⣿⡿⣳⣌⠪⡪⣡⢑⢝⣇   -------------------------
+⡆⣿⣿⣦⠹⣳⣳⣕⢅⠈⢗⢕⢕⢕⢕⢕⢈⢆⠟⠋⠉⠁⠉⠉⠁⠈⠼⢐⢕⢽   OS      : ${PROFILE.distro}
+⡗⢰⣶⣶⣦⣝⢝⢕⢕⠅⡆⢕⢕⢕⢕⢕⣴⠏⣠⡶⠛⡉⡉⡛⢶⣦⡀⠐⣕⢕   WM      : ${PROFILE.desktop} (Wayland)
+⡝⡄⢻⢟⣿⣿⣷⣕⣕⣅⣿⣔⣕⣵⣵⣿⣿⢠⣿⢠⣮⡈⣌⠨⠅⠹⣷⡀⢱⢕   Shell   : ${PROFILE.shell}
+⡝⡵⠟⠈⢀⣀⣀⡀⠉⢿⣿⣿⣿⣿⣿⣿⣿⣼⣿⢈⡋⠴⢿⡟⣡⡇⣿⡇⡀⢕   Role    : ${PROFILE.role}
+⡝⠁⣠⣾⠟⡉⡉⡉⠻⣦⣻⣿⣿⣿⣿⣿⣿⣿⣿⣧⠸⣿⣦⣥⣿⡇⡿⣰⢗⢄   Location: ${PROFILE.location}
+⠁⢰⣿⡏⣴⣌⠈⣌⠡⠈⢻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣬⣉⣉⣁⣄⢖⢕⢕⢕   Uptime  : ${PROFILE.uptime}
+⡀⢻⣿⡇⢙⠁⠴⢿⡟⣡⡆⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣵⣵⣿   Status  : ${PROFILE.availability}
+⡻⣄⣻⣿⣌⠘⢿⣷⣥⣿⠇⣿⣿⣿⣿⣿⣿⠛⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⣷⢄⠻⣿⣟⠿⠦⠍⠉⣡⣾⣿⣿⣿⣿⣿⣿⢸⣿⣦⠙⣿⣿⣿⣿⣿⣿⣿⣿⠟
+⡕⡑⣑⣈⣻⢗⢟⢞⢝⣻⣿⣿⣿⣿⣿⣿⣿⠸⣿⠿⠃⣿⣿⣿⣿⣿⣿⡿⠁⣠
+⡝⡵⡈⢟⢕⢕⢕⢕⣵⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣶⣿⣿⣿⣿⣿⠿⠋⣀⣈⠙
+⡝⡵⡕⡀⠑⠳⠿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠛⢉⡠⡲⡫⡪⡪⡣`;
 
 export const TerminalApp: React.FC<TerminalAppProps> = ({
   theme,
@@ -340,6 +345,11 @@ export const TerminalApp: React.FC<TerminalAppProps> = ({
               </div>
             ) : (
               <div
+                className={
+                  line.text === FASTFETCH_ART
+                    ? 'text-[10px] sm:text-[10.5px] leading-[1.15] whitespace-pre overflow-x-auto no-scrollbar'
+                    : undefined
+                }
                 style={{
                   color:
                     line.type === 'error'

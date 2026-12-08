@@ -10,27 +10,38 @@ interface YtSearchItem {
   thumbnail: string;
 }
 
-function extractVideoRenderers(node: unknown, out: YtSearchItem[] = []): YtSearchItem[] {
-  if (!node || typeof node !== 'object' || out.length >= 8) return out;
+function extractMusicItems(node: unknown, out: YtSearchItem[] = []): YtSearchItem[] {
+  if (!node || typeof node !== 'object' || out.length >= 10) return out;
 
   if (Array.isArray(node)) {
     for (const item of node) {
-      if (out.length >= 8) break;
-      extractVideoRenderers(item, out);
+      if (out.length >= 10) break;
+      extractMusicItems(item, out);
     }
     return out;
   }
 
   const obj = node as Record<string, unknown>;
-  if (obj.videoRenderer && typeof obj.videoRenderer === 'object') {
-    const vr = obj.videoRenderer as Record<string, any>;
-    const videoId = vr.videoId;
-    const title = vr.title?.runs?.[0]?.text || vr.title?.simpleText;
-    const author =
-      vr.ownerText?.runs?.[0]?.text || vr.longBylineText?.runs?.[0]?.text || 'YouTube';
-    const duration = vr.lengthText?.simpleText || '';
-    const thumbs = vr.thumbnail?.thumbnails;
-    const thumbnail = Array.isArray(thumbs) && thumbs.length > 0 ? thumbs[thumbs.length - 1].url : '';
+  if (obj.musicResponsiveListItemRenderer && typeof obj.musicResponsiveListItemRenderer === 'object') {
+    const r = obj.musicResponsiveListItemRenderer as Record<string, any>;
+    const videoId =
+      r.playlistItemData?.videoId ||
+      r.overlay?.musicItemThumbnailOverlayRenderer?.content?.musicPlayButtonRenderer
+        ?.playNavigationEndpoint?.watchEndpoint?.videoId;
+    const cols = Array.isArray(r.flexColumns) ? r.flexColumns : [];
+    const title = cols[0]?.musicResponsiveListItemFlexColumnRenderer?.text?.runs?.[0]?.text;
+    const subRuns = cols[1]?.musicResponsiveListItemFlexColumnRenderer?.text?.runs;
+    const subText = Array.isArray(subRuns) ? subRuns.map((x: any) => x.text).join('') : '';
+    const parts = subText
+      .split('•')
+      .map((s: string) => s.trim())
+      .filter(Boolean);
+    const lastPart = parts[parts.length - 1] || '';
+    const duration = /^\d+:\d{2}(:\d{2})?$/.test(lastPart) ? parts.pop() || '' : '';
+    const author = parts[0] || 'YouTube Music';
+    const thumbs = r.thumbnail?.musicThumbnailRenderer?.thumbnail?.thumbnails;
+    const thumbnail =
+      Array.isArray(thumbs) && thumbs.length > 0 ? thumbs[thumbs.length - 1].url : '';
 
     if (videoId && title) {
       out.push({ videoId, title, author, duration, thumbnail });
@@ -39,10 +50,81 @@ function extractVideoRenderers(node: unknown, out: YtSearchItem[] = []): YtSearc
   }
 
   for (const val of Object.values(obj)) {
-    if (out.length >= 8) break;
-    extractVideoRenderers(val, out);
+    if (out.length >= 10) break;
+    extractMusicItems(val, out);
   }
   return out;
+}
+
+async function fetchSafebooruPosts(tags: string, pid = 0): Promise<Array<Record<string, any>>> {
+  const safebooruUrl = `https://safebooru.org/index.php?page=dapi&s=post&q=index&json=1&limit=24&pid=${pid}${tags ? `&tags=${encodeURIComponent(tags)}` : ''}`;
+  const sbRes = await fetch(safebooruUrl, {
+    headers: { 'User-Agent': 'HyprPortfolio/1.0' },
+  });
+  const sbText = await sbRes.text();
+  if (sbRes.ok && sbText.trim().startsWith('[')) {
+    return JSON.parse(sbText) as Array<Record<string, any>>;
+  }
+  return [];
+}
+
+async function fetchSafebooruAutocomplete(query: string): Promise<string[]> {
+  const acUrl = `https://safebooru.org/autocomplete.php?q=${encodeURIComponent(query)}`;
+  const res = await fetch(acUrl, {
+    headers: { 'User-Agent': 'HyprPortfolio/1.0' },
+  });
+  const text = await res.text();
+  if (res.ok && text.trim().startsWith('[')) {
+    const json = JSON.parse(text) as Array<{ value?: string }>;
+    return json.map((item) => item.value || '').filter(Boolean);
+  }
+  return [];
+}
+
+async function searchSafebooruSmart(rawQuery: string): Promise<Array<Record<string, any>>> {
+  const directTags = rawQuery.split(/\s+/).filter(Boolean).slice(0, 4).join(' ');
+  const direct = await fetchSafebooruPosts(directTags, 0);
+  if (direct.length > 0) return direct;
+
+  // Safebooru tags use underscores and parenthesized series (e.g. nahida_(genshin_impact))
+  const words = rawQuery.toLowerCase().split(/[\s-]+/).filter(Boolean);
+  if (words.length === 0) return [];
+
+  if (words.length > 1) {
+    const underscored = words.join('_');
+    const underRes = await fetchSafebooruPosts(underscored, 0);
+    if (underRes.length > 0) return underRes;
+  }
+
+  const acQueries = words.length >= 2 ? [words.slice(0, 2).join('_'), words[0]] : [words[0]];
+  const candidates: string[] = [];
+  for (const aq of acQueries) {
+    const list = await fetchSafebooruAutocomplete(aq);
+    for (const tag of list) {
+      if (!candidates.includes(tag)) candidates.push(tag);
+    }
+  }
+
+  if (candidates.length > 0) {
+    const scored = candidates
+      .map((tag) => {
+        const lower = tag.toLowerCase();
+        const hits = words.filter((w) => lower.includes(w)).length;
+        return { tag, hits };
+      })
+      .sort((a, b) => b.hits - a.hits);
+
+    const best = scored[0].tag;
+    const remaining = words.filter((w) => !best.toLowerCase().includes(w));
+    if (remaining.length > 0) {
+      const combinedRes = await fetchSafebooruPosts(`${best} ${remaining.join('_')}`, 0);
+      if (combinedRes.length > 0) return combinedRes;
+    }
+    const bestRes = await fetchSafebooruPosts(best, 0);
+    if (bestRes.length > 0) return bestRes;
+  }
+
+  return fetchSafebooruPosts(`${words[0]}*`, 0);
 }
 
 function youtubeSearchPlugin(): Plugin {
@@ -60,26 +142,40 @@ function youtubeSearchPlugin(): Plugin {
             return;
           }
 
-          const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;
-          const response = await fetch(ytUrl, {
-            headers: {
-              'User-Agent':
-                'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
-              'Accept-Language': 'en-US,en;q=0.9',
-            },
-          });
+          const response = await fetch(
+            'https://music.youtube.com/youtubei/v1/search?prettyPrint=false',
+            {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'User-Agent':
+                  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+                Origin: 'https://music.youtube.com',
+                Referer: 'https://music.youtube.com/',
+              },
+              body: JSON.stringify({
+                context: {
+                  client: {
+                    clientName: 'WEB_REMIX',
+                    clientVersion: '1.20240415.01.00',
+                  },
+                },
+                query,
+                // Songs-only filter on YouTube Music
+                params: 'EgWKAQIIAWoKEAMQBBAJEAoQBQ%3D%3D',
+              }),
+            }
+          );
 
-          const html = await response.text();
-          const match = html.match(/var ytInitialData = (\{.*?\});<\/script>/);
-          if (!match) {
+          if (!response.ok) {
             res.statusCode = 502;
             res.setHeader('Content-Type', 'application/json');
-            res.end(JSON.stringify({ error: 'Could not parse YouTube search results', results: [] }));
+            res.end(JSON.stringify({ error: 'Could not reach YouTube Music', results: [] }));
             return;
           }
 
-          const data = JSON.parse(match[1]);
-          const results = extractVideoRenderers(data);
+          const data = await response.json();
+          const results = extractMusicItems(data);
           res.statusCode = 200;
           res.setHeader('Content-Type', 'application/json');
           res.end(JSON.stringify({ results }));
@@ -100,57 +196,37 @@ function youtubeSearchPlugin(): Plugin {
           const url = new URL(req.url || '', 'http://localhost');
           const rawQuery = url.searchParams.get('q')?.trim() || '';
           const isRandom = !rawQuery || rawQuery.toLowerCase() === 'random';
-          const tags = isRandom
-            ? ''
-            : rawQuery
-                .split(/\s+/)
-                .filter(Boolean)
-                .slice(0, 4)
-                .join(' ');
           const pid = isRandom ? Math.floor(Math.random() * 30) : 0;
 
-          const safebooruUrl = `https://safebooru.org/index.php?page=dapi&s=post&q=index&json=1&limit=24&pid=${pid}${tags ? `&tags=${encodeURIComponent(tags)}` : ''}`;
-          let items: Array<{
-            id: string;
-            previewUrl: string;
-            fileUrl: string;
-            tags: string;
-            width: number;
-            height: number;
-          }> = [];
+          const sbJson = isRandom
+            ? await fetchSafebooruPosts('', pid)
+            : await searchSafebooruSmart(rawQuery);
 
-          const sbRes = await fetch(safebooruUrl, {
-            headers: { 'User-Agent': 'HyprPortfolio/1.0' },
-          });
-          const sbText = await sbRes.text();
-          if (sbRes.ok && sbText.trim().startsWith('[')) {
-            const sbJson = JSON.parse(sbText) as Array<Record<string, any>>;
-            items = sbJson
-              .filter((p) => p.image && /\.(jpe?g|png|webp)$/i.test(String(p.image)))
-              .map((p) => {
-                const fileUrl =
-                  p.file_url ||
-                  `https://safebooru.org/images/${p.directory}/${p.image}`;
-                const previewUrl =
-                  p.preview_url ||
-                  `https://safebooru.org/thumbnails/${p.directory}/thumbnail_${p.image}`;
-                return {
-                  id: String(p.id),
-                  previewUrl: String(previewUrl),
-                  fileUrl: String(fileUrl),
-                  tags: String(p.tags || ''),
-                  width: Number(p.width || 0),
-                  height: Number(p.height || 0),
-                };
-              });
+          let items = sbJson
+            .filter((p) => p.image && /\.(jpe?g|png|webp)$/i.test(String(p.image)))
+            .map((p) => {
+              const fileUrl =
+                p.file_url ||
+                `https://safebooru.org/images/${p.directory}/${p.image}`;
+              const previewUrl =
+                p.preview_url ||
+                `https://safebooru.org/thumbnails/${p.directory}/thumbnail_${p.image}`;
+              return {
+                id: String(p.id),
+                previewUrl: String(previewUrl),
+                fileUrl: String(fileUrl),
+                tags: String(p.tags || ''),
+                width: Number(p.width || 0),
+                height: Number(p.height || 0),
+              };
+            });
 
-            // Shuffle for fun random ordering
-            for (let i = items.length - 1; i > 0; i--) {
-              const j = Math.floor(Math.random() * (i + 1));
-              [items[i], items[j]] = [items[j], items[i]];
-            }
-            items = items.slice(0, 18);
+          // Shuffle for fun random ordering
+          for (let i = items.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [items[i], items[j]] = [items[j], items[i]];
           }
+          items = items.slice(0, 18);
 
           res.statusCode = 200;
           res.setHeader('Content-Type', 'application/json');

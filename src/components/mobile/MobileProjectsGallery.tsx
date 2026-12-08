@@ -1,0 +1,390 @@
+import React, { useMemo, useState } from 'react';
+import {
+  ArrowLeft,
+  ChevronLeft,
+  ChevronRight,
+  Code2,
+  ExternalLink,
+  Grid2X2,
+  Rows3,
+  Sparkles,
+} from 'lucide-react';
+import { PROJECTS, type ProjectItem } from '../../data/portfolio';
+import type { ThemePalette } from '../../data/themes';
+
+interface MobileProjectsGalleryProps {
+  theme: ThemePalette;
+}
+
+const CATEGORIES = ['All', 'Web & UI', 'Systems & CLI', 'Backend & Cloud'] as const;
+
+export const MobileProjectsGallery: React.FC<MobileProjectsGalleryProps> = ({ theme }) => {
+  const [category, setCategory] = useState<(typeof CATEGORIES)[number]>('All');
+  const [layout, setLayout] = useState<'grid' | 'feed'>('grid');
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+
+  const filtered = useMemo(() => {
+    if (category === 'All') return PROJECTS;
+    return PROJECTS.filter((p) => p.category === category);
+  }, [category]);
+
+  const selectedIndex = selectedId
+    ? filtered.findIndex((p) => p.id === selectedId)
+    : -1;
+  const selectedProject: ProjectItem | null =
+    selectedIndex >= 0 ? filtered[selectedIndex] : null;
+
+  if (selectedProject) {
+    const hasPrev = selectedIndex > 0;
+    const hasNext = selectedIndex < filtered.length - 1;
+
+    return (
+      <div
+        className="h-full flex flex-col hypr-window-enter"
+        style={{ backgroundColor: 'var(--app-bg)', color: 'var(--card-text)' }}
+      >
+        {/* Gallery Viewer Top Bar */}
+        <div
+          className="px-3 py-2 flex items-center justify-between border-b shrink-0"
+          style={{
+            backgroundColor: 'var(--app-surface)',
+            borderColor: 'var(--card-border)',
+          }}
+        >
+          <button
+            onClick={() => setSelectedId(null)}
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold active:scale-95 transition"
+            style={{ backgroundColor: 'var(--card-muted)' }}
+          >
+            <ArrowLeft className="w-3.5 h-3.5" /> Gallery
+          </button>
+
+          <span className="text-[11px] font-mono-code font-bold opacity-70">
+            {selectedIndex + 1} / {filtered.length}
+          </span>
+
+          <div className="flex items-center gap-1">
+            <button
+              onClick={() => hasPrev && setSelectedId(filtered[selectedIndex - 1].id)}
+              disabled={!hasPrev}
+              className="p-1.5 rounded-full disabled:opacity-30 active:scale-95 transition"
+              style={{ backgroundColor: 'var(--card-muted)' }}
+              title="Previous project"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => hasNext && setSelectedId(filtered[selectedIndex + 1].id)}
+              disabled={!hasNext}
+              className="p-1.5 rounded-full disabled:opacity-30 active:scale-95 transition"
+              style={{ backgroundColor: 'var(--card-muted)' }}
+              title="Next project"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Scrollable Photo + Info Sheet */}
+        <div className="flex-1 overflow-y-auto hypr-scroll">
+          <div className="relative aspect-[16/10] w-full overflow-hidden bg-black/30">
+            <img
+              src={selectedProject.banner}
+              alt={selectedProject.name}
+              className="w-full h-full object-cover"
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background: `linear-gradient(to top, ${theme.swatches[0]}ee 0%, transparent 60%)`,
+              }}
+            />
+            <div className="absolute bottom-3 left-3.5 right-3.5">
+              <div className="flex items-center gap-1.5 mb-1">
+                <span
+                  className="text-[10px] font-extrabold px-2 py-0.5 rounded-full"
+                  style={{ backgroundColor: theme.swatches[3], color: theme.swatches[0] }}
+                >
+                  {selectedProject.status}
+                </span>
+                <span className="text-[10px] font-bold text-white/85">
+                  {selectedProject.category} • {selectedProject.year}
+                </span>
+              </div>
+              <h2 className="text-lg font-black text-white leading-tight">
+                {selectedProject.name}
+              </h2>
+            </div>
+          </div>
+
+          <div className="p-4 space-y-4">
+            <p className="text-xs font-semibold opacity-85 leading-relaxed">
+              {selectedProject.tagline}
+            </p>
+
+            {/* Quick Info Pills */}
+            <div className="grid grid-cols-2 gap-2">
+              <div
+                className="px-3 py-2 rounded-2xl"
+                style={{ backgroundColor: 'var(--app-surface)' }}
+              >
+                <div className="text-[9px] uppercase font-bold opacity-55">Metrics</div>
+                <div className="text-[11px] font-extrabold truncate mt-0.5">
+                  {selectedProject.metrics}
+                </div>
+              </div>
+              <div
+                className="px-3 py-2 rounded-2xl"
+                style={{ backgroundColor: 'var(--app-surface)' }}
+              >
+                <div className="text-[9px] uppercase font-bold opacity-55">Released</div>
+                <div className="text-[11px] font-extrabold mt-0.5">
+                  {selectedProject.year} • {selectedProject.status}
+                </div>
+              </div>
+            </div>
+
+            <div
+              className="p-3.5 rounded-2xl border space-y-1.5"
+              style={{
+                backgroundColor: 'var(--app-surface)',
+                borderColor: 'var(--card-border)',
+              }}
+            >
+              <h3 className="text-[10px] font-extrabold uppercase tracking-wider opacity-60">
+                Overview
+              </h3>
+              <p className="text-xs leading-relaxed opacity-90">{selectedProject.summary}</p>
+            </div>
+
+            <div className="space-y-1.5">
+              <h3 className="text-[10px] font-extrabold uppercase tracking-wider opacity-60 px-1">
+                Highlights
+              </h3>
+              {selectedProject.highlights.map((h) => (
+                <div
+                  key={h}
+                  className="flex items-start gap-2 px-3 py-2.5 rounded-2xl text-xs"
+                  style={{ backgroundColor: 'var(--app-surface)' }}
+                >
+                  <Sparkles
+                    className="w-3.5 h-3.5 shrink-0 mt-0.5"
+                    style={{ color: theme.swatches[3] }}
+                  />
+                  <span>{h}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="space-y-1.5">
+              <h3 className="text-[10px] font-extrabold uppercase tracking-wider opacity-60 px-1">
+                Stack
+              </h3>
+              <div className="flex flex-wrap gap-1.5">
+                {selectedProject.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-2.5 py-1 rounded-full text-[11px] font-mono-code font-bold border"
+                    style={{
+                      backgroundColor: 'var(--app-surface)',
+                      borderColor: 'var(--card-border)',
+                    }}
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5 pt-1 pb-4">
+              <a
+                href={selectedProject.repoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="py-2.5 rounded-2xl border text-xs font-extrabold flex items-center justify-center gap-1.5 active:scale-95 transition"
+                style={{
+                  backgroundColor: 'var(--app-surface)',
+                  borderColor: 'var(--card-border)',
+                }}
+              >
+                <Code2 className="w-3.5 h-3.5" /> Source Code
+              </a>
+              <a
+                href={selectedProject.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="py-2.5 rounded-2xl text-xs font-extrabold flex items-center justify-center gap-1.5 active:scale-95 transition"
+                style={{
+                  backgroundColor: theme.swatches[3],
+                  color: theme.swatches[0],
+                }}
+              >
+                <ExternalLink className="w-3.5 h-3.5" /> Live Demo
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className="h-full flex flex-col"
+      style={{ backgroundColor: 'var(--app-bg)', color: 'var(--card-text)' }}
+    >
+      {/* Gallery Header: Category Pills + Layout Switch */}
+      <div className="px-3 pt-3 pb-2 space-y-2 shrink-0">
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="text-sm font-black leading-tight">Project Gallery</h2>
+            <p className="text-[10px] opacity-60 font-bold">
+              {filtered.length} {filtered.length === 1 ? 'album' : 'albums'} • Tap to inspect
+            </p>
+          </div>
+          <div
+            className="flex items-center gap-1 p-1 rounded-full border"
+            style={{
+              backgroundColor: 'var(--app-surface)',
+              borderColor: 'var(--card-border)',
+            }}
+          >
+            <button
+              onClick={() => setLayout('grid')}
+              className="p-1.5 rounded-full transition"
+              style={
+                layout === 'grid'
+                  ? { backgroundColor: theme.swatches[3], color: theme.swatches[0] }
+                  : undefined
+              }
+              title="Gallery Grid"
+            >
+              <Grid2X2 className="w-3.5 h-3.5" />
+            </button>
+            <button
+              onClick={() => setLayout('feed')}
+              className="p-1.5 rounded-full transition"
+              style={
+                layout === 'feed'
+                  ? { backgroundColor: theme.swatches[3], color: theme.swatches[0] }
+                  : undefined
+              }
+              title="Album Cards"
+            >
+              <Rows3 className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
+          {CATEGORIES.map((cat) => {
+            const active = category === cat;
+            return (
+              <button
+                key={cat}
+                onClick={() => setCategory(cat)}
+                className="px-3 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap shrink-0 transition active:scale-95"
+                style={{
+                  backgroundColor: active ? theme.swatches[3] : 'var(--app-surface)',
+                  color: active ? theme.swatches[0] : 'var(--card-text)',
+                  border: `1px solid ${active ? theme.swatches[3] : 'var(--card-border)'}`,
+                }}
+              >
+                {cat}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Photo Grid / Album Feed */}
+      <div className="flex-1 overflow-y-auto hypr-scroll px-3 pb-6">
+        {layout === 'grid' ? (
+          <div className="grid grid-cols-2 gap-2.5">
+            {filtered.map((project) => (
+              <button
+                key={project.id}
+                onClick={() => setSelectedId(project.id)}
+                className="group relative aspect-[4/4.2] rounded-2xl overflow-hidden border text-left active:scale-[0.97] transition shadow-sm"
+                style={{ borderColor: 'var(--card-border)' }}
+              >
+                <img
+                  src={project.banner}
+                  alt={project.name}
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background: `linear-gradient(to top, ${theme.swatches[0]}f0 0%, ${theme.swatches[0]}44 50%, transparent 100%)`,
+                  }}
+                />
+                <span
+                  className="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[9px] font-extrabold backdrop-blur-md"
+                  style={{
+                    backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 75%, transparent)`,
+                    color: theme.swatches[3],
+                  }}
+                >
+                  {project.year}
+                </span>
+                <div className="absolute bottom-2.5 left-2.5 right-2.5">
+                  <p className="text-xs font-black text-white leading-tight line-clamp-2">
+                    {project.name}
+                  </p>
+                  <p className="text-[10px] text-white/75 truncate mt-0.5">
+                    {project.category}
+                  </p>
+                </div>
+              </button>
+            ))}
+          </div>
+        ) : (
+          <div className="space-y-3">
+            {filtered.map((project) => (
+              <button
+                key={project.id}
+                onClick={() => setSelectedId(project.id)}
+                className="w-full rounded-2xl overflow-hidden border text-left active:scale-[0.99] transition"
+                style={{
+                  backgroundColor: 'var(--app-surface)',
+                  borderColor: 'var(--card-border)',
+                }}
+              >
+                <div className="relative h-36 overflow-hidden">
+                  <img
+                    src={project.banner}
+                    alt={project.name}
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background: `linear-gradient(to top, ${theme.swatches[0]}e6 0%, transparent 65%)`,
+                    }}
+                  />
+                  <span
+                    className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold"
+                    style={{ backgroundColor: theme.swatches[3], color: theme.swatches[0] }}
+                  >
+                    {project.status}
+                  </span>
+                  <div className="absolute bottom-2.5 left-3 right-3">
+                    <h3 className="text-sm font-black text-white truncate">{project.name}</h3>
+                    <p className="text-[10px] text-white/80 truncate">{project.tagline}</p>
+                  </div>
+                </div>
+                <div className="px-3 py-2.5 flex items-center justify-between gap-2 text-[10px] font-bold opacity-75">
+                  <span>{project.stack.slice(0, 3).join(' • ')}</span>
+                  <span className="font-mono-code shrink-0">{project.year}</span>
+                </div>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};

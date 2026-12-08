@@ -308,8 +308,9 @@ export const DesktopWidgets: React.FC<DesktopWidgetsProps> = ({
       </div>
 
       {/* LEFT WIDGET STACK */}
-      <div className="hidden md:flex flex-col gap-3 fixed left-4 top-14 bottom-16 w-[248px] z-10 pointer-events-auto overflow-y-auto hypr-scroll pr-1">
-        {/* 1. Profile Card */}
+      <div className="hidden md:block fixed left-0 top-14 bottom-16 pl-4 pr-8 pb-6 w-[292px] z-10 pointer-events-none overflow-y-auto no-scrollbar">
+        <div className="flex flex-col gap-2.5 w-[244px] pointer-events-auto">
+          {/* 1. Profile Card */}
         <div className="rice-card overflow-hidden shrink-0">
           <div className="h-20 relative overflow-hidden">
             <img
@@ -668,12 +669,13 @@ export const DesktopWidgets: React.FC<DesktopWidgetsProps> = ({
             </button>
           </div>
         </div>
+        </div>
       </div>
 
       {/* RIGHT WIDGET STACK */}
-      <div className="hidden lg:flex flex-col items-end gap-3 fixed right-4 top-14 z-10 pointer-events-auto">
+      <div className="hidden lg:flex flex-col items-end gap-2.5 fixed right-4 top-14 w-[244px] z-10 pointer-events-auto">
         {/* Weather Widget (Live Geolocation + Open-Meteo) */}
-        <div className="rice-card p-3 w-[216px]">
+        <div className="rice-card p-3 w-full">
           <div
             className="rounded-xl p-2.5 relative overflow-hidden"
             style={{
@@ -686,7 +688,7 @@ export const DesktopWidgets: React.FC<DesktopWidgetsProps> = ({
                 <div className="text-[10px] font-extrabold tracking-widest opacity-80">
                   {weather ? weather.label : 'LOCAL WEATHER'}
                 </div>
-                <div className="text-3xl font-black tracking-tight leading-none mt-1">
+                <div className="text-3xl font-black tracking-tight leading-none mt-1 tabular-nums">
                   {weather ? weather.temp : '--'}
                   <span className="text-base align-top">°C</span>
                 </div>
@@ -759,7 +761,7 @@ export const DesktopWidgets: React.FC<DesktopWidgetsProps> = ({
         </div>
 
         {/* Contact & Social Media Widget */}
-        <div className="rice-card p-3 w-[216px]">
+        <div className="rice-card p-3 w-full">
           <div className="flex items-center justify-between mb-2">
             <span className="font-extrabold text-xs tracking-tight">Socials &amp; Contact</span>
             <button

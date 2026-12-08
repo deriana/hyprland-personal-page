@@ -113,6 +113,7 @@ export function App() {
     readStorage<boolean>(STORAGE_KEYS.showWidgets, true)
   );
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isBuffering, setIsBuffering] = useState(false);
   const [autoplayOnLoad, setAutoplayOnLoad] = useState(false);
   const [volume, setVolume] = useState<number>(() =>
     readStorage<number>(STORAGE_KEYS.volume, 75)
@@ -131,6 +132,7 @@ export function App() {
     readStorage<MusicTrack | null>(STORAGE_KEYS.track, null)
   );
   const ytIframeRef = useRef<HTMLIFrameElement | null>(null);
+  const shouldPlayRef = useRef(false);
   const [launcherOpen, setLauncherOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth < 768 : false
@@ -246,6 +248,7 @@ export function App() {
     }
     setIsPlaying((prev) => {
       const next = !prev;
+      shouldPlayRef.current = next;
       sendYtCommand(next ? 'playVideo' : 'pauseVideo');
       return next;
     });
@@ -274,11 +277,13 @@ export function App() {
   }, [volume, sendYtCommand]);
 
   const handleSelectTrack = useCallback((track: MusicTrack) => {
+    shouldPlayRef.current = true;
     setAutoplayOnLoad(true);
     setCurrentTrack(track);
     setCurrentTime(0);
     setDuration(0);
-    setIsPlaying(true);
+    setIsPlaying(false);
+    setIsBuffering(true);
   }, []);
 
   const handleSeek = useCallback(
@@ -290,14 +295,32 @@ export function App() {
     [sendYtCommand]
   );
 
-  // Listen to YouTube IFrame API infoDelivery events (currentTime & duration)
+  // Listen to YouTube IFrame API infoDelivery events (playerState, currentTime & duration)
   useEffect(() => {
     const onMessage = (e: MessageEvent) => {
       if (typeof e.origin !== 'string' || !e.origin.includes('youtube.com')) return;
       try {
         const data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
         if (data?.event === 'infoDelivery' && data.info) {
-          if (typeof data.info.currentTime === 'number') {
+          if (typeof data.info.playerState === 'number') {
+            if (data.info.playerState === 1) {
+              setIsBuffering(false);
+              setIsPlaying(true);
+            } else if (data.info.playerState === 2) {
+              if (document.hidden && shouldPlayRef.current) {
+                sendYtCommand('playVideo');
+              } else {
+                setIsBuffering(false);
+                setIsPlaying(false);
+              }
+            } else if (data.info.playerState === 0) {
+              setIsBuffering(false);
+              setIsPlaying(false);
+            } else if (data.info.playerState === 3) {
+              setIsBuffering(true);
+            }
+          }
+          if (typeof data.info.currentTime === 'number' && data.info.currentTime > 0) {
             setCurrentTime(data.info.currentTime);
           }
           if (typeof data.info.duration === 'number' && data.info.duration > 0) {
@@ -310,16 +333,50 @@ export function App() {
     };
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
-  }, []);
+  }, [sendYtCommand]);
 
-  // Smooth local 1s tick fallback while playing
+  // Keep music playing across tab switches & register MediaSession
   useEffect(() => {
-    if (!isPlaying || !currentTrack) return;
+    const onVisibilityChange = () => {
+      if (shouldPlayRef.current && currentTrack) {
+        sendYtCommand('playVideo');
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', onVisibilityChange);
+  }, [currentTrack, sendYtCommand]);
+
+  useEffect(() => {
+    if (!('mediaSession' in navigator) || !currentTrack) return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: currentTrack.title,
+        artist: currentTrack.author,
+        artwork: currentTrack.thumbnail ? [{ src: currentTrack.thumbnail }] : [],
+      });
+      navigator.mediaSession.setActionHandler('play', () => {
+        shouldPlayRef.current = true;
+        sendYtCommand('playVideo');
+        setIsPlaying(true);
+      });
+      navigator.mediaSession.setActionHandler('pause', () => {
+        shouldPlayRef.current = false;
+        sendYtCommand('pauseVideo');
+        setIsPlaying(false);
+      });
+    } catch {
+      // ignore if MediaSession is unsupported
+    }
+  }, [currentTrack, sendYtCommand]);
+
+  // Smooth local 1s tick fallback only after the track is actually playing
+  useEffect(() => {
+    if (!isPlaying || isBuffering || !currentTrack) return;
     const t = setInterval(() => {
       setCurrentTime((prev) => (duration > 0 ? Math.min(duration, prev + 1) : prev + 1));
     }, 1000);
     return () => clearInterval(t);
-  }, [isPlaying, currentTrack, duration]);
+  }, [isPlaying, isBuffering, currentTrack, duration]);
 
   const handleSelectTheme = useCallback((next: ThemePalette) => {
     setThemeHistory((prev) =>
@@ -523,8 +580,13 @@ export function App() {
             onSyncWallpaperPalette={handleSyncWallpaperPalette}
             currentTrack={currentTrack}
             isPlaying={isPlaying}
+            currentTime={currentTime}
+            duration={duration}
+            isMuted={isMuted}
             onTogglePlay={handleTogglePlay}
-            onOpenMusicModal={() => setMusicModalOpen(true)}
+            onSeek={handleSeek}
+            onToggleMute={handleToggleMute}
+            onSelectTrack={handleSelectTrack}
             onOpenWallpaperModal={() => setWallpaperModalOpen(true)}
             onOpenLauncher={() => setLauncherOpen(true)}
             onResetSession={handleResetSession}
@@ -637,16 +699,15 @@ export function App() {
       {/* Floating Hyprland Dock (Bottom Center — auto-hides when maximized, reveals on bottom mouse hover) */}
       <div
         className={`fixed left-1/2 -translate-x-1/2 z-[60] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          hasMaximizedWindow ? 'bottom-4' : 'bottom-12'
+          hasMaximizedWindow ? 'bottom-4' : 'bottom-14'
         } ${
           isDockHidden ? 'translate-y-24 opacity-0 pointer-events-none' : 'translate-y-0 opacity-100'
         }`}
       >
         <div
-          className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-2xl border-[2.5px] backdrop-blur-md shadow-xl"
+          className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-2xl backdrop-blur-xl saturate-150 shadow-[0_12px_32px_rgba(0,0,0,0.35)]"
           style={{
-            backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 82%, transparent)`,
-            borderColor: theme.swatches[3],
+            backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 80%, transparent)`,
           }}
         >
           <button

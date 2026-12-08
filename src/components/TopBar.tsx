@@ -99,10 +99,10 @@ export const TopBar: React.FC<TopBarProps> = ({
         };
 
   return (
-    <header className="fixed top-2.5 left-3 right-3 z-50 grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-xs font-semibold pointer-events-none">
+    <header className="fixed top-2.5 left-4 right-4 z-50 grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-xs font-semibold pointer-events-none">
       {/* Left Island: App Launcher + Music Pill */}
       <div
-        className="pointer-events-auto justify-self-start flex items-center gap-1.5 px-2 py-1 rounded-full backdrop-blur-md border shadow-lg min-w-0 max-w-full"
+        className="pointer-events-auto justify-self-start flex items-center gap-1.5 px-2 py-1 rounded-full backdrop-blur-md shadow-lg min-w-0 max-w-full"
         style={islandStyle}
       >
         <button
@@ -111,7 +111,6 @@ export const TopBar: React.FC<TopBarProps> = ({
           className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full transition hover:brightness-110 cursor-pointer"
           style={{
             backgroundColor: `color-mix(in srgb, ${theme.swatches[1]} 85%, transparent)`,
-            border: `1px solid color-mix(in srgb, ${theme.swatches[3]} 35%, transparent)`,
           }}
         >
           <LayoutGrid className="w-3.5 h-3.5" style={{ color: theme.swatches[3] }} />
@@ -194,7 +193,7 @@ export const TopBar: React.FC<TopBarProps> = ({
 
       {/* Center Island: Time & Date only */}
       <div
-        className="pointer-events-auto justify-self-center flex items-center gap-2 px-3.5 py-1 rounded-full backdrop-blur-md border shadow-lg"
+        className="pointer-events-auto justify-self-center flex items-center gap-2 px-3.5 py-1 rounded-full backdrop-blur-md shadow-lg"
         style={islandStyle}
       >
         <span className="font-mono-code tracking-tight">{timeStr}</span>
@@ -206,7 +205,7 @@ export const TopBar: React.FC<TopBarProps> = ({
 
       {/* Right Island: Quick App Triggers + Tips */}
       <div
-        className="pointer-events-auto justify-self-end flex items-center gap-1 px-2 py-1 rounded-full backdrop-blur-md border shadow-lg relative"
+        className="pointer-events-auto justify-self-end flex items-center gap-1 px-2 py-1 rounded-full backdrop-blur-md shadow-lg relative"
         style={islandStyle}
       >
         <div className="hidden sm:flex items-center gap-0.5">

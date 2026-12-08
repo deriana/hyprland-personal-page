@@ -143,33 +143,49 @@ export const MusicModal: React.FC<MusicModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
+      className="fixed inset-0 z-[100] flex items-start justify-center pt-2.5 px-2.5 sm:items-center sm:p-4 bg-black/55 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl rounded-2xl border-[2px] shadow-2xl overflow-hidden flex flex-col max-h-[82vh]"
+        className="w-full max-w-xl rounded-[28px] sm:rounded-2xl border sm:border-[2px] shadow-2xl overflow-hidden flex flex-col max-h-[84vh] hypr-window-enter"
         style={{
-          backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 92%, transparent)`,
-          borderColor: theme.swatches[3],
-          color: theme.swatches[4],
+          backgroundColor: '#09090d',
+          borderColor: `color-mix(in srgb, ${theme.swatches[3]} 45%, rgba(255,255,255,0.14))`,
+          color: '#f8fafc',
         }}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
+        {/* Dynamic Island Header */}
         <div
           className="flex items-center justify-between px-4 py-3 border-b"
-          style={{ borderColor: `color-mix(in srgb, ${theme.swatches[3]} 25%, transparent)` }}
+          style={{ borderColor: 'rgba(255, 255, 255, 0.08)' }}
         >
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <Disc3
               className={`w-4 h-4 ${isPlaying && currentTrack ? 'animate-spin' : ''}`}
               style={{ color: theme.swatches[3], animationDuration: '4s' }}
             />
             <span className="font-bold text-sm">Music Player</span>
+            {currentTrack && (
+              <span className="flex items-center gap-[2px] h-3" aria-hidden="true">
+                {[0, 0.2, 0.4, 0.15].map((delay, idx) => (
+                  <span
+                    key={idx}
+                    className={`w-[2px] h-3 rounded-full ${isPlaying ? 'island-wave-bar' : ''}`}
+                    style={{
+                      backgroundColor: theme.swatches[3],
+                      animationDelay: `${delay}s`,
+                      transform: isPlaying ? undefined : 'scaleY(0.35)',
+                      opacity: isPlaying ? 1 : 0.45,
+                    }}
+                  />
+                ))}
+              </span>
+            )}
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-full hover:bg-white/10 transition cursor-pointer"
+            className="p-1.5 rounded-full bg-white/10 hover:bg-white/15 transition cursor-pointer"
             title="Close"
           >
             <X className="w-4 h-4" />
@@ -178,10 +194,10 @@ export const MusicModal: React.FC<MusicModalProps> = ({
 
         {/* Now Playing Bar + Timeline Scrubber */}
         <div
-          className="px-4 py-2.5 border-b space-y-2"
+          className="px-4 py-3 border-b space-y-2.5"
           style={{
-            backgroundColor: `color-mix(in srgb, ${theme.swatches[1]} 65%, transparent)`,
-            borderColor: `color-mix(in srgb, ${theme.swatches[3]} 20%, transparent)`,
+            backgroundColor: 'rgba(255, 255, 255, 0.04)',
+            borderColor: 'rgba(255, 255, 255, 0.08)',
           }}
         >
           <div className="flex items-center justify-between gap-3">
@@ -296,7 +312,7 @@ export const MusicModal: React.FC<MusicModalProps> = ({
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search YouTube tracks or paste a YouTube URL..."
+                placeholder="Search songs (YouTube Music) or paste a YouTube URL..."
                 className="w-full bg-transparent outline-none text-xs placeholder:opacity-55"
                 autoFocus
               />
