@@ -272,7 +272,7 @@ export const DesktopWidgets: React.FC<DesktopWidgetsProps> = ({
   return (
     <>
       {/* CENTERED HERO CLOCK */}
-      <div className="hidden md:flex flex-col items-center fixed left-1/2 top-16 -translate-x-1/2 z-[5] pointer-events-none select-none text-center">
+      <div className="hidden md:flex flex-col items-center fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[5] pointer-events-none select-none text-center">
         <div
           className="text-6xl lg:text-[76px] font-black tracking-tight leading-none tabular-nums drop-shadow-[0_6px_24px_rgba(0,0,0,0.45)]"
           style={{
