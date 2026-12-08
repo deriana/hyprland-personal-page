@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Code2, Download, ExternalLink, X } from 'lucide-react';
 import { PROFILE, PROJECTS, type ProjectItem } from '../../../data/portfolio';
 import { ProjectBanner } from '../../../shared/components/ProjectBanner';
@@ -229,22 +229,10 @@ interface CvModalProps {
 }
 
 export const CvModal: React.FC<CvModalProps> = ({ open, isLight, neutral, onClose }) => {
-  const [downloading, setDownloading] = useState(false);
   if (!open) return null;
 
   const workExperiences = EXPERIENCE_TIMELINE.filter((e) => e.org !== 'Lab');
   const topProjects = PROJECTS.slice(0, 4);
-
-  const handleDownloadPdf = async () => {
-    if (downloading) return;
-    setDownloading(true);
-    try {
-      const { downloadAtsCvPdf } = await import('../../../shared/utils/generateCvPdf');
-      downloadAtsCvPdf();
-    } finally {
-      setDownloading(false);
-    }
-  };
 
   return (
     <div
@@ -266,15 +254,14 @@ export const CvModal: React.FC<CvModalProps> = ({ open, isLight, neutral, onClos
             ATS Curriculum Vitae Preview
           </span>
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={handleDownloadPdf}
-              disabled={downloading}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-[12px] font-semibold bg-zinc-900 text-white hover:bg-zinc-800 disabled:opacity-60 transition-colors cursor-pointer"
+            <a
+              href="/CV_Deryana_Maruf.pdf"
+              download="CV_Deryana_Maruf.pdf"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-[12px] font-semibold bg-zinc-900 text-white hover:bg-zinc-800 transition-colors cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>{downloading ? 'Generating PDF...' : 'Download PDF'}</span>
-            </button>
+              <span>Download PDF</span>
+            </a>
             <button
               type="button"
               onClick={onClose}
