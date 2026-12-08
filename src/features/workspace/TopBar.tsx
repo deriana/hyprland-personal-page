@@ -67,7 +67,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   onSwitchSimpleMode,
   onResetSession,
 }) => {
-  const [now, setNow] = useState(new Date());
+  const [now, setNow] = useState(() => new Date());
   const [showNotif, setShowNotif] = useState(false);
   const [showVolume, setShowVolume] = useState(false);
 

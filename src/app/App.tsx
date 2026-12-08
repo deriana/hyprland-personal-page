@@ -599,10 +599,7 @@ export function App() {
   const [dockNearBottom, setDockNearBottom] = useState(false);
 
   useEffect(() => {
-    if (!hasMaximizedWindow) {
-      setDockNearBottom(false);
-      return;
-    }
+    if (!hasMaximizedWindow) return;
     const onMove = (e: MouseEvent) => {
       if (e.clientY >= window.innerHeight - 56) {
         setDockNearBottom(true);

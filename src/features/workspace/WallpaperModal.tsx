@@ -74,9 +74,22 @@ export const WallpaperModal: React.FC<WallpaperModalProps> = ({
   };
 
   useEffect(() => {
-    if (isOpen && results.length === 0 && !loading) {
-      searchWallpapers('random');
-    }
+    if (!isOpen || results.length > 0 || loading) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch('/api/booru-search?q=random');
+        const data = await res.json();
+        if (!cancelled && res.ok && !data.error) {
+          setResults(data.results || []);
+        }
+      } catch {
+        // user can retry manually from search bar
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
 
