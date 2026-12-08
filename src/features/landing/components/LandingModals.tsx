@@ -2,6 +2,7 @@ import React from 'react';
 import { Code2, Download, ExternalLink, X } from 'lucide-react';
 import { PROFILE, PROJECTS, type ProjectItem } from '../../../data/portfolio';
 import { ProjectBanner } from '../../../shared/components/ProjectBanner';
+import { ProjectCaseStudy } from '../../../shared/components/ProjectCaseStudy';
 import {
   CAPABILITY_GROUPS,
   CERTIFICATIONS,
@@ -87,23 +88,32 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
 
           <p className={`text-[14px] leading-[22px] ${neutral.textSecondary}`}>{project.summary}</p>
 
-          <div className="flex flex-col gap-2">
-            <span className={`font-mono-code text-[11px] uppercase tracking-wider ${neutral.textMuted}`}>
-              Key Features &amp; Architecture
-            </span>
-            <ul className={`flex flex-col gap-2 text-[13px] leading-[20px] ${neutral.textSecondary}`}>
-              {project.highlights.map((hl) => (
-                <li key={hl} className="flex items-start gap-2.5">
-                  <span
-                    className={`w-1.5 h-1.5 rounded-full mt-2 shrink-0 ${
-                      isLight ? 'bg-[#18181B]' : 'bg-[#E4E4E7]'
-                    }`}
-                  />
-                  <span>{hl}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {project.caseStudy && project.caseStudy.length > 0 ? (
+            <div className="flex flex-col gap-2">
+              <span className={`font-mono-code text-[11px] uppercase tracking-wider ${neutral.textMuted}`}>
+                Technical Case Study
+              </span>
+              <ProjectCaseStudy sections={project.caseStudy} isLight={isLight} />
+            </div>
+          ) : (
+            <div className="flex flex-col gap-2">
+              <span className={`font-mono-code text-[11px] uppercase tracking-wider ${neutral.textMuted}`}>
+                Key Features &amp; Architecture
+              </span>
+              <ul className={`flex flex-col gap-2 text-[13px] leading-[20px] ${neutral.textSecondary}`}>
+                {project.highlights.map((hl) => (
+                  <li key={hl} className="flex items-start gap-2.5">
+                    <span
+                      className={`w-1.5 h-1.5 rounded-full mt-2 shrink-0 ${
+                        isLight ? 'bg-[#18181B]' : 'bg-[#E4E4E7]'
+                      }`}
+                    />
+                    <span>{hl}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           <div className="flex flex-wrap gap-1.5">
             {project.stack.map((tech) => (

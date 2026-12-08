@@ -1,3 +1,9 @@
+export interface ProjectCaseStudySection {
+  title: string;
+  bullets: string[];
+  command?: string;
+}
+
 export interface ProjectItem {
   id: string;
   name: string;
@@ -9,6 +15,7 @@ export interface ProjectItem {
   stack: string[];
   summary: string;
   highlights: string[];
+  caseStudy?: ProjectCaseStudySection[];
   metrics: string;
   repoUrl: string;
   liveUrl: string;
@@ -69,6 +76,7 @@ const CATEGORY_GROUP_MAP: Record<string, Exclude<ProjectFilterCategory, 'All'>> 
   'Distributed Systems': 'Backend & Cloud',
   'FinTech & Banking': 'Backend & Cloud',
   'DevOps & Cloud': 'Backend & Cloud',
+  'Backend & Cloud': 'Backend & Cloud',
   'Mobile & IoT': 'Backend & Cloud',
   'Enterprise HRIS': 'Enterprise & ERP',
   'ERP & Manufacturing': 'Enterprise & ERP',
@@ -179,6 +187,65 @@ export const PROJECTS: ProjectItem[] = [
     repoUrl: 'https://github.com/deriana/devops-k8s-company-architecture',
     liveUrl: '#',
     banner: '',
+  },
+  {
+    id: 'linux-incident-response',
+    name: 'Linux Server Incident Response & Web Defacement Hardening',
+    tagline:
+      'Forensic investigation, webshell eradication, and system hardening for a compromised production web server.',
+    category: 'Backend & Cloud',
+    client: 'Production Server Recovery',
+    year: '2026',
+    status: 'Production',
+    stack: ['Linux', 'Nginx', 'Security', 'Shell', 'Hardening'],
+    summary:
+      'End-to-end incident response, live forensic triage, webshell eradication, and Nginx/Linux hardening executed on a compromised production web server—restoring clean service with zero data loss.',
+    highlights: [
+      'Live Process, Socket & Cronjob Triage Without Destructive Downtime',
+      'Timeline-Based Webshell Hunting & Access Log Correlation',
+      'Full Credential Rotation (.env, DB, SSH) & Strict Least-Privilege Permissions',
+      'Nginx Script-Execution Lockdown + UFW & Fail2ban Perimeter Hardening',
+    ],
+    caseStudy: [
+      {
+        title: 'Incident Overview & Triage',
+        bullets: [
+          'Detected anomalous CPU/network spikes on the production Linux host and immediately isolated suspicious worker activity.',
+          'Inspected active processes (ps aux), unexpected outbound/listening sockets (ss -tulnp), and unauthorized persistence via cronjobs (crontab -l).',
+        ],
+        command:
+          'ps aux --sort=-%cpu | head -n 15\nss -tulnp | grep -E "ESTAB|LISTEN"\ncrontab -l && ls -la /etc/cron.*',
+      },
+      {
+        title: 'Forensic & Webshell Hunting',
+        bullets: [
+          'Traced files created or modified within the compromise window across web roots using timestamp-filtered find queries.',
+          'Correlated suspicious POST requests in Nginx access logs with hidden obfuscated PHP/shell backdoors inside upload directories.',
+        ],
+        command:
+          'find /var/www -type f -mtime -3 -printf "%TY-%Tm-%Td %TH:%TM %p\\n"\ngrep -rnE "eval\\(|base64_decode|shell_exec" /var/www/',
+      },
+      {
+        title: 'Eradication & Hardening',
+        bullets: [
+          'Purged all malicious webshell payloads and rotated all sensitive credentials (.env secrets, database passwords, and SSH keys).',
+          'Locked down file ownership/permissions (chown/chmod), disabled PHP/script execution in public upload directories via Nginx, and enforced UFW + Fail2ban rules.',
+        ],
+        command:
+          'chown -R www-data:www-data /var/www/app && find /var/www/app -type d -exec chmod 750 {} +\nufw default deny incoming && ufw allow 22,80,443/tcp && ufw enable\nsystemctl enable --now fail2ban',
+      },
+      {
+        title: 'Outcome & Prevention',
+        bullets: [
+          'Achieved full production recovery with zero database or user data loss and restored clean HTTP/TLS traffic.',
+          'Established file-integrity checks, least-privilege service isolation, and repeatable hardening runbooks to prevent re-infection.',
+        ],
+      },
+    ],
+    metrics: 'Zero Data Loss • Full Recovery',
+    repoUrl: 'https://github.com/deriana',
+    liveUrl: '#',
+    banner: '/portfolio_photos/linux-incident-response.webp',
   },
   {
     id: 'wangsa-tea',

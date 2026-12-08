@@ -30,6 +30,7 @@ import {
 import type { ThemePalette } from '../../data/themes';
 import { CategoryIcon, SocialIcon, ToolIcon } from '../../shared/components/BrandIcon';
 import { ProjectBanner } from '../../shared/components/ProjectBanner';
+import { ProjectCaseStudy } from '../../shared/components/ProjectCaseStudy';
 import { SkeletonImage } from '../../shared/components/Skeletons';
 import type { AppId } from '../../types/window';
 import {
@@ -416,25 +417,37 @@ export const ProjectsApp: React.FC<{
               </p>
             </div>
 
-            <div>
-              <h2 className="text-xs font-extrabold uppercase tracking-wider mb-2 opacity-70">
-                Key Highlights
-              </h2>
-              <ul className="space-y-1.5">
-                {selectedProject.highlights.map((h) => (
-                  <li
-                    key={h}
-                    className="text-xs flex items-start gap-2 px-3 py-2 rounded-xl"
-                    style={{ backgroundColor: 'var(--card-muted)' }}
-                  >
-                    <span className="font-black" style={{ color: theme.swatches[3] }}>
-                      ▸
-                    </span>
-                    <span>{h}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {selectedProject.caseStudy && selectedProject.caseStudy.length > 0 ? (
+              <div>
+                <h2 className="text-xs font-extrabold uppercase tracking-wider mb-2 opacity-70">
+                  Technical Case Study
+                </h2>
+                <ProjectCaseStudy
+                  sections={selectedProject.caseStudy}
+                  accentColor={theme.swatches[3]}
+                />
+              </div>
+            ) : (
+              <div>
+                <h2 className="text-xs font-extrabold uppercase tracking-wider mb-2 opacity-70">
+                  Key Highlights
+                </h2>
+                <ul className="space-y-1.5">
+                  {selectedProject.highlights.map((h) => (
+                    <li
+                      key={h}
+                      className="text-xs flex items-start gap-2 px-3 py-2 rounded-xl"
+                      style={{ backgroundColor: 'var(--card-muted)' }}
+                    >
+                      <span className="font-black" style={{ color: theme.swatches[3] }}>
+                        ▸
+                      </span>
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             <div>
               <h2 className="text-xs font-extrabold uppercase tracking-wider mb-2 opacity-70">

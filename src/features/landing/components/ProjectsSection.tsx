@@ -197,7 +197,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             className="min-w-0 rounded-3xl flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:border-white/20 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4E4E7]"
           >
             <div>
-              <div className="aspect-video w-full overflow-hidden bg-[#121215] relative">
+              <div className="aspect-video w-full overflow-hidden bg-[#121215] relative ring-1 ring-white/10">
                 <ProjectBanner
                   banner={project.banner}
                   name={project.name}
