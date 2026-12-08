@@ -216,22 +216,28 @@ export function App() {
       'b',
       'a',
     ];
-    let idx = 0;
+    const buffer: string[] = [];
+    const normalizeKey = (e: KeyboardEvent): string => {
+      const k = e.key.toLowerCase();
+      if (k === 'b' || k === 'a') return k;
+      if (e.code === 'ArrowUp' || e.key === 'ArrowUp') return 'ArrowUp';
+      if (e.code === 'ArrowDown' || e.key === 'ArrowDown') return 'ArrowDown';
+      if (e.code === 'ArrowLeft' || e.key === 'ArrowLeft') return 'ArrowLeft';
+      if (e.code === 'ArrowRight' || e.key === 'ArrowRight') return 'ArrowRight';
+      return k;
+    };
     const onKeyDown = (e: KeyboardEvent) => {
-      const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-      if (key === seq[idx]) {
-        idx += 1;
-        if (idx === seq.length) {
-          idx = 0;
-          setKonamiActive(true);
-          window.setTimeout(() => setKonamiActive(false), 3200);
-        }
-      } else {
-        idx = key === seq[0] ? 1 : 0;
+      if (e.repeat) return;
+      buffer.push(normalizeKey(e));
+      if (buffer.length > seq.length) buffer.shift();
+      if (buffer.length === seq.length && seq.every((k, i) => buffer[i] === k)) {
+        buffer.length = 0;
+        setKonamiActive(true);
+        window.setTimeout(() => setKonamiActive(false), 3200);
       }
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener('keydown', onKeyDown, true);
+    return () => window.removeEventListener('keydown', onKeyDown, true);
   }, []);
 
   // Sync CSS custom properties & persist active theme + color mode
