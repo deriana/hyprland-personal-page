@@ -349,7 +349,6 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
         <main className="flex-1">
           <HeroSection
             helloText={helloText}
-            activeWallpaper={activeWallpaper}
             isLight={isLight}
             neutral={neutral}
             onNavClick={handleNavClick}
