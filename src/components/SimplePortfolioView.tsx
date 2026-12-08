@@ -249,6 +249,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
     alt: string;
     title: string;
     subtitle?: string;
+    hint?: string;
   } | null>(null);
 
   const isLight = colorMode === 'light';
@@ -753,6 +754,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                               alt: PROFILE.fullName,
                               title: PROFILE.fullName,
                               subtitle: PROFILE.role,
+                              hint: 'Tip: Double-click the avatar to flip',
                             });
                           }, 220);
                         }}
@@ -798,6 +800,20 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                             }`}
                           />
                         </div>
+                        <span
+                          aria-hidden="true"
+                          className={`absolute -bottom-1 -right-1 w-6 h-6 rounded-full border flex items-center justify-center shadow-md transition-all duration-300 opacity-80 group-hover:opacity-100 ${
+                            isLight
+                              ? 'bg-white text-[#18181B] border-black/15'
+                              : 'bg-[#18181B] text-[#F4F4F5] border-white/20'
+                          }`}
+                        >
+                          <RefreshCw
+                            className={`w-3 h-3 transition-transform duration-300 ${
+                              avatarFlipped ? 'rotate-180' : 'group-hover:rotate-180'
+                            }`}
+                          />
+                        </span>
                       </button>
                       <span
                         className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#34D399]/30 font-mono-code text-[11px] text-[#34D399] ${
@@ -2529,6 +2545,11 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                 {previewMedia.subtitle && (
                   <p className={`text-[12px] font-mono-code mt-0.5 ${neutral.textMuted}`}>
                     {previewMedia.subtitle}
+                  </p>
+                )}
+                {previewMedia.hint && (
+                  <p className={`text-[11px] font-mono-code mt-1 opacity-75 ${neutral.textMuted}`}>
+                    {previewMedia.hint}
                   </p>
                 )}
               </div>
