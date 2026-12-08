@@ -573,40 +573,53 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
             </div>
           </nav>
 
-          {/* Mobile Drawer */}
+          {/* Floating Mobile Drawer */}
           {mobileMenuOpen && (
-            <div className="lg:hidden max-w-[1200px] mx-auto mt-2 glass-surface rounded-3xl p-4 flex flex-col gap-2">
-              {NAV_ITEMS.map((item) => {
-                const isActive = activeNav === item.id;
-                return (
-                  <a
-                    key={item.id}
-                    href={`#${item.id}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNavClick(item.id);
-                    }}
-                    className={`px-4 py-2.5 rounded-xl text-[14px] font-semibold transition-colors ${
-                      isActive ? neutral.navActive : neutral.navInactive
-                    }`}
-                  >
-                    {item.label}
-                  </a>
-                );
-              })}
-              <button
-                type="button"
-                onClick={triggerBootToOs}
-                className={`mt-2 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-[14px] font-semibold cursor-pointer ${neutral.primaryBtn}`}
+            <>
+              <div
+                className="lg:hidden fixed inset-0 z-40 bg-black/25 backdrop-blur-[2px]"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-hidden="true"
+              />
+              <div
+                className={`lg:hidden absolute left-4 right-4 sm:left-6 sm:right-6 top-full mt-2 z-50 max-w-[1200px] mx-auto rounded-3xl p-4 flex flex-col gap-2 border shadow-2xl backdrop-blur-2xl ${
+                  isLight
+                    ? 'bg-white/95 border-black/10'
+                    : 'bg-[#141417]/95 border-white/15'
+                }`}
               >
-                {isMobile ? (
-                  <Smartphone className="w-[18px] h-[18px]" aria-hidden="true" />
-                ) : (
-                  <Terminal className="w-[18px] h-[18px]" aria-hidden="true" />
-                )}
-                <span>Launch Hyprland OS</span>
-              </button>
-            </div>
+                {NAV_ITEMS.map((item) => {
+                  const isActive = activeNav === item.id;
+                  return (
+                    <a
+                      key={item.id}
+                      href={`#${item.id}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavClick(item.id);
+                      }}
+                      className={`px-4 py-2.5 rounded-xl text-[14px] font-semibold transition-colors ${
+                        isActive ? neutral.navActive : neutral.navInactive
+                      }`}
+                    >
+                      {item.label}
+                    </a>
+                  );
+                })}
+                <button
+                  type="button"
+                  onClick={triggerBootToOs}
+                  className={`mt-2 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-[14px] font-semibold cursor-pointer ${neutral.primaryBtn}`}
+                >
+                  {isMobile ? (
+                    <Smartphone className="w-[18px] h-[18px]" aria-hidden="true" />
+                  ) : (
+                    <Terminal className="w-[18px] h-[18px]" aria-hidden="true" />
+                  )}
+                  <span>Launch Hyprland OS</span>
+                </button>
+              </div>
+            </>
           )}
         </header>
 
