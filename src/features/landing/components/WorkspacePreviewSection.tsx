@@ -3,6 +3,8 @@ import {
   ArrowUpRight,
   Briefcase,
   Calendar,
+  ChevronLeft,
+  ChevronRight,
   CloudRain,
   CloudSun,
   Copy,
@@ -197,12 +199,12 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                       </span>
                     </div>
                     <div
-                      title="Now Playing: å„ªã—ã„å½—æ˜Ÿ â€” YOASOBI"
+                      title="Now Playing: 優しい彗星 — YOASOBI"
                       className="group/tip relative hidden sm:flex items-center gap-1.5 max-w-[165px]"
                     >
                       <Play className="w-2.5 h-2.5 shrink-0" style={{ color: hypr.iconAccent }} />
                       <Music2 className="w-3 h-3 shrink-0 opacity-75" />
-                      <span className="truncate">å„ªã—ã„å½—æ˜Ÿ</span>
+                      <span className="truncate">優しい彗星</span>
                       <Volume2 className="w-3 h-3 shrink-0" style={{ color: hypr.iconAccent }} />
                       <span
                         className="pointer-events-none opacity-0 group-hover/tip:opacity-100 transition-opacity duration-150 absolute left-1/2 -translate-x-1/2 top-full mt-1.5 px-2 py-0.5 rounded-md text-[9px] whitespace-nowrap z-30 border shadow-md"
@@ -212,7 +214,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                           borderColor: `color-mix(in srgb, ${theme.swatches[3]} 35%, transparent)`,
                         }}
                       >
-                        Music Player Â· YOASOBI
+                        Music Player · YOASOBI
                       </span>
                     </div>
                   </div>
@@ -426,16 +428,16 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                         </div>
                         <div className="flex items-center gap-1">
                           <span
-                            className="w-4 h-4 rounded-full flex items-center justify-center text-[9px] opacity-75"
+                            className="w-4 h-4 rounded-full flex items-center justify-center opacity-75"
                             style={{ backgroundColor: hypr.mutedBgStrong }}
                           >
-                            â€¹
+                            <ChevronLeft className="w-2.5 h-2.5" aria-hidden="true" />
                           </span>
                           <span
-                            className="w-4 h-4 rounded-full flex items-center justify-center text-[9px] opacity-75"
+                            className="w-4 h-4 rounded-full flex items-center justify-center opacity-75"
                             style={{ backgroundColor: hypr.mutedBgStrong }}
                           >
-                            â€º
+                            <ChevronRight className="w-2.5 h-2.5" aria-hidden="true" />
                           </span>
                         </div>
                       </div>
@@ -568,8 +570,11 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                   {/* Center Hero Clock (Dead Center) */}
                   <div className="md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 flex flex-col items-center justify-center py-6 md:py-0 text-center pointer-events-none">
                     <div
-                      className="text-[52px] sm:text-[68px] font-black tracking-tight leading-none drop-shadow-[0_6px_24px_rgba(0,0,0,0.45)] tabular-nums"
-                      style={{ color: theme.swatches[4] }}
+                      className="px-5 py-2 rounded-3xl backdrop-blur-[3px] bg-black/15 text-[52px] sm:text-[68px] font-black tracking-tight leading-none tabular-nums"
+                      style={{
+                        color: theme.swatches[4],
+                        textShadow: '0 4px 24px rgba(0, 0, 0, 0.65)',
+                      }}
                     >
                       {clockText}
                     </div>
@@ -580,7 +585,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                         color: hypr.text,
                       }}
                     >
-                      Tuesday, Dec 8 â€¢ GOOD NIGHT
+                      Tuesday, Dec 8 &bull; GOOD NIGHT
                     </div>
                   </div>
 
@@ -606,7 +611,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                             <div className="text-[7.5px] font-extrabold uppercase tracking-wider opacity-75">
                               Cloudy
                             </div>
-                            <div className="text-[20px] font-black leading-tight">23Â°C</div>
+                            <div className="text-[20px] font-black leading-tight">23&deg;C</div>
                           </div>
                           <div className="flex flex-col items-end gap-0.5">
                             <span
@@ -618,7 +623,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                             >
                               <CloudSun className="w-3.5 h-3.5" />
                             </span>
-                            <span className="text-[7px] font-bold opacity-75">â†‘ 30Â° â†“ 20Â°</span>
+                            <span className="text-[7px] font-bold opacity-75">&uarr; 30&deg; &darr; 20&deg;</span>
                           </div>
                         </div>
                         <div className="flex items-center justify-between text-[8px] font-bold mt-1.5 pt-1 border-t border-black/10 opacity-80">
@@ -631,10 +636,10 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
 
                       <div className="grid grid-cols-4 gap-1 text-center text-[7.5px]">
                         {[
-                          { t: '2 AM', temp: '21Â°', Icon: CloudSun },
-                          { t: '5 AM', temp: '21Â°', Icon: CloudSun },
-                          { t: '8 AM', temp: '25Â°', Icon: CloudSun },
-                          { t: '11 AM', temp: '27Â°', Icon: CloudRain },
+                          { t: '2 AM', temp: '21\u00B0', Icon: CloudSun },
+                          { t: '5 AM', temp: '21\u00B0', Icon: CloudSun },
+                          { t: '8 AM', temp: '25\u00B0', Icon: CloudSun },
+                          { t: '11 AM', temp: '27\u00B0', Icon: CloudRain },
                         ].map((h) => (
                           <div
                             key={h.t}
@@ -985,7 +990,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                       <CloudSun className="w-3.5 h-3.5 opacity-80" />
                     </div>
                     <div>
-                      <p className="text-base font-black leading-none">23Â°C</p>
+                      <p className="text-base font-black leading-none">23&deg;C</p>
                       <p className="text-[9px] opacity-70 flex items-center gap-1 mt-1">
                         <MapPin className="w-2.5 h-2.5" /> Indonesia
                       </p>

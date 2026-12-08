@@ -9,7 +9,6 @@ import { ContactFooter } from './components/ContactFooter';
 import { HeroSection } from './components/HeroSection';
 import { LandingNavbar } from './components/LandingNavbar';
 import { ProjectsSection } from './components/ProjectsSection';
-import { SpecializationsSection } from './components/SpecializationsSection';
 
 const WorkspacePreviewSection = lazy(() =>
   import('./components/WorkspacePreviewSection').then((m) => ({
@@ -197,7 +196,13 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
     const rootEl = scrollContainerRef.current;
     if (!rootEl) return;
 
-    const sectionIds: NavSectionId[] = ['home', 'hyprland-os', 'services', 'portfolio', 'contact'];
+    const sectionIds: NavSectionId[] = [
+      'home',
+      'hyprland-os',
+      'capabilities',
+      'portfolio',
+      'contact',
+    ];
 
     const updateActiveOnScroll = () => {
       const { scrollTop, clientHeight, scrollHeight } = rootEl;
@@ -354,8 +359,6 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
               onBootToOs={triggerBootToOs}
             />
           </Suspense>
-
-          <SpecializationsSection isLight={isLight} neutral={neutral} />
 
           <ProjectsSection
             isLight={isLight}

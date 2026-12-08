@@ -17,7 +17,7 @@ export const CapabilitiesSection: React.FC<CapabilitiesSectionProps> = ({ isLigh
   <section id="capabilities" className="max-w-[1200px] mx-auto px-6 py-16 lg:py-24">
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
       {/* Left: Skills & Tools */}
-      <div className="lg:col-span-5 flex flex-col gap-6">
+      <div className="lg:col-span-5 flex flex-col gap-6 lg:sticky lg:top-24">
         <div className="flex flex-col gap-2">
           <span
             className={`font-mono-code text-[11px] font-medium uppercase tracking-wider ${neutral.accentText}`}

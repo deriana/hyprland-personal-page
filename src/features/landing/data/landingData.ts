@@ -1,9 +1,9 @@
-export type NavSectionId = 'home' | 'hyprland-os' | 'services' | 'portfolio' | 'contact';
+export type NavSectionId = 'home' | 'hyprland-os' | 'capabilities' | 'portfolio' | 'contact';
 
 export const NAV_ITEMS: { id: NavSectionId; label: string }[] = [
   { id: 'home', label: 'Home' },
   { id: 'hyprland-os', label: 'Workspace' },
-  { id: 'services', label: 'Services' },
+  { id: 'capabilities', label: 'Skills' },
   { id: 'portfolio', label: 'Portfolio' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -126,7 +126,7 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
 export const EXPERIENCE_TIMELINE = [
   {
     period: '2026 — 2027',
-    badge: 'Upcoming',
+    badge: 'Active',
     active: true,
     role: 'Backend & Microservices Engineer',
     org: 'Asqi',
@@ -153,10 +153,10 @@ export const EXPERIENCE_TIMELINE = [
     stack: ['Go', 'Java', 'Protobuf', 'Redis', 'Docker'],
   },
   {
-    period: '2025 (6 Months)',
+    period: '2025 (3 Months)',
     badge: 'Apprenticeship',
     active: false,
-    role: 'Backend Developer (Laravel Full)',
+    role: 'Full-Stack Web Developer (Laravel)',
     org: 'Mobilus Interactive',
     summary:
       'Built fullstack Laravel web applications and backend architectures featuring 3NF relational schemas, protected REST APIs, and background queue workers.',

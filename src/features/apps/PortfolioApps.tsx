@@ -824,7 +824,6 @@ export const ContactApp: React.FC<{ theme: ThemePalette }> = ({ theme }) => {
   const [copied, setCopied] = useState(false);
 
   const channels = [
-    { label: 'Email' as const, handle: PROFILE.email, href: `mailto:${PROFILE.email}` },
     { label: 'GitHub' as const, handle: '@deriana', href: `https://${PROFILE.github}` },
     { label: 'LinkedIn' as const, handle: 'Deryana Maruf', href: `https://${PROFILE.linkedin}` },
     { label: 'Instagram' as const, handle: '@hi_deri_', href: `https://${PROFILE.instagram}` },
@@ -903,8 +902,8 @@ export const ContactApp: React.FC<{ theme: ThemePalette }> = ({ theme }) => {
             <a
               key={ch.label}
               href={ch.href}
-              target={ch.label === 'Email' ? undefined : '_blank'}
-              rel={ch.label === 'Email' ? undefined : 'noopener noreferrer'}
+              target="_blank"
+              rel="noopener noreferrer"
               title={ch.handle}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border text-xs font-medium transition hover:-translate-y-0.5 hover:brightness-110"
               style={{ backgroundColor: 'var(--card-muted)', borderColor: 'var(--card-border)' }}

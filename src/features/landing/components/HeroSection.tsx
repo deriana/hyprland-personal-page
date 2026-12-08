@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { ArrowRight, Download, Globe, MapPin, RefreshCw, Terminal } from 'lucide-react';
 import avatarImg from '../../../assets/avatar.webp';
 import { PROFILE } from '../../../data/portfolio';
+import { SocialIcon } from '../../../shared/components/BrandIcon';
 import { SkeletonImage } from '../../../shared/components/Skeletons';
 import { SpotlightCard } from '../../../shared/components/SpotlightCard';
 import {
@@ -102,7 +103,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <span aria-hidden="true">/</span>
             <span>Backend &amp; AI engineering</span>
             <span aria-hidden="true">/</span>
-            <span>Linux &amp; DevOps enthusiast</span>
+            <span>Linux &amp; Cloud Infrastructure</span>
           </div>
         </div>
 
@@ -253,21 +254,44 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </span>
               </div>
 
-              <div className="flex flex-col gap-1">
-                <h2 className={`text-[20px] leading-[28px] font-semibold ${neutral.textHighlight}`}>
-                  {PROFILE.fullName}
-                </h2>
-                <p className={`text-[14px] leading-[22px] ${neutral.textSecondary}`}>
-                  {PROFILE.role}
-                </p>
-                <p
-                  className={`font-mono-code text-[11px] flex items-center gap-1.5 mt-1 ${neutral.textMuted}`}
-                >
-                  <Globe className="w-[14px] h-[14px]" aria-hidden="true" />
-                  <span>
-                    {PROFILE.location} ({PROFILE.timezone})
+              <div className="flex flex-col gap-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className={`text-[13px] font-medium ${neutral.textPrimary}`}>
+                    Open for Backend, DevOps &amp; AI roles
+                  </p>
+                  <span className={`font-mono-code text-[11px] ${neutral.textMuted}`}>
+                    @deryana.dev
                   </span>
-                </p>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p
+                    className={`font-mono-code text-[11px] flex items-center gap-1.5 ${neutral.textMuted}`}
+                  >
+                    <Globe className="w-[14px] h-[14px]" aria-hidden="true" />
+                    <span>
+                      {PROFILE.location} ({PROFILE.timezone})
+                    </span>
+                  </p>
+                  <div className="flex items-center gap-1.5">
+                    {[
+                      { label: 'GitHub' as const, href: `https://${PROFILE.github}` },
+                      { label: 'LinkedIn' as const, href: `https://${PROFILE.linkedin}` },
+                      { label: 'Hugging Face' as const, href: `https://${PROFILE.huggingface}` },
+                    ].map((s) => (
+                      <a
+                        key={s.label}
+                        href={s.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={s.label}
+                        title={s.label}
+                        className={`w-7 h-7 rounded-lg border flex items-center justify-center transition hover:-translate-y-0.5 ${neutral.elevated}`}
+                      >
+                        <SocialIcon platform={s.label} className="w-3.5 h-3.5 fill-current" />
+                      </a>
+                    ))}
+                  </div>
+                </div>
               </div>
 
               <div className={`pt-4 border-t ${neutral.borderSubtle}`}>

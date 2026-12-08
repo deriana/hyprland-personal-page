@@ -12,12 +12,6 @@ interface ContactFooterProps {
 
 const SOCIAL_LINKS = [
   {
-    label: 'Email' as const,
-    handle: PROFILE.email,
-    href: `mailto:${PROFILE.email}`,
-    icon: <SocialIcon platform="Email" />,
-  },
-  {
     label: 'GitHub' as const,
     handle: '@deriana',
     href: `https://${PROFILE.github}`,
@@ -157,8 +151,8 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ isLight, neutral }
               <a
                 key={link.label}
                 href={link.href}
-                target={link.label === 'Email' ? undefined : '_blank'}
-                rel={link.label === 'Email' ? undefined : 'noopener noreferrer'}
+                target="_blank"
+                rel="noopener noreferrer"
                 className={`group relative inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[12px] font-medium border transition-all duration-200 hover:-translate-y-0.5 ${neutral.elevated}`}
               >
                 {link.icon}
