@@ -203,10 +203,10 @@ export const MobileShell: React.FC<MobileShellProps> = ({
   ];
 
   const dockApps: { id: AppId; label: string; icon: React.ReactNode; accent?: boolean }[] = [
-    { id: 'about', label: 'About', icon: <User className="w-6 h-6" />, accent: true },
-    { id: 'projects', label: 'Projects', icon: <Images className="w-6 h-6" /> },
-    { id: 'files', label: 'Files', icon: <FolderOpen className="w-6 h-6" /> },
-    { id: 'terminal', label: 'Terminal', icon: <Terminal className="w-6 h-6" /> },
+    { id: 'about', label: 'About', icon: <User className="w-[18px] h-[18px]" />, accent: true },
+    { id: 'projects', label: 'Projects', icon: <Images className="w-[18px] h-[18px]" /> },
+    { id: 'files', label: 'Files', icon: <FolderOpen className="w-[18px] h-[18px]" /> },
+    { id: 'terminal', label: 'Terminal', icon: <Terminal className="w-[18px] h-[18px]" /> },
   ];
 
   return (
@@ -576,9 +576,9 @@ export const MobileShell: React.FC<MobileShellProps> = ({
 
       {/* Smartphone Floating Bottom Dock */}
       {!activeApp && (
-        <div className="fixed inset-x-0 bottom-3 px-4 z-30 pointer-events-none">
+        <div className="fixed inset-x-0 bottom-2.5 px-4 z-30 pointer-events-none">
           <div
-            className="pointer-events-auto mx-auto max-w-sm rounded-3xl px-3 py-2.5 grid grid-cols-4 gap-2 backdrop-blur-xl border shadow-2xl"
+            className="pointer-events-auto mx-auto max-w-[300px] rounded-2xl px-2.5 py-1.5 grid grid-cols-4 gap-1.5 backdrop-blur-xl border shadow-2xl"
             style={{
               backgroundColor:
                 colorMode === 'light'
@@ -591,10 +591,10 @@ export const MobileShell: React.FC<MobileShellProps> = ({
               <button
                 key={app.id}
                 onClick={() => onOpenApp(app.id)}
-                className="flex flex-col items-center gap-1 active:scale-90 transition cursor-pointer"
+                className="flex flex-col items-center gap-0.5 active:scale-90 transition cursor-pointer"
               >
                 <div
-                  className="w-12 h-12 rounded-[16px] flex items-center justify-center shadow-md"
+                  className="w-9 h-9 rounded-xl flex items-center justify-center shadow-md"
                   style={{
                     backgroundColor: app.accent ? theme.swatches[3] : 'var(--card)',
                     color: app.accent ? theme.swatches[0] : 'var(--card-text)',
@@ -603,7 +603,7 @@ export const MobileShell: React.FC<MobileShellProps> = ({
                   {app.icon}
                 </div>
                 <span
-                  className="text-[10px] font-bold leading-none"
+                  className="text-[9px] font-bold leading-none"
                   style={{
                     color: colorMode === 'light' ? theme.swatches[0] : theme.swatches[4],
                   }}

@@ -1818,7 +1818,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                 {/* Mobile Smartphone Floating Bottom Dock */}
                 <div className="pt-1">
                   <div
-                    className="mx-auto max-w-[290px] rounded-2xl px-2.5 py-2 grid grid-cols-4 gap-1.5 backdrop-blur-xl border shadow-xl"
+                    className="mx-auto max-w-[240px] rounded-2xl px-2 py-1.5 grid grid-cols-4 gap-1 backdrop-blur-xl border shadow-xl"
                     style={{
                       backgroundColor: hypr.barBg,
                       borderColor: isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.12)',
@@ -1832,13 +1832,13 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                     ].map((app) => (
                       <div key={app.label} className="flex flex-col items-center gap-0.5">
                         <div
-                          className="w-9 h-9 rounded-xl flex items-center justify-center shadow-sm"
+                          className="w-7 h-7 rounded-lg flex items-center justify-center shadow-sm"
                           style={{
                             backgroundColor: app.accent ? theme.swatches[3] : hypr.cardBg,
                             color: app.accent ? theme.swatches[0] : hypr.text,
                           }}
                         >
-                          <app.icon className="w-4 h-4" />
+                          <app.icon className="w-3.5 h-3.5" />
                         </div>
                         <span
                           className="text-[8px] font-bold leading-none"
