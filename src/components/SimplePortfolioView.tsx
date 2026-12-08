@@ -956,7 +956,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                   <div className="md:col-span-3 flex flex-col gap-2 max-w-[235px] w-full">
                     {/* Mini Profile Widget */}
                     <div
-                      className="rounded-2xl overflow-hidden backdrop-blur-xl shadow-lg"
+                      className="rounded-[10px] overflow-hidden backdrop-blur-xl shadow-lg"
                       style={{
                         backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 86%, transparent)`,
                         color: theme.swatches[4],
@@ -1053,7 +1053,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
 
                     {/* Mini Calendar Widget */}
                     <div
-                      className="hidden lg:block rounded-2xl p-2.5 backdrop-blur-xl shadow-lg"
+                      className="hidden lg:block rounded-[10px] p-2.5 backdrop-blur-xl shadow-lg"
                       style={{
                         backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 86%, transparent)`,
                         color: theme.swatches[4],
@@ -1109,7 +1109,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
 
                     {/* Mini Palette Widget */}
                     <div
-                      className="rounded-2xl p-2.5 backdrop-blur-xl shadow-lg"
+                      className="rounded-[10px] p-2.5 backdrop-blur-xl shadow-lg"
                       style={{
                         backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 86%, transparent)`,
                         color: theme.swatches[4],
@@ -1228,7 +1228,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                   <div className="md:col-span-3 md:ml-auto flex flex-col gap-2 max-w-[235px] w-full">
                     {/* Mini Weather Widget (Colored top + dark 4-slot hourly strip) */}
                     <div
-                      className="rounded-2xl overflow-hidden backdrop-blur-xl shadow-lg"
+                      className="rounded-[10px] overflow-hidden backdrop-blur-xl shadow-lg"
                       style={{
                         backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 86%, transparent)`,
                         color: theme.swatches[4],
@@ -1287,7 +1287,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
 
                     {/* Mini Socials & Contact Widget */}
                     <div
-                      className="rounded-2xl p-2.5 backdrop-blur-xl shadow-lg flex flex-col gap-1.5"
+                      className="rounded-[10px] p-2.5 backdrop-blur-xl shadow-lg flex flex-col gap-1.5"
                       style={{
                         backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 86%, transparent)`,
                         color: theme.swatches[4],
