@@ -1635,10 +1635,10 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                         loading="lazy"
                       />
                       <div
-                        className={`absolute inset-0 bg-gradient-to-t ${
+                        className={`absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t ${
                           isLight
-                            ? 'from-white/90 via-transparent to-transparent'
-                            : 'from-[#18181B]/90 via-transparent to-transparent'
+                            ? 'from-white/85 to-transparent'
+                            : 'from-[#18181B]/85 to-transparent'
                         }`}
                       />
                       <div className="absolute top-3 left-3">
@@ -1961,10 +1961,10 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                 className="w-full h-full object-cover"
               />
               <div
-                className={`absolute inset-0 bg-gradient-to-t ${
+                className={`absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t ${
                   isLight
-                    ? 'from-white via-transparent to-transparent'
-                    : 'from-[#18181B] via-transparent to-transparent'
+                    ? 'from-white/85 to-transparent'
+                    : 'from-[#18181B]/85 to-transparent'
                 }`}
               />
               <button
