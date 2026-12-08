@@ -219,81 +219,124 @@ export const TopBar: React.FC<TopBarProps> = ({
         className="pointer-events-auto justify-self-end flex items-center gap-1 px-2 py-1 rounded-full backdrop-blur-md shadow-lg relative"
         style={islandStyle}
       >
-        <div className="hidden sm:flex items-center gap-0.5">
-          <button
-            onClick={() => onOpenApp('terminal')}
-            title="Open Terminal (fish)"
-            className="p-1 rounded-full hover:bg-white/10 transition cursor-pointer"
-          >
-            <Terminal className="w-3.5 h-3.5" style={{ color: iconAccent }} />
-          </button>
-          <button
-            onClick={() => onOpenApp('files')}
-            title="Open File Manager"
-            className="p-1 rounded-full hover:bg-white/10 transition cursor-pointer"
-          >
-            <FolderOpen className="w-3.5 h-3.5" style={{ color: iconAccent }} />
-          </button>
-          <button
-            onClick={onOpenLauncher}
-            title="App Launcher (Ctrl+K)"
-            className="p-1 rounded-full hover:bg-white/10 transition cursor-pointer"
-          >
-            <Search className="w-3.5 h-3.5" />
-          </button>
-          <button
-            onClick={onToggleWidgets}
-            title={showWidgets ? 'Hide Desktop Widgets' : 'Show Desktop Widgets'}
-            className="p-1 rounded-full hover:bg-white/10 transition cursor-pointer"
-          >
-            <Sparkles
-              className="w-3.5 h-3.5"
-              style={{ color: showWidgets ? iconAccent : undefined }}
-            />
-          </button>
-          <button
-            onClick={onOpenWallpaperModal}
-            title="Change Wallpaper (Safebooru / Danbooru)"
-            className="p-1 rounded-full hover:bg-white/10 transition cursor-pointer"
-          >
-            <ImageIcon className="w-3.5 h-3.5" style={{ color: iconAccent }} />
-          </button>
-          <button
-            onClick={onSwitchSimpleMode}
-            title="Shutdown / Back to Landing Page"
-            aria-label="Shutdown and return to landing page"
-            className={`p-1 rounded-full hover:bg-rose-500/20 transition cursor-pointer ${
+        {(() => {
+          const tooltipStyle: React.CSSProperties = {
+            backgroundColor:
               colorMode === 'light'
-                ? 'text-rose-600 hover:text-rose-700'
-                : 'text-rose-300 hover:text-rose-200'
-            }`}
-          >
-            <Power className="w-3.5 h-3.5" />
-          </button>
-          <button
-            onClick={onToggleColorMode}
-            title={colorMode === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-            className="p-1 rounded-full hover:bg-white/10 transition cursor-pointer"
-          >
-            {colorMode === 'dark' ? (
-              <Sun className="w-3.5 h-3.5" style={{ color: theme.swatches[3] }} />
-            ) : (
-              <Moon className="w-3.5 h-3.5" style={{ color: theme.swatches[2] }} />
-            )}
-          </button>
-        </div>
+                ? 'rgba(252, 252, 253, 0.96)'
+                : `color-mix(in srgb, ${theme.swatches[0]} 94%, #000)`,
+            color: colorMode === 'light' ? theme.swatches[0] : theme.swatches[4],
+            borderColor: `color-mix(in srgb, ${theme.swatches[3]} 35%, transparent)`,
+          };
+          const tipClass =
+            'pointer-events-none opacity-0 -translate-y-1 group-hover/tip:opacity-100 group-hover/tip:translate-y-0 transition-all duration-150 absolute top-full mt-2.5 px-2.5 py-1 rounded-lg text-[10px] font-semibold whitespace-nowrap z-50 border shadow-xl backdrop-blur-xl flex items-center gap-1.5';
 
-        <button
-          onClick={() => setShowNotif((s) => !s)}
-          className="flex items-center justify-center p-1 rounded-full transition hover:brightness-110 cursor-pointer"
-          style={{
-            backgroundColor: theme.swatches[3],
-            color: theme.swatches[0],
-          }}
-          title="Quick Guide & Controls"
-        >
-          <Info className="w-3.5 h-3.5" />
-        </button>
+          return (
+            <>
+              <div className="hidden sm:flex items-center gap-0.5">
+                <button
+                  onClick={() => onOpenApp('terminal')}
+                  aria-label="Open Terminal (fish)"
+                  className="group/tip relative p-1 rounded-full hover:bg-white/10 transition cursor-pointer"
+                >
+                  <Terminal className="w-3.5 h-3.5" style={{ color: iconAccent }} />
+                  <span className={`${tipClass} left-1/2 -translate-x-1/2`} style={tooltipStyle}>
+                    <span>Terminal</span>
+                    <span className="opacity-55 font-mono-code text-[9px]">fish</span>
+                  </span>
+                </button>
+                <button
+                  onClick={() => onOpenApp('files')}
+                  aria-label="Open File Manager"
+                  className="group/tip relative p-1 rounded-full hover:bg-white/10 transition cursor-pointer"
+                >
+                  <FolderOpen className="w-3.5 h-3.5" style={{ color: iconAccent }} />
+                  <span className={`${tipClass} left-1/2 -translate-x-1/2`} style={tooltipStyle}>
+                    <span>Files</span>
+                    <span className="opacity-55 font-mono-code text-[9px]">Thunar</span>
+                  </span>
+                </button>
+                <button
+                  onClick={onOpenLauncher}
+                  aria-label="App Launcher (Ctrl+K)"
+                  className="group/tip relative p-1 rounded-full hover:bg-white/10 transition cursor-pointer"
+                >
+                  <Search className="w-3.5 h-3.5" />
+                  <span className={`${tipClass} left-1/2 -translate-x-1/2`} style={tooltipStyle}>
+                    <span>Launcher</span>
+                    <span className="opacity-55 font-mono-code text-[9px]">Ctrl+K</span>
+                  </span>
+                </button>
+                <button
+                  onClick={onToggleWidgets}
+                  aria-label={showWidgets ? 'Hide Desktop Widgets' : 'Show Desktop Widgets'}
+                  className="group/tip relative p-1 rounded-full hover:bg-white/10 transition cursor-pointer"
+                >
+                  <Sparkles
+                    className="w-3.5 h-3.5"
+                    style={{ color: showWidgets ? iconAccent : undefined }}
+                  />
+                  <span className={`${tipClass} left-1/2 -translate-x-1/2`} style={tooltipStyle}>
+                    {showWidgets ? 'Hide Widgets' : 'Show Widgets'}
+                  </span>
+                </button>
+                <button
+                  onClick={onOpenWallpaperModal}
+                  aria-label="Change Wallpaper"
+                  className="group/tip relative p-1 rounded-full hover:bg-white/10 transition cursor-pointer"
+                >
+                  <ImageIcon className="w-3.5 h-3.5" style={{ color: iconAccent }} />
+                  <span className={`${tipClass} left-1/2 -translate-x-1/2`} style={tooltipStyle}>
+                    Wallpaper
+                  </span>
+                </button>
+                <button
+                  onClick={onSwitchSimpleMode}
+                  aria-label="Exit to Landing Page"
+                  className={`group/tip relative p-1 rounded-full hover:bg-rose-500/20 transition cursor-pointer ${
+                    colorMode === 'light'
+                      ? 'text-rose-600 hover:text-rose-700'
+                      : 'text-rose-300 hover:text-rose-200'
+                  }`}
+                >
+                  <Power className="w-3.5 h-3.5" />
+                  <span className={`${tipClass} left-1/2 -translate-x-1/2`} style={tooltipStyle}>
+                    Exit OS
+                  </span>
+                </button>
+                <button
+                  onClick={onToggleColorMode}
+                  aria-label={colorMode === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+                  className="group/tip relative p-1 rounded-full hover:bg-white/10 transition cursor-pointer"
+                >
+                  {colorMode === 'dark' ? (
+                    <Sun className="w-3.5 h-3.5" style={{ color: theme.swatches[3] }} />
+                  ) : (
+                    <Moon className="w-3.5 h-3.5" style={{ color: theme.swatches[2] }} />
+                  )}
+                  <span className={`${tipClass} right-0`} style={tooltipStyle}>
+                    {colorMode === 'dark' ? 'Light Mode' : 'Dark Mode'}
+                  </span>
+                </button>
+              </div>
+
+              <button
+                onClick={() => setShowNotif((s) => !s)}
+                aria-label="System Guide & Tips"
+                className="group/tip relative flex items-center justify-center p-1 rounded-full transition hover:brightness-110 cursor-pointer"
+                style={{
+                  backgroundColor: theme.swatches[3],
+                  color: theme.swatches[0],
+                }}
+              >
+                <Info className="w-3.5 h-3.5" />
+                <span className={`${tipClass} right-0`} style={tooltipStyle}>
+                  System Guide
+                </span>
+              </button>
+            </>
+          );
+        })()}
       </div>
 
       {/* Rendered outside the backdrop-blur-md island so its own backdrop-blur-2xl blurs the desktop behind it */}

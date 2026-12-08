@@ -10,6 +10,7 @@ import {
   Code2,
   Contrast,
   Copy,
+  Download,
   ExternalLink,
   FileText,
   FolderOpen,
@@ -45,7 +46,7 @@ import {
 import avatarImg from '../assets/avatar.jpg';
 import profileBannerImg from '../assets/profile-banner.jpg';
 import wallpaperImg from '../assets/wallpaper.jpg';
-import { PROFILE, PROJECTS, type ProjectItem } from '../data/portfolio';
+import { EXPERIENCES, PROFILE, PROJECTS, SKILL_GROUPS, type ProjectItem } from '../data/portfolio';
 import type { ThemePalette } from '../data/themes';
 
 interface SimplePortfolioViewProps {
@@ -233,6 +234,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
   const [clockText, setClockText] = useState(() => formatClock(new Date()));
   const [helloText, setHelloText] = useState(HELLO_SNIPPETS[0]);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [cvModalOpen, setCvModalOpen] = useState(false);
   const [projectPage, setProjectPage] = useState<number>(1);
   const [profilePhotoSrc, setProfilePhotoSrc] = useState<string>(PROFILE_PHOTO_URL);
   const [avatarFlipped, setAvatarFlipped] = useState(false);
@@ -840,6 +842,22 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                           {PROFILE.location} ({PROFILE.timezone})
                         </span>
                       </p>
+                    </div>
+
+                    <div className={`pt-4 border-t ${neutral.borderSubtle}`}>
+                      <button
+                        type="button"
+                        onClick={() => setCvModalOpen(true)}
+                        className={`w-full inline-flex items-center justify-between gap-2 px-4 py-2.5 rounded-full text-[13px] font-semibold border transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4E4E7] ${neutral.elevated}`}
+                      >
+                        <span className="inline-flex items-center gap-2">
+                          <Download className="w-4 h-4" aria-hidden="true" />
+                          <span>Download CV</span>
+                        </span>
+                        <span className={`font-mono-code text-[10px] ${neutral.textMuted}`}>
+                          PDF
+                        </span>
+                      </button>
                     </div>
                   </div>
                 </article>
@@ -2564,6 +2582,103 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
           </div>
         </div>
       )}
+      {/* Curriculum Vitae / Resume Modal */}
+      {cvModalOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cv-modal-title"
+          className={`fixed inset-0 z-50 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 ${
+            isLight ? 'bg-black/35' : 'bg-black/75'
+          }`}
+          onClick={() => setCvModalOpen(false)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="glass-surface rounded-3xl w-full max-w-2xl max-h-[88vh] overflow-y-auto neutral-scroll p-6 sm:p-8 flex flex-col gap-6 shadow-2xl"
+          >
+            <div className={`flex flex-wrap items-start justify-between gap-4 pb-5 border-b ${neutral.borderSubtle}`}>
+              <div>
+                <span className={`font-mono-code text-[11px] uppercase tracking-wider ${neutral.textMuted}`}>
+                  Curriculum Vitae
+                </span>
+                <h3 id="cv-modal-title" className={`font-display text-2xl font-bold mt-1 ${neutral.textHighlight}`}>
+                  {PROFILE.fullName}
+                </h3>
+                <p className={`text-[13px] mt-0.5 ${neutral.textSecondary}`}>
+                  {PROFILE.role} • {PROFILE.location}
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-[12px] font-semibold cursor-pointer transition-colors ${neutral.primaryBtn}`}
+                >
+                  <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Print / Save PDF</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCvModalOpen(false)}
+                  aria-label="Close CV modal"
+                  className={`w-9 h-9 rounded-full flex items-center justify-center border cursor-pointer ${neutral.elevated}`}
+                >
+                  <X className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-3">
+              <span className={`font-mono-code text-[11px] uppercase tracking-wider ${neutral.textMuted}`}>
+                Experience
+              </span>
+              <div className="flex flex-col gap-3">
+                {EXPERIENCES.map((exp) => (
+                  <div key={`${exp.company}-${exp.period}`} className={`rounded-2xl p-4 border ${neutral.borderSubtle}`}>
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h4 className={`text-[15px] font-semibold ${neutral.textHighlight}`}>{exp.role}</h4>
+                      <span className={`font-mono-code text-[11px] ${neutral.textMuted}`}>{exp.period}</span>
+                    </div>
+                    <p className={`text-[12px] font-mono-code mt-0.5 ${neutral.textSecondary}`}>
+                      {exp.company} • {exp.location}
+                    </p>
+                    <p className={`text-[13px] leading-[20px] mt-2 ${neutral.textSecondary}`}>
+                      {exp.summary}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-3">
+              <span className={`font-mono-code text-[11px] uppercase tracking-wider ${neutral.textMuted}`}>
+                Technical Skills
+              </span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {SKILL_GROUPS.map((group) => (
+                  <div key={group.category} className={`rounded-2xl p-4 border ${neutral.borderSubtle}`}>
+                    <h4 className={`text-[13px] font-semibold mb-2 ${neutral.textHighlight}`}>
+                      {group.category}
+                    </h4>
+                    <div className="flex flex-wrap gap-1.5">
+                      {group.items.map((item) => (
+                        <span
+                          key={item.name}
+                          className={`px-2.5 py-0.5 rounded-full text-[11px] font-mono-code border ${neutral.elevated}`}
+                        >
+                          {item.name}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Fullscreen Expand Transition Overlay into Hyprland OS */}
       {expandAnim && (
         <div
