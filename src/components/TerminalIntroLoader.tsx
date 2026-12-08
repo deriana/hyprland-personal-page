@@ -8,7 +8,7 @@ interface TerminalProps {
 
 /** Minimalist terminal prompt + block-cursor typing component (custom, zero-dependency). */
 export const Terminal: React.FC<TerminalProps> = ({
-  text = PROFILE.fullName,
+  text = PROFILE.name,
   className = 'text-xl',
 }) => {
   const [count, setCount] = useState(0);
@@ -47,7 +47,7 @@ export const TerminalIntroLoader: React.FC<TerminalIntroLoaderProps> = ({ onDone
   const [fading, setFading] = useState(false);
 
   useEffect(() => {
-    const typingDuration = PROFILE.fullName.length * 52;
+    const typingDuration = PROFILE.name.length * 52;
     const fadeTimer = window.setTimeout(() => setFading(true), typingDuration + 480);
     const doneTimer = window.setTimeout(() => onDone(), typingDuration + 860);
     return () => {
@@ -63,7 +63,7 @@ export const TerminalIntroLoader: React.FC<TerminalIntroLoaderProps> = ({ onDone
         fading ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
-      <Terminal text={PROFILE.fullName} className="text-2xl sm:text-4xl" />
+      <Terminal text={PROFILE.name} className="text-2xl sm:text-4xl" />
     </div>
   );
 };
