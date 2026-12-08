@@ -260,7 +260,7 @@ export const DesktopWidgets: React.FC<DesktopWidgetsProps> = ({
                   title="Online"
                 />
               </div>
-              <div className="pt-7 min-w-0 flex-1">
+              <div className="pt-8 space-y-0.5 min-w-0 flex-1">
                 <h2 className="font-extrabold text-sm leading-tight truncate">
                   {PROFILE.name}
                 </h2>
