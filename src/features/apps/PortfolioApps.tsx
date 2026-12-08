@@ -473,28 +473,56 @@ export const ProjectsApp: React.FC<{
               className="flex flex-wrap items-center gap-2.5 pt-3 border-t"
               style={{ borderColor: 'var(--card-border)' }}
             >
-              <a
-                href={selectedProject.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border text-xs font-extrabold hover:brightness-95"
-                style={{ backgroundColor: 'var(--card-muted)', borderColor: 'var(--card-border)' }}
-              >
-                <GitBranch className="w-3.5 h-3.5" /> View Source
-              </a>
-              <a
-                href={selectedProject.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border text-xs font-extrabold hover:brightness-95"
-                style={{
-                  backgroundColor: theme.swatches[3],
-                  borderColor: 'var(--card-border)',
-                  color: theme.swatches[0],
-                }}
-              >
-                <ExternalLink className="w-3.5 h-3.5" /> Live Demo
-              </a>
+              {selectedProject.reportPdfUrl && (
+                <a
+                  href={selectedProject.reportPdfUrl}
+                  download
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border text-xs font-extrabold hover:brightness-95"
+                  style={{
+                    backgroundColor: theme.swatches[3],
+                    borderColor: 'var(--card-border)',
+                    color: theme.swatches[0],
+                  }}
+                >
+                  <Download className="w-3.5 h-3.5" /> Download PDF
+                </a>
+              )}
+              {selectedProject.repoUrl && (
+                <a
+                  href={selectedProject.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border text-xs font-extrabold hover:brightness-95"
+                  style={{ backgroundColor: 'var(--card-muted)', borderColor: 'var(--card-border)' }}
+                >
+                  <GitBranch className="w-3.5 h-3.5" /> View Source
+                </a>
+              )}
+              {selectedProject.liveUrl && selectedProject.liveUrl !== '#' && (
+                <a
+                  href={selectedProject.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border text-xs font-extrabold hover:brightness-95"
+                  style={{
+                    backgroundColor: theme.swatches[3],
+                    borderColor: 'var(--card-border)',
+                    color: theme.swatches[0],
+                  }}
+                >
+                  <ExternalLink className="w-3.5 h-3.5" /> Live Demo
+                </a>
+              )}
+              {!selectedProject.reportPdfUrl &&
+                !selectedProject.repoUrl &&
+                (!selectedProject.liveUrl || selectedProject.liveUrl === '#') && (
+                  <span
+                    className="inline-flex items-center px-3 py-1.5 rounded-xl border text-[11px] font-mono-code opacity-75"
+                    style={{ backgroundColor: 'var(--card-muted)', borderColor: 'var(--card-border)' }}
+                  >
+                    Private / NDA
+                  </span>
+                )}
             </div>
           </div>
         </div>
@@ -692,29 +720,57 @@ export const ProjectsApp: React.FC<{
                   className="flex items-center gap-2 pt-2.5 border-t"
                   style={{ borderColor: 'var(--card-border)' }}
                 >
-                  <a
-                    href={project.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 rounded-xl text-[11px] font-extrabold transition hover:brightness-95"
-                    style={{ backgroundColor: 'var(--card-muted)' }}
-                  >
-                    <GitBranch className="w-3.5 h-3.5" /> Source
-                  </a>
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 rounded-xl text-[11px] font-extrabold transition hover:brightness-95"
-                    style={{
-                      backgroundColor: theme.swatches[3],
-                      color: theme.swatches[0],
-                    }}
-                  >
-                    <ExternalLink className="w-3.5 h-3.5" /> Live Demo
-                  </a>
+                  {project.reportPdfUrl && (
+                    <a
+                      href={project.reportPdfUrl}
+                      download
+                      onClick={(e) => e.stopPropagation()}
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 rounded-xl text-[11px] font-extrabold transition hover:brightness-95"
+                      style={{
+                        backgroundColor: theme.swatches[3],
+                        color: theme.swatches[0],
+                      }}
+                    >
+                      <Download className="w-3.5 h-3.5" /> PDF
+                    </a>
+                  )}
+                  {project.repoUrl && (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 rounded-xl text-[11px] font-extrabold transition hover:brightness-95"
+                      style={{ backgroundColor: 'var(--card-muted)' }}
+                    >
+                      <GitBranch className="w-3.5 h-3.5" /> Source
+                    </a>
+                  )}
+                  {project.liveUrl && project.liveUrl !== '#' && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 rounded-xl text-[11px] font-extrabold transition hover:brightness-95"
+                      style={{
+                        backgroundColor: theme.swatches[3],
+                        color: theme.swatches[0],
+                      }}
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" /> Live Demo
+                    </a>
+                  )}
+                  {!project.reportPdfUrl &&
+                    !project.repoUrl &&
+                    (!project.liveUrl || project.liveUrl === '#') && (
+                      <span
+                        className="flex-1 text-center py-1.5 rounded-xl text-[10px] font-mono-code opacity-65"
+                        style={{ backgroundColor: 'var(--card-muted)' }}
+                      >
+                        Private / NDA
+                      </span>
+                    )}
                 </div>
               </div>
             </div>

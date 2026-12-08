@@ -1,0 +1,485 @@
+%PDF-1.3
+%ºß¬à
+3 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 4 0 R
+>>
+endobj
+4 0 obj
+<<
+/Length 7995
+>>
+stream
+0.5670000000000001 w
+0 G
+BT
+/F2 9 Tf
+10.3499999999999996 TL
+0.373 0.373 0.412 rg
+42.5196850393700814 790.8663779527558972 Td
+(TECHNICAL INCIDENT RESPONSE REPORT  •  2026) Tj
+ET
+BT
+/F2 16 Tf
+18.3999999999999986 TL
+0.059 0.059 0.078 rg
+42.5196850393700814 773.8585039370078675 Td
+(Linux Server Incident Response & Web Defacement Hardening) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.294 0.294 0.333 rg
+42.5196850393700814 749.7640157480315111 Td
+(Forensic investigation, webshell eradication, and system hardening for a compromised production web server.) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.392 0.392 0.431 rg
+42.5196850393700814 731.3388188976377933 Td
+(Author: Deryana Maruf \(deryana.maruf@gmail.com\)   |   Stack: Linux, Nginx, Security, Shell, Hardening   |   Outcome: Zero Data Loss • Full Recovery) Tj
+ET
+0.76 0.76 0.8 RG
+1.1338582677165356 w
+42.5196850393700814 722.8348818897637784 m
+552.7603149606298985 722.8348818897637784 l
+S
+BT
+/F2 10.5 Tf
+12.0749999999999993 TL
+0.078 0.078 0.098 rg
+42.5196850393700814 705.8270078740157487 Td
+(Executive Summary) Tj
+ET
+BT
+/F1 9.2 Tf
+10.5799999999999983 TL
+0.196 0.196 0.235 rg
+42.5196850393700814 693.0711023622046696 Td
+(End-to-end incident response, live forensic triage, webshell eradication, and Nginx/Linux hardening executed on a) Tj
+T* (compromised production web server—restoring clean service with zero data loss.) Tj
+ET
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.071 0.071 0.086 rg
+42.5196850393700814 654.5199212598424765 Td
+(01. Incident Overview & Triage) Tj
+ET
+0.84 0.84 0.87 RG
+0.8503937007874016 w
+42.5196850393700814 648.8506299212598378 m
+552.7603149606298985 648.8506299212598378 l
+S
+BT
+/F1 9.2 Tf
+10.5799999999999983 TL
+0.216 0.216 0.255 rg
+45.354330708661422 636.0947244094487587 Td
+(• Detected anomalous CPU/network spikes on the production Linux host and immediately isolated suspicious worker activity.) Tj
+ET
+BT
+/F1 9.2 Tf
+10.5799999999999983 TL
+0.216 0.216 0.255 rg
+45.354330708661422 621.3545669291338527 Td
+(• Inspected active processes \(ps aux\), unexpected outbound/listening sockets \(ss -tulnp\), and unauthorized persistence via) Tj
+T* (cronjobs \(crontab -l\).) Tj
+ET
+0.96 0.96 0.97 rg
+0.84 0.84 0.87 RG
+46.7716535433070888 594.7088976377953031 m
+548.5083464566928342 594.7088976377953031 l
+550.8566438181780995 594.7088976377953031 552.7603149606298985 592.8052264953433905 552.7603149606298985 590.4569291338582389 c
+552.7603149606298985 549.0711023622046696 l
+552.7603149606298985 546.7228050007194042 550.4120175991446331 544.8191338582676053 548.5083464566928342 544.8191338582676053 c
+46.7716535433070888 544.8191338582676053 l
+44.4233561818218305 544.8191338582676053 42.5196850393700814 547.1674312197528707 42.5196850393700814 549.0711023622046696 c
+42.5196850393700814 590.4569291338581252 l
+42.5196850393700814 592.8052264953433905 44.8679824008553467 594.7088976377951894 46.7716535433070888 594.7088976377951894 c
+h
+B
+BT
+/F5 8.2 Tf
+9.4299999999999979 TL
+0.118 0.118 0.149 rg
+51.0236220472441033 582.8033858267715459 Td
+(ps aux --sort=-%cpu | head -n 15) Tj
+ET
+BT
+/F5 8.2 Tf
+9.4299999999999979 TL
+0.118 0.118 0.149 rg
+51.0236220472441033 570.8978740157479024 Td
+(ss -tulnp | grep -E "ESTAB|LISTEN") Tj
+ET
+BT
+/F5 8.2 Tf
+9.4299999999999979 TL
+0.118 0.118 0.149 rg
+51.0236220472441033 558.9923622047242588 Td
+(crontab -l && ls -la /etc/cron.*) Tj
+ET
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.071 0.071 0.086 rg
+42.5196850393700814 533.480551181102328 Td
+(02. Forensic & Webshell Hunting) Tj
+ET
+0.84 0.84 0.87 RG
+0.8503937007874016 w
+42.5196850393700814 527.8112598425195756 m
+552.7603149606298985 527.8112598425195756 l
+S
+BT
+/F1 9.2 Tf
+10.5799999999999983 TL
+0.216 0.216 0.255 rg
+45.354330708661422 515.0553543307084965 Td
+(• Traced files created or modified within the compromise window across web roots using timestamp-filtered find queries.) Tj
+ET
+BT
+/F1 9.2 Tf
+10.5799999999999983 TL
+0.216 0.216 0.255 rg
+45.354330708661422 500.3151968503935905 Td
+(• Correlated suspicious POST requests in Nginx access logs with hidden obfuscated PHP/shell backdoors inside upload) Tj
+T* (directories.) Tj
+ET
+0.96 0.96 0.97 rg
+0.84 0.84 0.87 RG
+46.7716535433070888 473.6695275590550409 m
+548.5083464566928342 473.6695275590550409 l
+550.8566438181780995 473.6695275590550409 552.7603149606298985 471.7658564166032988 552.7603149606298985 469.4175590551180335 c
+552.7603149606298985 439.9372440944881077 l
+552.7603149606298985 437.5889467330028424 550.4120175991446331 435.6852755905511003 548.5083464566928342 435.6852755905511003 c
+46.7716535433070888 435.6852755905511003 l
+44.4233561818218305 435.6852755905511003 42.5196850393700814 438.0335729520363088 42.5196850393700814 439.9372440944881077 c
+42.5196850393700814 469.4175590551180335 l
+42.5196850393700814 471.7658564166032988 44.8679824008553467 473.6695275590550409 46.7716535433070888 473.6695275590550409 c
+h
+B
+BT
+/F5 8.2 Tf
+9.4299999999999979 TL
+0.118 0.118 0.149 rg
+51.0236220472441033 461.7640157480314542 Td
+(find /var/www -type f -mtime -3 -printf "%TY-%Tm-%Td %TH:%TM %p\\n") Tj
+ET
+BT
+/F5 8.2 Tf
+9.4299999999999979 TL
+0.118 0.118 0.149 rg
+51.0236220472441033 449.8585039370078675 Td
+(grep -rnE "eval\\\(|base64_decode|shell_exec" /var/www/) Tj
+ET
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.071 0.071 0.086 rg
+42.5196850393700814 424.3466929133857093 Td
+(03. Eradication & Hardening) Tj
+ET
+0.84 0.84 0.87 RG
+0.8503937007874016 w
+42.5196850393700814 418.6774015748030706 m
+552.7603149606298985 418.6774015748030706 l
+S
+BT
+/F1 9.2 Tf
+10.5799999999999983 TL
+0.216 0.216 0.255 rg
+45.354330708661422 405.9214960629920483 Td
+(• Purged all malicious webshell payloads and rotated all sensitive credentials \(.env secrets, database passwords, and SSH) Tj
+T* (keys\).) Tj
+ET
+BT
+/F1 9.2 Tf
+10.5799999999999983 TL
+0.216 0.216 0.255 rg
+45.354330708661422 379.2758267716534419 Td
+(• Locked down file ownership/permissions \(chown/chmod\), disabled PHP/script execution in public upload directories via) Tj
+T* (Nginx, and enforced UFW + Fail2ban rules.) Tj
+ET
+0.96 0.96 0.97 rg
+0.84 0.84 0.87 RG
+46.7716535433070888 352.6301574803148355 m
+548.5083464566928342 352.6301574803148355 l
+550.8566438181780995 352.6301574803148355 552.7603149606298985 350.7264863378630366 552.7603149606298985 348.3781889763778281 c
+552.7603149606298985 306.9923622047242588 l
+552.7603149606298985 304.6440648432390503 550.4120175991446331 302.7403937007872514 548.5083464566928342 302.7403937007872514 c
+46.7716535433070888 302.7403937007872514 l
+44.4233561818218305 302.7403937007872514 42.5196850393700814 305.0886910622725168 42.5196850393700814 306.9923622047242588 c
+42.5196850393700814 348.3781889763778281 l
+42.5196850393700814 350.7264863378630366 44.8679824008553467 352.6301574803148355 46.7716535433070888 352.6301574803148355 c
+h
+B
+BT
+/F5 8.2 Tf
+9.4299999999999979 TL
+0.118 0.118 0.149 rg
+51.0236220472441033 340.7246456692912489 Td
+(chown -R www-data:www-data /var/www/app && find /var/www/app -type d -exec chmod 750 {} +) Tj
+ET
+BT
+/F5 8.2 Tf
+9.4299999999999979 TL
+0.118 0.118 0.149 rg
+51.0236220472441033 328.8191338582676053 Td
+(ufw default deny incoming && ufw allow 22,80,443/tcp && ufw enable) Tj
+ET
+BT
+/F5 8.2 Tf
+9.4299999999999979 TL
+0.118 0.118 0.149 rg
+51.0236220472441033 316.9136220472440755 Td
+(systemctl enable --now fail2ban) Tj
+ET
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.071 0.071 0.086 rg
+42.5196850393700814 291.4018110236219172 Td
+(04. Outcome & Prevention) Tj
+ET
+0.84 0.84 0.87 RG
+0.8503937007874016 w
+42.5196850393700814 285.7325196850392217 m
+552.7603149606298985 285.7325196850392217 l
+S
+BT
+/F1 9.2 Tf
+10.5799999999999983 TL
+0.216 0.216 0.255 rg
+45.354330708661422 272.9766141732281994 Td
+(• Achieved full production recovery with zero database or user data loss and restored clean HTTP/TLS traffic.) Tj
+ET
+BT
+/F1 9.2 Tf
+10.5799999999999983 TL
+0.216 0.216 0.255 rg
+45.354330708661422 258.2364566929132934 Td
+(• Established file-integrity checks, least-privilege service isolation, and repeatable hardening runbooks to prevent) Tj
+T* (re-infection.) Tj
+ET
+endstream
+endobj
+1 0 obj
+<</Type /Pages
+/Kids [3 0 R ]
+/Count 1
+>>
+endobj
+5 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+6 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+7 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+8 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+9 0 obj
+<<
+/Type /Font
+/BaseFont /Courier
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+10 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+11 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+12 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+13 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Roman
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+14 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+15 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Italic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+16 0 obj
+<<
+/Type /Font
+/BaseFont /Times-BoldItalic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+17 0 obj
+<<
+/Type /Font
+/BaseFont /ZapfDingbats
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+18 0 obj
+<<
+/Type /Font
+/BaseFont /Symbol
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+2 0 obj
+<<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/Font <<
+/F1 5 0 R
+/F2 6 0 R
+/F3 7 0 R
+/F4 8 0 R
+/F5 9 0 R
+/F6 10 0 R
+/F7 11 0 R
+/F8 12 0 R
+/F9 13 0 R
+/F10 14 0 R
+/F11 15 0 R
+/F12 16 0 R
+/F13 17 0 R
+/F14 18 0 R
+>>
+/XObject <<
+>>
+>>
+endobj
+19 0 obj
+<<
+/Producer (jsPDF 4.2.1)
+/CreationDate (D:20261209023617+07'00')
+>>
+endobj
+20 0 obj
+<<
+/Type /Catalog
+/Pages 1 0 R
+/OpenAction [3 0 R /FitH null]
+/PageLayout /OneColumn
+>>
+endobj
+xref
+0 21
+0000000000 65535 f 
+0000008199 00000 n 
+0000010016 00000 n 
+0000000015 00000 n 
+0000000152 00000 n 
+0000008256 00000 n 
+0000008381 00000 n 
+0000008511 00000 n 
+0000008644 00000 n 
+0000008781 00000 n 
+0000008904 00000 n 
+0000009033 00000 n 
+0000009165 00000 n 
+0000009301 00000 n 
+0000009429 00000 n 
+0000009556 00000 n 
+0000009685 00000 n 
+0000009818 00000 n 
+0000009920 00000 n 
+0000010264 00000 n 
+0000010350 00000 n 
+trailer
+<<
+/Size 21
+/Root 20 0 R
+/Info 19 0 R
+/ID [ <57415D28937988E842E4578AC727A64D> <57415D28937988E842E4578AC727A64D> ]
+>>
+startxref
+10454
+%%EOF

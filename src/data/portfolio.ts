@@ -16,6 +16,7 @@ export interface ProjectItem {
   summary: string;
   highlights: string[];
   caseStudy?: ProjectCaseStudySection[];
+  reportPdfUrl?: string;
   metrics: string;
   repoUrl: string;
   liveUrl: string;
@@ -118,7 +119,7 @@ export const PROJECTS: ProjectItem[] = [
       'Role-Based Access Control (RBAC) for Central & Regional Admins',
     ],
     metrics: 'Nationwide • Multi-Unit Ops',
-    repoUrl: 'https://github.com/deriana',
+    repoUrl: '',
     liveUrl: '#',
     banner: '/portfolio_photos/simpeg-nasional.svg',
   },
@@ -243,8 +244,9 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
     metrics: 'Zero Data Loss • Full Recovery',
-    repoUrl: 'https://github.com/deriana',
+    repoUrl: '',
     liveUrl: '#',
+    reportPdfUrl: '/reports/Linux_Incident_Response_Case_Study.pdf',
     banner: '/portfolio_photos/linux-incident-response.webp',
   },
   {
@@ -266,7 +268,7 @@ export const PROJECTS: ProjectItem[] = [
       'Multi-Currency Invoicing & International Payment Support',
     ],
     metrics: '100+ Farmers • Global Market',
-    repoUrl: 'https://github.com/deriana',
+    repoUrl: '',
     liveUrl: '#',
     banner: '/portfolio_photos/wangsa-tea.webp',
   },
@@ -332,7 +334,7 @@ export const PROJECTS: ProjectItem[] = [
       'Financial Reporting & Profit Margin per Purchase Order',
     ],
     metrics: '100% Real-Time • +45% Speed',
-    repoUrl: 'https://github.com/deriana',
+    repoUrl: '',
     liveUrl: '#',
     banner: '/portfolio_photos/garment-oms.svg',
   },
@@ -354,7 +356,7 @@ export const PROJECTS: ProjectItem[] = [
       'Real-Time Inpatient Bed Occupancy Management',
     ],
     metrics: '-60% Wait Time • 100% Accuracy',
-    repoUrl: 'https://github.com/deriana',
+    repoUrl: '',
     liveUrl: '#',
     banner: '/portfolio_photos/hospital-simrs.svg',
   },
@@ -376,7 +378,7 @@ export const PROJECTS: ProjectItem[] = [
       'Crude Palm Oil (CPO) Extraction Yield Analytics',
     ],
     metrics: '99.98% Accuracy • < 45s Sync',
-    repoUrl: 'https://github.com/deriana',
+    repoUrl: '',
     liveUrl: '#',
     banner: '/portfolio_photos/plantation-logistics.svg',
   },
@@ -399,7 +401,7 @@ export const PROJECTS: ProjectItem[] = [
       'Consolidated Financial Reporting & Regulatory Audit Trail',
     ],
     metrics: '99.99% Reconciliation • < 15ms',
-    repoUrl: 'https://github.com/deriana',
+    repoUrl: '',
     liveUrl: '#',
     banner: '/portfolio_photos/banking-cashflow.svg',
   },
@@ -531,7 +533,7 @@ export const PROJECTS: ProjectItem[] = [
       'In-Transit Encryption (mTLS) & Transaction Consistency Audit Logs',
     ],
     metrics: '5 Microservices • 50k+ RPS',
-    repoUrl: 'https://github.com/deriana',
+    repoUrl: '',
     liveUrl: '#',
     banner: '/portfolio_photos/gov-datahub.svg',
   },

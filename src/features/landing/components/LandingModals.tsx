@@ -130,16 +130,28 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
             <span className={`font-mono-code text-[12px] ${neutral.textMuted}`}>
               {project.metrics}
             </span>
-            <div className="flex items-center gap-2.5">
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[12px] font-medium border transition-colors ${neutral.elevated}`}
-              >
-                <Code2 className="w-4 h-4" aria-hidden="true" />
-                <span>GitHub</span>
-              </a>
+            <div className="flex flex-wrap items-center gap-2.5">
+              {project.reportPdfUrl && (
+                <a
+                  href={project.reportPdfUrl}
+                  download
+                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[12px] font-semibold transition-colors ${neutral.primaryBtn}`}
+                >
+                  <Download className="w-4 h-4" aria-hidden="true" />
+                  <span>Download PDF</span>
+                </a>
+              )}
+              {project.repoUrl && (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[12px] font-medium border transition-colors ${neutral.elevated}`}
+                >
+                  <Code2 className="w-4 h-4" aria-hidden="true" />
+                  <span>GitHub</span>
+                </a>
+              )}
               {project.liveUrl && project.liveUrl !== '#' && (
                 <a
                   href={project.liveUrl}
@@ -151,6 +163,15 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                   <span>Live Demo</span>
                 </a>
               )}
+              {!project.reportPdfUrl &&
+                !project.repoUrl &&
+                (!project.liveUrl || project.liveUrl === '#') && (
+                  <span
+                    className={`inline-flex items-center px-3.5 py-1.5 rounded-full font-mono-code text-[11px] border ${neutral.elevated}`}
+                  >
+                    Private / NDA
+                  </span>
+                )}
             </div>
           </div>
         </div>

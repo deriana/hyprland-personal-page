@@ -203,31 +203,48 @@ export const MobileProjectsGallery: React.FC<MobileProjectsGalleryProps> = ({ th
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5 pt-1 pb-4">
-              <a
-                href={selectedProject.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="py-2.5 rounded-2xl border text-xs font-extrabold flex items-center justify-center gap-1.5 active:scale-95 transition"
-                style={{
-                  backgroundColor: 'var(--app-surface)',
-                  borderColor: 'var(--card-border)',
-                }}
-              >
-                <Code2 className="w-3.5 h-3.5" /> Source Code
-              </a>
-              <a
-                href={selectedProject.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="py-2.5 rounded-2xl text-xs font-extrabold flex items-center justify-center gap-1.5 active:scale-95 transition"
-                style={{
-                  backgroundColor: theme.swatches[3],
-                  color: theme.swatches[0],
-                }}
-              >
-                <ExternalLink className="w-3.5 h-3.5" /> Live Demo
-              </a>
+            <div className="flex flex-wrap gap-2.5 pt-1 pb-4">
+              {selectedProject.reportPdfUrl && (
+                <a
+                  href={selectedProject.reportPdfUrl}
+                  download
+                  className="flex-1 min-w-[130px] py-2.5 rounded-2xl text-xs font-extrabold flex items-center justify-center gap-1.5 active:scale-95 transition"
+                  style={{
+                    backgroundColor: theme.swatches[3],
+                    color: theme.swatches[0],
+                  }}
+                >
+                  <ExternalLink className="w-3.5 h-3.5" /> Download PDF
+                </a>
+              )}
+              {selectedProject.repoUrl && (
+                <a
+                  href={selectedProject.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 min-w-[130px] py-2.5 rounded-2xl border text-xs font-extrabold flex items-center justify-center gap-1.5 active:scale-95 transition"
+                  style={{
+                    backgroundColor: 'var(--app-surface)',
+                    borderColor: 'var(--card-border)',
+                  }}
+                >
+                  <Code2 className="w-3.5 h-3.5" /> Source Code
+                </a>
+              )}
+              {selectedProject.liveUrl && selectedProject.liveUrl !== '#' && (
+                <a
+                  href={selectedProject.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 min-w-[130px] py-2.5 rounded-2xl text-xs font-extrabold flex items-center justify-center gap-1.5 active:scale-95 transition"
+                  style={{
+                    backgroundColor: theme.swatches[3],
+                    color: theme.swatches[0],
+                  }}
+                >
+                  <ExternalLink className="w-3.5 h-3.5" /> Live Demo
+                </a>
+              )}
             </div>
           </div>
         </div>
