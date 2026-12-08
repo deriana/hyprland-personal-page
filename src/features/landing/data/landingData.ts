@@ -3,8 +3,8 @@ export type NavSectionId = 'home' | 'hyprland-os' | 'capabilities' | 'portfolio'
 export const NAV_ITEMS: { id: NavSectionId; label: string }[] = [
   { id: 'home', label: 'Home' },
   { id: 'hyprland-os', label: 'Workspace' },
-  { id: 'capabilities', label: 'Skills' },
   { id: 'portfolio', label: 'Portfolio' },
+  { id: 'capabilities', label: 'Skills' },
   { id: 'contact', label: 'Contact' },
 ];
 

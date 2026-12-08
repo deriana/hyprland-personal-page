@@ -213,8 +213,8 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
     const sectionIds: NavSectionId[] = [
       'home',
       'hyprland-os',
-      'capabilities',
       'portfolio',
+      'capabilities',
       'contact',
     ];
 
