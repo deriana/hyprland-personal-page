@@ -60,6 +60,8 @@ export type ToolIconKey =
   | 'react'
   | 'ts'
   | 'vue'
+  | 'flutter'
+  | 'rust'
   | 'tailwind'
   | 'linux'
   | 'docker'
@@ -93,11 +95,13 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
     categoryKey: 'frontend',
     skills: [
       { name: 'React / Next.js', icon: 'react' },
+      { name: 'Vue.js', icon: 'vue' },
       { name: 'TypeScript', icon: 'ts' },
       { name: 'Tailwind CSS', icon: 'tailwind' },
-      { name: 'Flutter / Dart', icon: 'vue' },
+      { name: 'Flutter / Dart', icon: 'flutter' },
       { name: 'Kotlin (Android)', icon: 'java' },
-      { name: 'Tauri / Rust', icon: 'linux' },
+      { name: 'Tauri / Rust', icon: 'rust' },
+      { name: 'Cargo / Rust', icon: 'rust' },
       { name: 'PIXI.js / Live2D', icon: 'react' },
     ],
   },
@@ -136,10 +140,10 @@ export const EXPERIENCE_TIMELINE = [
     role: 'Backend & Microservices Engineer',
     org: 'Asqi',
     summary:
-      'Arsitektur layanan microservices berkecepatan tinggi dengan Go dan Java, gRPC Protocol Buffers, Redis cluster, serta deployment Docker & Kubernetes.',
+      'Architecting high-throughput microservices with Go and Java, implementing gRPC Protocol Buffers, Redis clusters, and Docker & Kubernetes deployments.',
     bullets: [
-      'High-Throughput gRPC & REST inter-service communication',
-      'Distributed caching & concurrency control dengan Redis cluster',
+      'High-throughput gRPC & REST inter-service communication',
+      'Distributed caching & concurrency control with Redis cluster',
     ],
     stack: ['Go', 'Java', 'gRPC', 'Redis', 'Docker', 'Kubernetes'],
   },
@@ -150,10 +154,10 @@ export const EXPERIENCE_TIMELINE = [
     role: 'Backend Developer Intern',
     org: 'Asqi',
     summary:
-      'Berkontribusi dalam pengembangan endpoint microservice backend menggunakan Go dan Java, kontrak schema gRPC Protobuf, optimasi query, dan Docker.',
+      'Contributed to backend microservice endpoints using Go and Java, gRPC Protobuf schema contracts, database query optimization, and Docker workflows.',
     bullets: [
-      'Perancangan kontrak schema gRPC Protobuf & Redis cache layer',
-      'Standardisasi environment pengembangan lokal dengan Docker',
+      'Designed gRPC Protobuf schema contracts & Redis cache layer',
+      'Standardized local development environments with Docker',
     ],
     stack: ['Go', 'Java', 'Protobuf', 'Redis', 'Docker'],
   },
@@ -164,10 +168,10 @@ export const EXPERIENCE_TIMELINE = [
     role: 'Backend Developer (Laravel Full)',
     org: 'Mobilus Interactive',
     summary:
-      'Mengembangkan arsitektur backend dan aplikasi web fullstack berbasis Laravel, skema relasional 3NF, REST API terproteksi, dan background queue worker.',
+      'Built fullstack Laravel web applications and backend architectures featuring 3NF relational schemas, protected REST APIs, and background queue workers.',
     bullets: [
       'Full Laravel architecture & Eloquent ORM optimization',
-      'Kolaborasi tim menggunakan alur Git branching di Linux',
+      'Team collaboration using structured Git branching workflows on Linux',
     ],
     stack: ['PHP', 'Laravel', 'MySQL', 'REST API', 'Git'],
   },

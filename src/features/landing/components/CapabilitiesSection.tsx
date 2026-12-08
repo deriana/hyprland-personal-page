@@ -74,6 +74,19 @@ function ToolIcon({ icon }: { icon: ToolIconKey }) {
           <path d="M3 5h4.5L12 13l4.5-8H21l-9 15L3 5z" />
         </svg>
       );
+    case 'flutter':
+      return (
+        <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 shrink-0 fill-current" aria-hidden="true">
+          <path d="M14.3 2 4.5 11.8l3 3L20.3 2h-6zm0 9.1-5.2 5.2 5.2 5.2h6l-5.2-5.2 5.2-5.2h-6z" />
+        </svg>
+      );
+    case 'rust':
+      return (
+        <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 shrink-0 fill-none stroke-current" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.5" />
+          <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8" />
+        </svg>
+      );
     case 'tailwind':
       return <Wind className={cls} />;
     case 'linux':

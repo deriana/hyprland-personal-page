@@ -622,10 +622,10 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: '2026 — 2027',
     location: 'Bandung • Upcoming',
     summary:
-      'Arsitektur layanan microservices berkecepatan tinggi dengan Go dan Java, mengimplementasikan gRPC Protocol Buffers, Redis cluster, Docker, dan Kubernetes (K8s).',
+      'Architecting high-throughput microservices with Go and Java, implementing gRPC Protocol Buffers, Redis clusters, Docker, and Kubernetes (K8s).',
     achievements: [
-      'High-Throughput gRPC & REST inter-service communication.',
-      'Distributed Microservices dengan Redis cluster & kontrol konkurensi.',
+      'High-throughput gRPC & REST inter-service communication.',
+      'Distributed microservices with Redis cluster & concurrency control.',
       'Automated Docker & Kubernetes (K8s) cluster deployments.',
     ],
   },
@@ -635,24 +635,24 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: '2026 (3 Months)',
     location: 'Bandung • Internship',
     summary:
-      'Berkontribusi dalam pengembangan endpoint microservice backend menggunakan Go dan Java, kontrak schema gRPC Protobuf, optimasi query, dan Docker.',
+      'Contributed to backend microservice endpoints using Go and Java, gRPC Protobuf schema contracts, query optimization, and Docker.',
     achievements: [
-      'Pengembangan microservice endpoints dengan Go & Java.',
-      'Perancangan kontrak schema gRPC Protobuf & Redis cache layer.',
-      'Standardisasi environment pengembangan lokal dengan Docker.',
+      'Developed microservice endpoints with Go & Java.',
+      'Designed gRPC Protobuf schema contracts & Redis cache layer.',
+      'Standardized local development environments with Docker.',
     ],
   },
   {
     role: 'Backend Developer (Laravel Full)',
     company: 'Mobilus Interactive',
     period: '2025 (6 Months)',
-    location: 'Bandung • PKL / Apprenticeship',
+    location: 'Bandung • Apprenticeship',
     summary:
-      'Mengembangkan arsitektur backend dan aplikasi web komprehensif fullstack berbasis Laravel, skema relasional 3NF, REST API, dan background queue worker.',
+      'Built comprehensive fullstack Laravel web applications and backend architectures with 3NF relational schemas, REST APIs, and background queue workers.',
     achievements: [
       'Full Laravel architecture & Eloquent ORM optimization.',
-      'RESTful API terproteksi middleware otentikasi & background queue worker.',
-      'Kolaborasi alur Git branching tim di environment Linux.',
+      'Authenticated RESTful APIs & background queue worker pipelines.',
+      'Team Git branching workflows in a Linux development environment.',
     ],
   },
 ];
