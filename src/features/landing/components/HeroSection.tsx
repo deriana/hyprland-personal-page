@@ -126,6 +126,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <SkeletonImage
                 src={activeWallpaper}
                 alt="Profile header banner"
+                width={800}
+                height={320}
+                loading="eager"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
               />
@@ -184,6 +188,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     <img
                       src={profilePhotoSrc}
                       alt={PROFILE.fullName}
+                      width={96}
+                      height={96}
+                      loading="eager"
+                      decoding="async"
                       onError={() => {
                         if (profilePhotoSrc !== avatarImg) setProfilePhotoSrc(avatarImg);
                       }}
@@ -195,6 +203,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     <img
                       src={avatarImg}
                       alt={`${PROFILE.name} anime avatar`}
+                      width={96}
+                      height={96}
+                      loading="eager"
+                      decoding="async"
                       style={{
                         backfaceVisibility: 'hidden',
                         transform: 'rotateY(180deg)',

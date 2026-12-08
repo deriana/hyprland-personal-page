@@ -207,7 +207,7 @@ export const MobileProjectsGallery: React.FC<MobileProjectsGalleryProps> = ({ th
               <a
                 href={selectedProject.repoUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="py-2.5 rounded-2xl border text-xs font-extrabold flex items-center justify-center gap-1.5 active:scale-95 transition"
                 style={{
                   backgroundColor: 'var(--app-surface)',
@@ -219,7 +219,7 @@ export const MobileProjectsGallery: React.FC<MobileProjectsGalleryProps> = ({ th
               <a
                 href={selectedProject.liveUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="py-2.5 rounded-2xl text-xs font-extrabold flex items-center justify-center gap-1.5 active:scale-95 transition"
                 style={{
                   backgroundColor: theme.swatches[3],

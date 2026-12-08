@@ -54,6 +54,10 @@ export const AboutApp: React.FC<{
           <SkeletonImage
             src={profileBanner}
             alt="Profile banner"
+            width={960}
+            height={288}
+            loading="eager"
+            decoding="async"
             className="w-full h-full object-cover"
           />
           <div
@@ -82,6 +86,10 @@ export const AboutApp: React.FC<{
                 <SkeletonImage
                   src={avatarImg}
                   alt={PROFILE.fullName}
+                  width={80}
+                  height={80}
+                  loading="eager"
+                  decoding="async"
                   wrapperClassName="w-20 h-20 rounded-2xl border-[3px] overflow-hidden shadow-xl"
                   className="w-full h-full object-cover"
                   style={{ borderColor: theme.swatches[3], backgroundColor: theme.swatches[0] }}
@@ -428,7 +436,7 @@ export const ProjectsApp: React.FC<{
               <a
                 href={selectedProject.repoUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border text-xs font-extrabold hover:brightness-95"
                 style={{ backgroundColor: 'var(--card-muted)', borderColor: 'var(--card-border)' }}
               >
@@ -437,7 +445,7 @@ export const ProjectsApp: React.FC<{
               <a
                 href={selectedProject.liveUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border text-xs font-extrabold hover:brightness-95"
                 style={{
                   backgroundColor: theme.swatches[3],
@@ -647,7 +655,7 @@ export const ProjectsApp: React.FC<{
                   <a
                     href={project.repoUrl}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
                     className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 rounded-xl text-[11px] font-extrabold transition hover:brightness-95"
                     style={{ backgroundColor: 'var(--card-muted)' }}
@@ -657,7 +665,7 @@ export const ProjectsApp: React.FC<{
                   <a
                     href={project.liveUrl}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
                     className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 rounded-xl text-[11px] font-extrabold transition hover:brightness-95"
                     style={{

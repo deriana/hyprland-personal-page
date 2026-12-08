@@ -8,6 +8,8 @@ interface ProjectBannerProps {
   category?: string;
   className?: string;
   loading?: 'lazy' | 'eager';
+  width?: number;
+  height?: number;
   compact?: boolean;
 }
 
@@ -19,7 +21,9 @@ export const ProjectBanner: React.FC<ProjectBannerProps> = ({
   name,
   category,
   className = 'w-full h-full object-cover',
-  loading,
+  loading = 'lazy',
+  width = 640,
+  height = 360,
   compact = false,
 }) => {
   if (banner && banner.trim().length > 0) {
@@ -27,6 +31,9 @@ export const ProjectBanner: React.FC<ProjectBannerProps> = ({
       <SkeletonImage
         src={banner}
         alt={name}
+        width={width}
+        height={height}
+        decoding="async"
         className={className}
         loading={loading}
       />

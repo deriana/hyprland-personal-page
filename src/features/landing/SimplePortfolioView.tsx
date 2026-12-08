@@ -1,16 +1,30 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import wallpaperImg from '../../assets/wallpaper.jpg';
 import type { ProjectItem } from '../../data/portfolio';
 import type { ThemePalette } from '../../data/themes';
+import { ModalOverlaySkeleton } from '../../shared/components/Skeletons';
 import { readStorage } from '../../shared/utils/storage';
 import { CapabilitiesSection } from './components/CapabilitiesSection';
 import { ContactFooter } from './components/ContactFooter';
 import { HeroSection } from './components/HeroSection';
-import { CvModal, MediaPreviewModal, ProjectDetailModal } from './components/LandingModals';
 import { LandingNavbar } from './components/LandingNavbar';
 import { ProjectsSection } from './components/ProjectsSection';
 import { SpecializationsSection } from './components/SpecializationsSection';
-import { WorkspacePreviewSection } from './components/WorkspacePreviewSection';
+
+const WorkspacePreviewSection = lazy(() =>
+  import('./components/WorkspacePreviewSection').then((m) => ({
+    default: m.WorkspacePreviewSection,
+  }))
+);
+const CvModal = lazy(() =>
+  import('./components/LandingModals').then((m) => ({ default: m.CvModal }))
+);
+const MediaPreviewModal = lazy(() =>
+  import('./components/LandingModals').then((m) => ({ default: m.MediaPreviewModal }))
+);
+const ProjectDetailModal = lazy(() =>
+  import('./components/LandingModals').then((m) => ({ default: m.ProjectDetailModal }))
+);
 import {
   formatClock,
   HELLO_SNIPPETS,
@@ -272,7 +286,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
     <div
       ref={scrollContainerRef}
       id="portfolio-root"
-      className={`fixed inset-0 z-30 overflow-y-auto scroll-smooth select-text neutral-scroll antialiased ${neutral.bg} ${
+      className={`fixed inset-0 z-30 overflow-y-auto overflow-x-hidden scroll-smooth select-text neutral-scroll antialiased ${neutral.bg} ${
         isLight ? 'landing-light' : ''
       }`}
     >
@@ -317,17 +331,25 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
             onOpenCvModal={() => setCvModalOpen(true)}
           />
 
-          <WorkspacePreviewSection
-            theme={theme}
-            activeWallpaper={activeWallpaper}
-            clockText={clockText}
-            isLight={isLight}
-            isMobile={isMobile}
-            neutral={neutral}
-            hypr={hypr}
-            previewRef={previewFrameRef}
-            onBootToOs={triggerBootToOs}
-          />
+          <Suspense
+            fallback={
+              <div className="max-w-[1200px] mx-auto px-6 py-12">
+                <div className="h-[420px] rounded-3xl border border-white/10 bg-white/5 animate-pulse" />
+              </div>
+            }
+          >
+            <WorkspacePreviewSection
+              theme={theme}
+              activeWallpaper={activeWallpaper}
+              clockText={clockText}
+              isLight={isLight}
+              isMobile={isMobile}
+              neutral={neutral}
+              hypr={hypr}
+              previewRef={previewFrameRef}
+              onBootToOs={triggerBootToOs}
+            />
+          </Suspense>
 
           <SpecializationsSection isLight={isLight} neutral={neutral} />
 
@@ -345,25 +367,29 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
         </main>
       </div>
 
-      <ProjectDetailModal
-        project={selectedProject}
-        isLight={isLight}
-        neutral={neutral}
-        onClose={() => setSelectedProject(null)}
-      />
+      {(selectedProject || previewMedia || cvModalOpen) && (
+        <Suspense fallback={<ModalOverlaySkeleton />}>
+          <ProjectDetailModal
+            project={selectedProject}
+            isLight={isLight}
+            neutral={neutral}
+            onClose={() => setSelectedProject(null)}
+          />
 
-      <MediaPreviewModal
-        media={previewMedia}
-        neutral={neutral}
-        onClose={() => setPreviewMedia(null)}
-      />
+          <MediaPreviewModal
+            media={previewMedia}
+            neutral={neutral}
+            onClose={() => setPreviewMedia(null)}
+          />
 
-      <CvModal
-        open={cvModalOpen}
-        isLight={isLight}
-        neutral={neutral}
-        onClose={() => setCvModalOpen(false)}
-      />
+          <CvModal
+            open={cvModalOpen}
+            isLight={isLight}
+            neutral={neutral}
+            onClose={() => setCvModalOpen(false)}
+          />
+        </Suspense>
+      )}
 
       {logoAchievement && (
         <div

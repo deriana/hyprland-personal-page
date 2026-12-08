@@ -169,7 +169,14 @@ export const MediaPreviewModal: React.FC<MediaPreviewModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="relative bg-[#121215]">
-          <img src={media.src} alt={media.alt} className="w-full max-h-[65vh] object-cover" />
+          <img
+            src={media.src}
+            alt={media.alt}
+            width={960}
+            height={540}
+            decoding="async"
+            className="w-full max-h-[65vh] object-cover"
+          />
           <button
             type="button"
             onClick={onClose}
