@@ -101,7 +101,7 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
     title: 'Systems & Infrastructure',
     categoryKey: 'systems',
     skills: [
-      { name: 'Linux (CachyOS)', icon: 'linux' },
+      { name: 'Linux', icon: 'linux' },
       { name: 'Docker & K8s', icon: 'docker' },
       { name: 'PostgreSQL / Redis', icon: 'postgres' },
       { name: 'Git & CI/CD', icon: 'git' },

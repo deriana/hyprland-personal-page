@@ -151,39 +151,6 @@ export const CapabilitiesSection: React.FC<CapabilitiesSectionProps> = ({ isLigh
               </div>
             </SpotlightCard>
           ))}
-
-          {/* Daily Driver Environment Card */}
-          <SpotlightCard
-            isLight={isLight}
-            spotlightSize={280}
-            className="rounded-2xl p-5 flex flex-col gap-3"
-          >
-            <div className="flex items-center justify-between">
-              <span className={`font-mono-code text-[11px] uppercase tracking-wider ${neutral.textMuted}`}>
-                Daily Driver Setup
-              </span>
-              <span className="inline-flex items-center gap-1.5 font-mono-code text-[10px] text-emerald-500">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                Wayland
-              </span>
-            </div>
-            <div className="grid grid-cols-2 gap-2 text-[12px]">
-              {[
-                { k: 'Distro', v: 'CachyOS' },
-                { k: 'Compositor', v: 'Hyprland' },
-                { k: 'Shell', v: 'Fish 3.7' },
-                { k: 'Workflow', v: 'Neovim + Git' },
-              ].map((env) => (
-                <div
-                  key={env.k}
-                  className={`px-3 py-2 rounded-xl border flex items-center justify-between gap-2 ${neutral.surfaceSecondary} ${neutral.borderSubtle}`}
-                >
-                  <span className={`font-mono-code text-[10px] ${neutral.textMuted}`}>{env.k}</span>
-                  <span className={`font-semibold truncate ${neutral.textHighlight}`}>{env.v}</span>
-                </div>
-              ))}
-            </div>
-          </SpotlightCard>
         </div>
       </div>
 
