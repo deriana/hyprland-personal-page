@@ -931,15 +931,17 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
               <div className="hidden md:flex relative z-10 p-3 sm:p-4 flex-col justify-between gap-3 min-h-[540px] lg:min-h-[580px]">
                 {/* Mini TopBar */}
                 <div className="relative flex items-center justify-between gap-2 text-[10px] font-semibold">
-                  {/* Left: Apps + Music */}
-                  <div className="flex items-center gap-1.5">
+                  {/* Left: Unified Apps + Music Pill (matches TopBar.tsx) */}
+                  <div
+                    className="p-0.5 pr-2.5 rounded-full flex items-center gap-1.5 backdrop-blur-md"
+                    style={{
+                      backgroundColor: hypr.barBg,
+                      color: hypr.text,
+                    }}
+                  >
                     <div
                       title="Open App Launcher (Ctrl+K)"
-                      className="group/tip relative p-0.5 rounded-full flex items-center backdrop-blur-md"
-                      style={{
-                        backgroundColor: hypr.barBg,
-                        color: hypr.text,
-                      }}
+                      className="group/tip relative"
                     >
                       <span
                         className="px-2.5 py-0.5 rounded-full flex items-center gap-1.5"
@@ -966,16 +968,13 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                       </span>
                     </div>
                     <div
-                      title={`Now Playing: ${theme.trackTitle} — ${theme.trackArtist}`}
-                      className="group/tip relative hidden sm:flex px-2.5 py-1 rounded-full items-center gap-1.5 backdrop-blur-md max-w-[170px]"
-                      style={{
-                        backgroundColor: hypr.barBg,
-                        color: hypr.text,
-                      }}
+                      title="Now Playing: 優しい彗星 — YOASOBI"
+                      className="group/tip relative hidden sm:flex items-center gap-1.5 max-w-[165px]"
                     >
-                      <Music2 className="w-3 h-3 shrink-0" style={{ color: hypr.iconAccent }} />
-                      <span className="truncate">{theme.trackTitle}</span>
-                      <Volume2 className="w-3 h-3 shrink-0 opacity-70" />
+                      <Play className="w-2.5 h-2.5 shrink-0" style={{ color: hypr.iconAccent }} />
+                      <Music2 className="w-3 h-3 shrink-0 opacity-75" />
+                      <span className="truncate">優しい彗星</span>
+                      <Volume2 className="w-3 h-3 shrink-0" style={{ color: hypr.iconAccent }} />
                       <span
                         className="pointer-events-none opacity-0 group-hover/tip:opacity-100 transition-opacity duration-150 absolute left-1/2 -translate-x-1/2 top-full mt-1.5 px-2 py-0.5 rounded-md text-[9px] whitespace-nowrap z-30 border shadow-md"
                         style={{
@@ -984,7 +983,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                           borderColor: `color-mix(in srgb, ${theme.swatches[3]} 35%, transparent)`,
                         }}
                       >
-                        Music Player · {theme.trackArtist}
+                        Music Player · YOASOBI
                       </span>
                     </div>
                   </div>
