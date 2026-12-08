@@ -1,20 +1,34 @@
 import React from 'react';
 import {
   ArrowUpRight,
-  Boxes,
-  Braces,
   ChevronRight,
-  Cpu,
-  Database,
-  GitBranch,
   Layers,
   Layout,
-  Radio,
   Server,
   Sparkles,
   Terminal,
-  Wind,
 } from 'lucide-react';
+import {
+  siDocker,
+  siFlutter,
+  siGit,
+  siGo,
+  siHuggingface,
+  siLaravel,
+  siLinux,
+  siNodedotjs,
+  siPostgresql,
+  siPython,
+  siPytorch,
+  siReact,
+  siRust,
+  siTailwindcss,
+  siTypescript,
+  siVuedotjs,
+  siWebrtc,
+  type SimpleIcon,
+} from 'simple-icons';
+import { BrandIcon } from '../../../shared/components/BrandIcon';
 import { SpotlightCard } from '../../../shared/components/SpotlightCard';
 import {
   CAPABILITY_GROUPS,
@@ -42,68 +56,32 @@ function CategoryIcon({ categoryKey }: { categoryKey: CapabilityGroup['categoryK
   }
 }
 
+const TOOL_SIMPLE_ICONS: Partial<Record<ToolIconKey, SimpleIcon>> = {
+  laravel: siLaravel,
+  go: siGo,
+  node: siNodedotjs,
+  react: siReact,
+  ts: siTypescript,
+  vue: siVuedotjs,
+  flutter: siFlutter,
+  rust: siRust,
+  tailwind: siTailwindcss,
+  linux: siLinux,
+  docker: siDocker,
+  postgres: siPostgresql,
+  git: siGit,
+  python: siPython,
+  llm: siPytorch,
+  ollama: siHuggingface,
+  webrtc: siWebrtc,
+};
+
 function ToolIcon({ icon }: { icon: ToolIconKey }) {
-  const cls = 'w-3.5 h-3.5 shrink-0 opacity-85';
-  switch (icon) {
-    case 'laravel':
-    case 'java':
-      return <Layers className={cls} />;
-    case 'go':
-    case 'node':
-    case 'python':
-      return <Braces className={cls} />;
-    case 'react':
-      return (
-        <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 shrink-0 fill-none stroke-current" strokeWidth="1.7" aria-hidden="true">
-          <circle cx="12" cy="12" r="2" className="fill-current" />
-          <ellipse cx="12" cy="12" rx="9" ry="3.8" />
-          <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(60 12 12)" />
-          <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(120 12 12)" />
-        </svg>
-      );
-    case 'ts':
-      return (
-        <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 shrink-0 fill-none stroke-current" strokeWidth="1.8" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="4" />
-          <path d="M8 10h6M11 10v7M16.5 14c-.6-.6-1.8-.6-2.2.2-.4.8.3 1.3 1.2 1.6.9.3 1.4.8 1 1.6-.4.7-1.7.8-2.4.1" strokeLinecap="round" />
-        </svg>
-      );
-    case 'vue':
-      return (
-        <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 shrink-0 fill-none stroke-current" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
-          <path d="M3 5h4.5L12 13l4.5-8H21l-9 15L3 5z" />
-        </svg>
-      );
-    case 'flutter':
-      return (
-        <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 shrink-0 fill-current" aria-hidden="true">
-          <path d="M14.3 2 4.5 11.8l3 3L20.3 2h-6zm0 9.1-5.2 5.2 5.2 5.2h6l-5.2-5.2 5.2-5.2h-6z" />
-        </svg>
-      );
-    case 'rust':
-      return (
-        <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 shrink-0 fill-none stroke-current" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4.5" />
-          <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8" />
-        </svg>
-      );
-    case 'tailwind':
-      return <Wind className={cls} />;
-    case 'linux':
-      return <Terminal className={cls} />;
-    case 'docker':
-      return <Boxes className={cls} />;
-    case 'postgres':
-      return <Database className={cls} />;
-    case 'git':
-      return <GitBranch className={cls} />;
-    case 'llm':
-      return <Cpu className={cls} />;
-    case 'ollama':
-      return <Sparkles className={cls} />;
-    case 'webrtc':
-      return <Radio className={cls} />;
+  const brandIcon = TOOL_SIMPLE_ICONS[icon];
+  if (brandIcon) {
+    return <BrandIcon icon={brandIcon} className="w-3.5 h-3.5 shrink-0 fill-current opacity-85" />;
   }
+  return <Layers className="w-3.5 h-3.5 shrink-0 opacity-85" />;
 }
 
 export const CapabilitiesSection: React.FC<CapabilitiesSectionProps> = ({ isLight, neutral }) => (
