@@ -146,11 +146,12 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Open Source',
     stack: ['Qwen 2.5 3B', 'Fine-Tuning', 'Text Generation', 'HuggingFace'],
     summary:
-      'A Qwen 2.5 3B language model fine-tuned on curated Nekopara dialogue pairs to generate authentic character-driven conversational responses.',
+      'A Qwen 2.5 3B language model fine-tuned on curated Nekopara dialogue pairs to generate authentic character-driven conversational responses. Note: Built strictly for non-commercial experimental learning and AI research — not for sale; all original character IP belongs to NEKO WORKs.',
     highlights: [
       'Supervised Fine-Tuning on Curated Dialogue & Chat Pairs',
       'Supports Low-Latency Multi-Turn Character Roleplay',
       '200+ Downloads on HuggingFace Model Hub',
+      'Experimental & Educational Research Only (Non-Commercial / Not for Sale)',
     ],
     metrics: '200+ Downloads • Qwen 2.5 3B',
     repoUrl: 'https://huggingface.co/deryana/nekopara-qwen2.5-3b',
@@ -410,12 +411,13 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Open Source',
     stack: ['Python', 'GPT-SoVITS', 'Librosa', 'SoundFile', 'Dataset Pipeline'],
     summary:
-      'An automated Python pipeline to extract, clean, filter, and package 14,418 dialogue audio clips across 7 Nekopara game titles into a training-ready dataset for GPT-SoVITS voice cloning.',
+      'An automated Python pipeline to extract, clean, filter, and package 14,418 dialogue audio clips across 7 Nekopara game titles into a training-ready dataset for GPT-SoVITS voice cloning. Note: Non-commercial experimental & educational research only (not for sale); original game IP belongs to NEKO WORKs.',
     highlights: [
       'Extracted & Curated 14,418 Audio Clips Across 7 Game Titles',
       'Audio Normalization, Speaker Detection & JP/EN Transcript Alignment',
       'TTS Evaluation Script (eval_tts.py) & Modular Per-Volume Builders',
       'Published Directly to HuggingFace Datasets Hub',
+      'Experimental & Educational Research Only (Non-Commercial / Not for Sale)',
     ],
     metrics: '14,418 Clips • 7 Titles',
     repoUrl: 'https://github.com/deriana/nekopara-datasets-builder',
@@ -476,11 +478,12 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Open Source',
     stack: ['GPT-SoVITS', 'Voice Cloning', 'TTS', 'PyTorch', 'HuggingFace'],
     summary:
-      'A GPT-SoVITS neural Text-to-Speech model trained on clean game audio extracted via nekopara-datasets-builder for natural character voice synthesis.',
+      'A GPT-SoVITS neural Text-to-Speech model trained on clean game audio extracted via nekopara-datasets-builder for natural character voice synthesis. Note: Non-commercial experimental & educational research only (not for sale); original character IP belongs to NEKO WORKs.',
     highlights: [
       'Trained on Clean Game Engine Voice Extractions',
       'Supports Low-Latency Zero-Shot & Few-Shot Voice Synthesis',
       'Integrates with Desktop Companion & AI VTuber Pipelines',
+      'Experimental & Educational Research Only (Non-Commercial / Not for Sale)',
     ],
     metrics: 'GPT-SoVITS • Neural TTS',
     repoUrl: 'https://huggingface.co/deryana/nekopara-gpt-sovits',
@@ -497,11 +500,12 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Open Source',
     stack: ['Dataset', 'Speech Audio', 'Japanese', 'English', 'HuggingFace'],
     summary:
-      'A public speech dataset containing thousands of Japanese character voice clips paired with aligned Japanese transcripts and English translations for TTS and ASR research.',
+      'A public speech dataset containing thousands of Japanese character voice clips paired with aligned Japanese transcripts and English translations for TTS and ASR research. Note: Non-commercial experimental & educational research only (not for sale); original game IP belongs to NEKO WORKs.',
     highlights: [
       'Clean WAV Audio Clips Paired with Japanese & English Transcripts',
       'Ready for GPT-SoVITS, VITS & Whisper Fine-Tuning',
       '210+ Downloads on HuggingFace Datasets Hub',
+      'Experimental & Educational Research Only (Non-Commercial / Not for Sale)',
     ],
     metrics: '210+ Downloads • Speech Dataset',
     repoUrl: 'https://huggingface.co/datasets/deryana/nekopara-jp-en-speech',
@@ -518,11 +522,12 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Open Source',
     stack: ['Dataset', 'Instruction Tuning', 'JSONL', 'LLM', 'HuggingFace'],
     summary:
-      'A structured conversational dataset formatted for training compact language models such as Qwen 2.5 3B to capture consistent dialogue style and character persona.',
+      'A structured conversational dataset formatted for training compact language models such as Qwen 2.5 3B to capture consistent dialogue style and character persona. Note: Non-commercial experimental & educational research only (not for sale); original IP belongs to NEKO WORKs.',
     highlights: [
       'Ready-to-Train Format for Supervised Fine-Tuning (SFT) & LoRA',
       'Primary Training Corpus Behind nekopara-qwen2.5-3b',
       'Openly Published on HuggingFace Datasets Hub',
+      'Experimental & Educational Research Only (Non-Commercial / Not for Sale)',
     ],
     metrics: 'SFT Chat Pairs • HuggingFace',
     repoUrl: 'https://huggingface.co/datasets/deryana/nekopara-chat-pairs',
