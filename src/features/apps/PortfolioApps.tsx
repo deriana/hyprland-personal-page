@@ -203,17 +203,17 @@ export const AboutApp: React.FC<{
       </div>
 
       {/* Skills & Technical Expertise (1:1 with Portfolio Capabilities) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {CAPABILITY_GROUPS.map((group) => (
           <div
             key={group.title}
-            className="rounded-2xl border p-4 flex flex-col gap-3.5"
+            className="rounded-2xl border p-5 flex flex-col gap-4"
             style={{ backgroundColor: 'var(--app-surface)', borderColor: 'var(--card-border)' }}
           >
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5">
+            <div className="flex items-start justify-between gap-2">
+              <div className="flex items-start gap-2.5 min-w-0">
                 <span
-                  className="w-8 h-8 rounded-xl flex items-center justify-center border shrink-0"
+                  className="w-8 h-8 rounded-xl flex items-center justify-center border shrink-0 mt-0.5"
                   style={{
                     backgroundColor: `color-mix(in srgb, ${theme.swatches[3]} 18%, transparent)`,
                     borderColor: 'var(--card-border)',
@@ -222,18 +222,21 @@ export const AboutApp: React.FC<{
                 >
                   <CategoryIcon categoryKey={group.categoryKey} />
                 </span>
-                <h3 className="text-xs sm:text-sm font-extrabold">{group.title}</h3>
+                <div className="min-w-0">
+                  <h3 className="text-xs sm:text-sm font-extrabold leading-snug">{group.title}</h3>
+                  <p className="text-[11px] opacity-70 leading-snug mt-0.5">{group.subtitle}</p>
+                </div>
               </div>
-              <span className="font-mono-code text-[10px] opacity-60">
+              <span className="font-mono-code text-[10px] opacity-60 shrink-0 pt-1">
                 {group.skills.length} tools
               </span>
             </div>
 
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-2">
               {group.skills.map((skill) => (
                 <span
                   key={skill.name}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-[11px] font-medium transition hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border text-[11px] font-medium transition hover:-translate-y-0.5"
                   style={{
                     backgroundColor: 'var(--card-muted)',
                     borderColor: 'var(--card-border)',

@@ -40,29 +40,34 @@ export const CapabilitiesSection: React.FC<CapabilitiesSectionProps> = ({ isLigh
               key={group.title}
               isLight={isLight}
               spotlightSize={280}
-              className="rounded-2xl p-5 flex flex-col gap-3.5"
+              className="rounded-2xl p-5 sm:p-6 flex flex-col gap-4"
             >
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2.5">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-start gap-2.5 min-w-0">
                   <span
-                    className={`w-8 h-8 rounded-xl border flex items-center justify-center ${neutral.elevated}`}
+                    className={`w-8 h-8 rounded-xl border flex items-center justify-center shrink-0 mt-0.5 ${neutral.elevated}`}
                   >
                     <CategoryIcon categoryKey={group.categoryKey} />
                   </span>
-                  <h3 className={`text-[15px] font-bold ${neutral.textHighlight}`}>
-                    {group.title}
-                  </h3>
+                  <div className="min-w-0">
+                    <h3 className={`text-[15px] font-bold leading-snug ${neutral.textHighlight}`}>
+                      {group.title}
+                    </h3>
+                    <p className={`text-[12px] leading-relaxed mt-0.5 ${neutral.textSecondary}`}>
+                      {group.subtitle}
+                    </p>
+                  </div>
                 </div>
-                <span className={`font-mono-code text-[10px] ${neutral.textMuted}`}>
+                <span className={`font-mono-code text-[10px] shrink-0 pt-1 ${neutral.textMuted}`}>
                   {group.skills.length} tools
                 </span>
               </div>
 
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2.5">
                 {group.skills.map((skill) => (
                   <span
                     key={skill.name}
-                    className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-[12px] font-medium border transition-all duration-150 hover:-translate-y-0.5 ${neutral.elevated}`}
+                    className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-[12px] font-medium border transition-all duration-150 hover:-translate-y-0.5 ${neutral.elevated}`}
                   >
                     <ToolIcon icon={skill.icon} />
                     <span>{skill.name}</span>

@@ -53,81 +53,72 @@ export const SPECIALIZATIONS: SpecializationItem[] = [
 ];
 
 export type ToolIconKey =
-  | 'laravel'
+  | 'springboot'
   | 'go'
-  | 'java'
+  | 'laravel'
   | 'node'
-  | 'react'
   | 'ts'
-  | 'vue'
-  | 'flutter'
-  | 'rust'
-  | 'tailwind'
+  | 'react'
   | 'linux'
   | 'docker'
+  | 'kubernetes'
+  | 'cicd'
   | 'postgres'
-  | 'git'
+  | 'mysql'
+  | 'redis'
   | 'python'
-  | 'llm'
-  | 'ollama'
-  | 'webrtc';
+  | 'pytorch'
+  | 'lora'
+  | 'audio'
+  | 'huggingface'
+  | 'rust';
 
 export interface CapabilityGroup {
   title: string;
-  categoryKey: 'backend' | 'frontend' | 'systems' | 'ai';
+  subtitle: string;
+  categoryKey: 'backend' | 'infra' | 'ai';
   skills: { name: string; icon: ToolIconKey }[];
 }
 
 export const CAPABILITY_GROUPS: CapabilityGroup[] = [
   {
-    title: 'Backend & Microservices',
+    title: 'Backend & Application Stack',
+    subtitle: 'High-throughput APIs, enterprise services, and full-stack web delivery.',
     categoryKey: 'backend',
     skills: [
-      { name: 'PHP / Laravel', icon: 'laravel' },
-      { name: 'Golang & Gin', icon: 'go' },
-      { name: 'gRPC / Protobuf', icon: 'go' },
-      { name: 'Java / Spring Boot', icon: 'java' },
-      { name: 'Node.js & REST API', icon: 'node' },
-    ],
-  },
-  {
-    title: 'Frontend & Mobile',
-    categoryKey: 'frontend',
-    skills: [
-      { name: 'React / Next.js', icon: 'react' },
-      { name: 'Vue.js', icon: 'vue' },
+      { name: 'Java (Spring Boot)', icon: 'springboot' },
+      { name: 'Go (Fiber, gRPC/Protobuf)', icon: 'go' },
+      { name: 'PHP (Laravel)', icon: 'laravel' },
+      { name: 'Node.js', icon: 'node' },
       { name: 'TypeScript', icon: 'ts' },
-      { name: 'Tailwind CSS', icon: 'tailwind' },
-      { name: 'Flutter / Dart', icon: 'flutter' },
-      { name: 'Kotlin (Android)', icon: 'java' },
-      { name: 'Tauri / Rust', icon: 'rust' },
-      { name: 'Cargo / Rust', icon: 'rust' },
-      { name: 'PIXI.js / Live2D', icon: 'react' },
+      { name: 'React / Next.js', icon: 'react' },
     ],
   },
   {
-    title: 'Systems & Infrastructure',
-    categoryKey: 'systems',
+    title: 'Infrastructure, Data & DevOps',
+    subtitle: 'Container orchestration, automated delivery, and reliable persistence layers.',
+    categoryKey: 'infra',
     skills: [
       { name: 'Linux', icon: 'linux' },
-      { name: 'Docker & K8s / K3s', icon: 'docker' },
-      { name: 'HAProxy & GitOps', icon: 'git' },
-      { name: 'PostgreSQL / MySQL', icon: 'postgres' },
-      { name: 'Redis / SQLite', icon: 'postgres' },
-      { name: 'Git & CI/CD', icon: 'git' },
+      { name: 'Docker', icon: 'docker' },
+      { name: 'Kubernetes (K8s/k3s)', icon: 'kubernetes' },
+      { name: 'CI/CD & GitOps', icon: 'cicd' },
+      { name: 'PostgreSQL', icon: 'postgres' },
+      { name: 'MySQL', icon: 'mysql' },
+      { name: 'Redis', icon: 'redis' },
     ],
   },
   {
-    title: 'AI & Local Models',
+    title: 'AI Engineering & Systems',
+    subtitle: 'Local LLM orchestration, model fine-tuning, and native desktop runtimes.',
     categoryKey: 'ai',
     skills: [
-      { name: 'Python / FastAPI', icon: 'python' },
-      { name: 'PyTorch', icon: 'llm' },
-      { name: 'Local Model', icon: 'ollama' },
-      { name: 'LoRA Fine-Tuning', icon: 'llm' },
-      { name: 'GPT-SoVITS / TTS', icon: 'webrtc' },
-      { name: 'WebRTC', icon: 'webrtc' },
-      { name: 'HuggingFace', icon: 'ollama' },
+      { name: 'Python (FastAPI)', icon: 'python' },
+      { name: 'PyTorch', icon: 'pytorch' },
+      { name: 'LLM Fine-Tuning (LoRA)', icon: 'lora' },
+      { name: 'TTS / Audio Pipeline', icon: 'audio' },
+      { name: 'Hugging Face', icon: 'huggingface' },
+      { name: 'Rust / Tauri', icon: 'rust' },
     ],
   },
 ];

@@ -1,26 +1,26 @@
 import React from 'react';
-import { Layers, Layout, Server, Sparkles, Terminal } from 'lucide-react';
+import { AudioLines, Cpu, Server, Sparkles, Terminal } from 'lucide-react';
 import {
   siDocker,
-  siFlutter,
-  siGit,
   siGithub,
+  siGithubactions,
   siGmail,
   siGo,
   siHuggingface,
   siInstagram,
+  siKubernetes,
   siLaravel,
   siLinux,
+  siMysql,
   siNodedotjs,
   siPostgresql,
   siPython,
   siPytorch,
   siReact,
+  siRedis,
   siRust,
-  siTailwindcss,
+  siSpringboot,
   siTypescript,
-  siVuedotjs,
-  siWebrtc,
   type SimpleIcon,
 } from 'simple-icons';
 import type { CapabilityGroup, ToolIconKey } from '../../features/landing/data/landingData';
@@ -68,23 +68,23 @@ export const SocialIcon: React.FC<{ platform: SocialPlatform; className?: string
 };
 
 const TOOL_SIMPLE_ICONS: Partial<Record<ToolIconKey, SimpleIcon>> = {
-  laravel: siLaravel,
+  springboot: siSpringboot,
   go: siGo,
+  laravel: siLaravel,
   node: siNodedotjs,
-  react: siReact,
   ts: siTypescript,
-  vue: siVuedotjs,
-  flutter: siFlutter,
-  rust: siRust,
-  tailwind: siTailwindcss,
+  react: siReact,
   linux: siLinux,
   docker: siDocker,
+  kubernetes: siKubernetes,
+  cicd: siGithubactions,
   postgres: siPostgresql,
-  git: siGit,
+  mysql: siMysql,
+  redis: siRedis,
   python: siPython,
-  llm: siPytorch,
-  ollama: siHuggingface,
-  webrtc: siWebrtc,
+  pytorch: siPytorch,
+  huggingface: siHuggingface,
+  rust: siRust,
 };
 
 export const ToolIcon: React.FC<{ icon: ToolIconKey; className?: string }> = ({
@@ -95,7 +95,10 @@ export const ToolIcon: React.FC<{ icon: ToolIconKey; className?: string }> = ({
   if (brandIcon) {
     return <BrandIcon icon={brandIcon} className={`${className} fill-current`} />;
   }
-  return <Layers className={className} />;
+  if (icon === 'audio') {
+    return <AudioLines className={className} />;
+  }
+  return <Cpu className={className} />;
 };
 
 export const CategoryIcon: React.FC<{ categoryKey: CapabilityGroup['categoryKey'] }> = ({
@@ -104,9 +107,7 @@ export const CategoryIcon: React.FC<{ categoryKey: CapabilityGroup['categoryKey'
   switch (categoryKey) {
     case 'backend':
       return <Server className="w-4 h-4" />;
-    case 'frontend':
-      return <Layout className="w-4 h-4" />;
-    case 'systems':
+    case 'infra':
       return <Terminal className="w-4 h-4" />;
     case 'ai':
       return <Sparkles className="w-4 h-4" />;
