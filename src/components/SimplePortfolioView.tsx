@@ -282,7 +282,9 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
     mutedBgStrong: isLight ? 'rgba(0, 0, 0, 0.09)' : 'rgba(255, 255, 255, 0.08)',
     frameBg: isLight ? '#F6F7F9' : theme.swatches[0],
     tooltipBg: isLight ? '#FFFFFF' : theme.swatches[0],
-    iconAccent: isLight ? theme.swatches[2] : theme.swatches[3],
+    iconAccent: isLight
+      ? `color-mix(in srgb, ${theme.swatches[2]} 65%, ${theme.swatches[0]})`
+      : theme.swatches[3],
   };
 
   // Focus #hyprland-os immediately when shutting down from Hyprland OS
@@ -766,21 +768,21 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                 <div className="flex items-center gap-3 flex-wrap">
                   <span
                     className="font-mono-code text-[11px] font-semibold uppercase tracking-wider"
-                    style={{ color: theme.swatches[3] }}
+                    style={{ color: hypr.iconAccent }}
                   >
                     Interactive Environment
                   </span>
                   <span
                     className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-mono-code text-[11px] border"
                     style={{
-                      backgroundColor: `color-mix(in srgb, ${theme.swatches[3]} 14%, transparent)`,
-                      borderColor: `color-mix(in srgb, ${theme.swatches[3]} 35%, transparent)`,
-                      color: theme.swatches[3],
+                      backgroundColor: `color-mix(in srgb, ${hypr.iconAccent} 14%, transparent)`,
+                      borderColor: `color-mix(in srgb, ${hypr.iconAccent} 35%, transparent)`,
+                      color: hypr.iconAccent,
                     }}
                   >
                     <span
                       className="w-2 h-2 rounded-full"
-                      style={{ backgroundColor: theme.swatches[3] }}
+                      style={{ backgroundColor: hypr.iconAccent }}
                     />
                     <span>Theme: {theme.name}</span>
                   </span>

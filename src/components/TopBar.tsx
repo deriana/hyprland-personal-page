@@ -101,7 +101,10 @@ export const TopBar: React.FC<TopBarProps> = ({
           borderColor: `color-mix(in srgb, ${theme.swatches[3]} 32%, transparent)`,
           color: theme.swatches[4],
         };
-  const iconAccent = colorMode === 'light' ? theme.swatches[2] : theme.swatches[3];
+  const iconAccent =
+    colorMode === 'light'
+      ? `color-mix(in srgb, ${theme.swatches[2]} 65%, ${theme.swatches[0]})`
+      : theme.swatches[3];
 
   return (
     <header className="fixed top-2.5 left-4 right-4 z-50 grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-xs font-semibold pointer-events-none">
