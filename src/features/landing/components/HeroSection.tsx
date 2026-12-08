@@ -282,10 +282,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   <p
                     className={`font-mono-code text-[11px] flex items-center gap-1.5 ${neutral.textMuted}`}
                   >
-                    <Globe className="w-[14px] h-[14px]" aria-hidden="true" />
-                    <span>
-                      {PROFILE.location} ({PROFILE.timezone})
-                    </span>
+                    <Globe className="w-[14px] h-[14px] shrink-0" aria-hidden="true" />
+                    <span>{PROFILE.location} &bull; UTC+7</span>
                   </p>
                   <div className="flex items-center gap-1.5">
                     {[
@@ -308,11 +306,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   </div>
                 </div>
                 <p
-                  className={`font-mono-code text-[11px] flex items-center gap-1.5 pt-0.5 opacity-85 ${neutral.textMuted}`}
+                  className={`font-mono-code text-[11px] flex items-center gap-1.5 pt-0.5 opacity-85 min-w-0 ${neutral.textMuted}`}
                 >
                   <Gamepad2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>
-                    Oshi: Azuki (Nekopara) &mdash; a dev without anime taste isn&apos;t complete
+                  <span className="truncate">
+                    Late-night commits, Azuki on standby, and clean architecture.
                   </span>
                 </p>
               </div>

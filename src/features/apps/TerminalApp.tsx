@@ -168,7 +168,7 @@ export const TerminalApp: React.FC<TerminalAppProps> = ({
             'accent'
           );
         } else {
-          push(FASTFETCH_ART, 'accent');
+          push(`${FASTFETCH_ART}\nWaifu    : Azuki (Nekopara)`, 'accent');
         }
         break;
       case 'anime':
@@ -208,7 +208,7 @@ export const TerminalApp: React.FC<TerminalAppProps> = ({
       case 'whoami':
       case 'about':
         push(
-          `${PROFILE.fullName} (${PROFILE.handle})\n${PROFILE.role} • ${PROFILE.location}\n\n${PROFILE.bio}`
+          `${PROFILE.fullName} (${PROFILE.handle})\n${PROFILE.role} • ${PROFILE.location}\nWaifu: Azuki (Nekopara)\n\n${PROFILE.bio}`
         );
         break;
       case 'projects':
