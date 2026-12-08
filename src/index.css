@@ -64,6 +64,30 @@ body {
   background: var(--accent);
 }
 
+/* Neutral scrollbar for SimplePortfolioView so Hyprland theme colors never leak */
+.neutral-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.neutral-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.neutral-scroll::-webkit-scrollbar-thumb {
+  background: rgba(161, 161, 170, 0.35);
+  border-radius: 9999px;
+}
+.neutral-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(228, 228, 231, 0.6);
+}
+.landing-light .neutral-scroll::-webkit-scrollbar-thumb,
+.landing-light.neutral-scroll::-webkit-scrollbar-thumb {
+  background: rgba(82, 82, 91, 0.3);
+}
+.landing-light .neutral-scroll::-webkit-scrollbar-thumb:hover,
+.landing-light.neutral-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(24, 24, 27, 0.55);
+}
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;

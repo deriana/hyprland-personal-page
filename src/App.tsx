@@ -56,9 +56,6 @@ const SimplePortfolioView = lazy(() =>
 const WelcomeGuideModal = lazy(() =>
   import('./components/WelcomeGuideModal').then((m) => ({ default: m.WelcomeGuideModal }))
 );
-const OsBootScreen = lazy(() =>
-  import('./components/OsBootScreen').then((m) => ({ default: m.OsBootScreen }))
-);
 
 const APP_META: Record<
   AppId,
@@ -155,7 +152,6 @@ export function App() {
   const [mobileActiveApp, setMobileActiveApp] = useState<AppId | null>(null);
   const [contextMenuPos, setContextMenuPos] = useState<{ x: number; y: number } | null>(null);
   const [viewMode, setViewMode] = useState<'desktop' | 'simple'>(() => getModeFromPath());
-  const [isBootingOs, setIsBootingOs] = useState(false);
   const [showWelcome, setShowWelcome] = useState<boolean>(() => {
     try {
       return !localStorage.getItem(STORAGE_KEYS.welcomeSeen);
@@ -440,7 +436,6 @@ export function App() {
 
   useEffect(() => {
     const onPopState = () => {
-      setIsBootingOs(false);
       setViewMode(getModeFromPath());
     };
     window.addEventListener('popstate', onPopState);
@@ -451,7 +446,6 @@ export function App() {
     if (window.location.pathname !== '/hyprland') {
       window.history.pushState({}, '', '/hyprland');
     }
-    setIsBootingOs(true);
     setViewMode('desktop');
   }, []);
 
@@ -459,7 +453,6 @@ export function App() {
     if (window.location.pathname !== '/') {
       window.history.pushState({}, '', '/');
     }
-    setIsBootingOs(false);
     setViewMode('simple');
   }, []);
 
@@ -479,7 +472,6 @@ export function App() {
       if (window.location.pathname !== '/') {
         window.history.pushState({}, '', '/');
       }
-      setIsBootingOs(false);
       setViewMode('simple');
       setShowWelcome(true);
       localStorage.removeItem('hypr_custom_uptime');
@@ -879,17 +871,7 @@ export function App() {
       )}
 
       <Suspense fallback={null}>
-        {isBootingOs && (
-          <OsBootScreen
-            theme={theme}
-            isMobile={isMobile}
-            onComplete={() => setIsBootingOs(false)}
-          />
-        )}
-      </Suspense>
-
-      <Suspense fallback={null}>
-        {showWelcome && viewMode === 'desktop' && !isBootingOs && (
+        {showWelcome && viewMode === 'desktop' && (
           <WelcomeGuideModal
             isOpen={showWelcome}
             theme={theme}

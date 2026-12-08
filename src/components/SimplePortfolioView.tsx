@@ -1,23 +1,30 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
-  BatteryCharging,
   Briefcase,
+  Calendar,
   Camera,
+  Cloud,
   Code2,
   Contrast,
   ExternalLink,
+  FileText,
+  FolderOpen,
   Globe,
+  LayoutGrid,
   Mail,
   MapPin,
   Menu,
-  Pause,
-  Play,
+  Music2,
+  Palette,
+  Power,
+  Search,
   Server,
   Smartphone,
   Sparkles,
   Terminal,
-  Wifi,
+  User,
+  Volume2,
   X,
 } from 'lucide-react';
 import avatarImg from '../assets/avatar.jpg';
@@ -36,67 +43,12 @@ interface SimplePortfolioViewProps {
 
 type NavSectionId = 'home' | 'hyprland-os' | 'services' | 'portfolio' | 'contact';
 
-interface WorkspacePreview {
-  id: number;
-  activeWindow: string;
-  secondaryTitle: string;
-  items: { label: string; value: string; percent?: number; statusColor?: string }[];
-}
-
 const NAV_ITEMS: { id: NavSectionId; label: string }[] = [
   { id: 'home', label: 'Home' },
   { id: 'hyprland-os', label: 'Hyprland OS' },
   { id: 'services', label: 'Services' },
   { id: 'portfolio', label: 'Portfolio' },
   { id: 'contact', label: 'Contact' },
-];
-
-const WORKSPACES: WorkspacePreview[] = [
-  {
-    id: 1,
-    activeWindow: 'kitty — fish',
-    secondaryTitle: 'btop — system monitor',
-    items: [
-      { label: 'CPU Load', value: '14.2%', percent: 20 },
-      { label: 'Memory', value: '4.8 / 16.0 GiB', percent: 32 },
-      { label: 'hyprland', value: 'active', statusColor: '#34D399' },
-      { label: 'dockerd', value: 'running', statusColor: '#34D399' },
-      { label: 'ollama', value: 'standby', statusColor: '#93C5FD' },
-    ],
-  },
-  {
-    id: 2,
-    activeWindow: 'nvim — src/App.tsx',
-    secondaryTitle: 'nvim — projects/hyprshell',
-    items: [
-      { label: 'Buffer', value: 'SimplePortfolioView.tsx' },
-      { label: 'LSP', value: 'tsserver (attached)', statusColor: '#34D399' },
-      { label: 'Branch', value: 'main • clean', statusColor: '#93C5FD' },
-      { label: 'Diagnostics', value: '0 errors, 0 warnings', statusColor: '#34D399' },
-    ],
-  },
-  {
-    id: 3,
-    activeWindow: 'docker — compose',
-    secondaryTitle: 'docker ps — services',
-    items: [
-      { label: 'orbiteam-api', value: 'Up 14h (healthy)', statusColor: '#34D399' },
-      { label: 'keycloak-iam', value: 'Up 14h (healthy)', statusColor: '#34D399' },
-      { label: 'postgres-16', value: 'Up 14h (5432)', statusColor: '#34D399' },
-      { label: 'redis-cache', value: 'Up 14h (6379)', statusColor: '#34D399' },
-    ],
-  },
-  {
-    id: 4,
-    activeWindow: 'ollama — local llm',
-    secondaryTitle: 'ollama — model runner',
-    items: [
-      { label: 'qwen2.5-coder:7b', value: 'loaded (4.7 GB)', statusColor: '#34D399' },
-      { label: 'nomic-embed-text', value: 'ready', statusColor: '#93C5FD' },
-      { label: 'VRAM Usage', value: '5.2 / 8.0 GiB', percent: 65 },
-      { label: 'Inference', value: '74.3 tok/s', statusColor: '#34D399' },
-    ],
-  },
 ];
 
 const SPECIALIZATIONS = [
@@ -220,6 +172,7 @@ const STATUS_BADGE_COLORS: Record<string, string> = {
 };
 
 const PROFILE_PHOTO_URL = 'https://www.deryana.my.id/profile-opt.webp';
+const PROJECTS_PER_PAGE = 4;
 
 function formatClock(date: Date): string {
   const hh = String(date.getHours()).padStart(2, '0');
@@ -245,13 +198,20 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
   })();
   const activeWallpaper = wallpaperUrl || storedWallpaper || wallpaperImg;
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+  const previewFrameRef = useRef<HTMLDivElement | null>(null);
   const [activeNav, setActiveNav] = useState<NavSectionId>('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeWs, setActiveWs] = useState<number>(1);
-  const [eqPlaying, setEqPlaying] = useState(true);
   const [clockText, setClockText] = useState(() => formatClock(new Date()));
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [projectPage, setProjectPage] = useState<number>(1);
   const [profilePhotoSrc, setProfilePhotoSrc] = useState<string>(PROFILE_PHOTO_URL);
+  const [expandAnim, setExpandAnim] = useState<{
+    top: number;
+    left: number;
+    width: number;
+    height: number;
+    active: boolean;
+  } | null>(null);
   const [previewMedia, setPreviewMedia] = useState<{
     src: string;
     alt: string;
@@ -326,7 +286,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
         const el = document.getElementById(id);
         if (!el) continue;
         const offsetTop = el.getBoundingClientRect().top - rootTop;
-        if (offsetTop <= 160) {
+        if (offsetTop <= 240) {
           current = id;
         }
       }
@@ -339,7 +299,50 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
     return () => rootEl.removeEventListener('scroll', updateActiveOnScroll);
   }, []);
 
-  const currentWs = WORKSPACES.find((w) => w.id === activeWs) ?? WORKSPACES[0];
+  const totalProjectPages = Math.ceil(PROJECTS.length / PROJECTS_PER_PAGE);
+  const paginatedProjects = PROJECTS.slice(
+    (projectPage - 1) * PROJECTS_PER_PAGE,
+    projectPage * PROJECTS_PER_PAGE
+  );
+
+  const handleProjectPageChange = (nextPage: number) => {
+    setProjectPage(nextPage);
+    const portfolioEl = document.getElementById('portfolio');
+    if (portfolioEl) {
+      portfolioEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const triggerBootToOs = () => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const rect = previewFrameRef.current?.getBoundingClientRect();
+
+    if (prefersReduced || !rect || rect.width === 0) {
+      onSwitchToDesktop();
+      return;
+    }
+
+    setMobileMenuOpen(false);
+    setExpandAnim({
+      top: rect.top,
+      left: rect.left,
+      width: rect.width,
+      height: rect.height,
+      active: false,
+    });
+
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        setExpandAnim((prev) => (prev ? { ...prev, active: true } : null));
+      });
+    });
+
+    window.setTimeout(() => {
+      onSwitchToDesktop();
+    }, 430);
+  };
 
   const handleNavClick = (id: NavSectionId) => {
     setActiveNav(id);
@@ -354,7 +357,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
     <div
       ref={scrollContainerRef}
       id="portfolio-root"
-      className={`fixed inset-0 z-30 overflow-y-auto scroll-smooth select-text hypr-scroll antialiased ${neutral.bg} ${
+      className={`fixed inset-0 z-30 overflow-y-auto scroll-smooth select-text neutral-scroll antialiased ${neutral.bg} ${
         isLight ? 'landing-light' : ''
       }`}
     >
@@ -435,7 +438,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
 
               <button
                 type="button"
-                onClick={onSwitchToDesktop}
+                onClick={triggerBootToOs}
                 className={`hidden sm:inline-flex items-center justify-center gap-2 h-10 px-4 rounded-full text-[12px] font-semibold shadow-[0_0_20px_rgba(228,228,231,0.12)] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4E4E7] ${neutral.primaryBtn}`}
               >
                 {isMobile ? (
@@ -485,10 +488,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
               })}
               <button
                 type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onSwitchToDesktop();
-                }}
+                onClick={triggerBootToOs}
                 className={`mt-2 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-[14px] font-semibold cursor-pointer ${neutral.primaryBtn}`}
               >
                 {isMobile ? (
@@ -504,7 +504,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
 
         <main className="flex-1">
           {/* 2. HERO SECTION — PERSONAL IDENTITY */}
-          <section id="home" className="max-w-[1200px] mx-auto px-6 pt-14 pb-20 lg:pt-24 lg:pb-28">
+          <section id="home" className="scroll-mt-24 max-w-[1200px] mx-auto px-6 pt-14 pb-20 lg:pt-24 lg:pb-28">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               {/* Left Column */}
               <div className="lg:col-span-7 flex flex-col items-start gap-6">
@@ -704,7 +704,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
           </section>
 
           {/* 3. INTERACTIVE HYPRLAND DESKTOP EXPERIENCE (ONLY SECTION THAT CHANGES COLOR WITH THEME) */}
-          <section id="hyprland-os" className="max-w-[1200px] mx-auto px-6 py-16 lg:py-24">
+          <section id="hyprland-os" className="scroll-mt-24 max-w-[1200px] mx-auto px-6 py-16 lg:py-24">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
               <div className="flex flex-col gap-3 max-w-2xl">
                 <div className="flex items-center gap-3 flex-wrap">
@@ -742,7 +742,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
 
               <button
                 type="button"
-                onClick={onSwitchToDesktop}
+                onClick={triggerBootToOs}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-[14px] font-semibold transition-all duration-200 hover:brightness-110 active:scale-95 cursor-pointer shrink-0"
                 style={{
                   backgroundColor: theme.swatches[3],
@@ -759,353 +759,363 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
               </button>
             </div>
 
-            {/* Desktop Preview Frame (Themed by active Hyprland palette) */}
+            {/* 1:1 Miniature Hyprland Desktop Frame (Themed by active Hyprland palette) */}
             <div
-              className="relative rounded-3xl overflow-hidden border shadow-[0_24px_64px_rgba(0,0,0,0.55)]"
+              ref={previewFrameRef}
+              role="button"
+              tabIndex={0}
+              onClick={triggerBootToOs}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  triggerBootToOs();
+                }
+              }}
+              aria-label="Open interactive Hyprland OS fullscreen"
+              className="group relative rounded-3xl overflow-hidden border shadow-[0_24px_64px_rgba(0,0,0,0.55)] cursor-pointer select-none transition-transform duration-300 hover:scale-[1.006] focus-visible:outline-none focus-visible:ring-2"
               style={{
                 backgroundColor: theme.swatches[0],
-                borderColor: `color-mix(in srgb, ${theme.swatches[3]} 30%, transparent)`,
+                borderColor: `color-mix(in srgb, ${theme.swatches[3]} 32%, transparent)`,
               }}
             >
-              {/* Preview Wallpaper + Theme Gradient */}
+              {/* Miniature WallpaperBackdrop */}
               <div className="absolute inset-0 pointer-events-none">
                 <img
                   src={activeWallpaper}
                   alt="Hyprland desktop wallpaper preview"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover opacity-50"
+                  className="w-full h-full object-cover object-center blur-[3px]"
                 />
                 <div
                   className="absolute inset-0"
                   style={{
-                    background: theme.wallpaperBg,
-                    opacity: 0.72,
+                    background: `radial-gradient(circle at 55% 40%, transparent 20%, ${theme.swatches[0]}aa 100%)`,
                   }}
                 />
                 <div
                   className="absolute inset-0"
-                  style={{
-                    backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 45%, transparent)`,
-                  }}
+                  style={{ backgroundColor: theme.swatches[0], opacity: 0.28 }}
                 />
               </div>
 
-              <div className="relative z-10 p-4 sm:p-6 flex flex-col gap-5 min-h-[520px] justify-between">
-                {/* Top Waybar */}
-                <div
-                  className="rounded-full px-4 py-2 flex flex-wrap items-center justify-between gap-3 backdrop-blur-xl border"
-                  style={{
-                    backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 82%, transparent)`,
-                    borderColor: `color-mix(in srgb, ${theme.swatches[3]} 28%, transparent)`,
-                  }}
-                >
-                  <div className="flex items-center gap-2">
-                    <span
-                      className="font-mono-code text-[11px] font-semibold hidden sm:inline"
-                      style={{ color: theme.swatches[3] }}
+              {/* Miniature Desktop Shell */}
+              <div className="relative z-10 p-3 sm:p-4 flex flex-col justify-between gap-3 min-h-[540px] lg:min-h-[580px]">
+                {/* Mini TopBar */}
+                <div className="flex items-center justify-between gap-2 text-[10px] font-semibold">
+                  {/* Left: Apps + Music */}
+                  <div className="flex items-center gap-1.5">
+                    <div
+                      className="px-2.5 py-1 rounded-full flex items-center gap-1.5 backdrop-blur-md"
+                      style={{
+                        backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 82%, transparent)`,
+                        color: theme.swatches[4],
+                      }}
                     >
-                      CachyOS
-                    </span>
-                    <div className="flex items-center gap-1" role="tablist" aria-label="Hyprland workspaces">
-                      {WORKSPACES.map((ws) => {
-                        const isSelected = ws.id === activeWs;
-                        return (
-                          <button
-                            key={ws.id}
-                            type="button"
-                            role="tab"
-                            aria-selected={isSelected}
-                            onClick={() => setActiveWs(ws.id)}
-                            className="px-2.5 py-0.5 rounded-full font-mono-code text-[11px] font-semibold transition-colors duration-200 cursor-pointer"
+                      <LayoutGrid className="w-3 h-3" style={{ color: theme.swatches[3] }} />
+                      <span>Apps</span>
+                    </div>
+                    <div
+                      className="hidden sm:flex px-2.5 py-1 rounded-full items-center gap-1.5 backdrop-blur-md max-w-[170px]"
+                      style={{
+                        backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 82%, transparent)`,
+                        color: theme.swatches[4],
+                      }}
+                    >
+                      <Music2 className="w-3 h-3 shrink-0" style={{ color: theme.swatches[3] }} />
+                      <span className="truncate">{theme.trackTitle}</span>
+                      <Volume2 className="w-3 h-3 shrink-0 opacity-70" />
+                    </div>
+                  </div>
+
+                  {/* Center: Clock */}
+                  <div
+                    className="px-3 py-1 rounded-full flex items-center gap-1.5 backdrop-blur-md tabular-nums"
+                    style={{
+                      backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 84%, transparent)`,
+                      color: theme.swatches[4],
+                    }}
+                  >
+                    <span className="font-bold">{clockText}</span>
+                    <Calendar className="w-3 h-3 opacity-70 hidden sm:inline" />
+                    <span className="opacity-75 hidden sm:inline">Tue, Dec 8</span>
+                  </div>
+
+                  {/* Right: Quick Icons */}
+                  <div
+                    className="px-2.5 py-1 rounded-full flex items-center gap-2 backdrop-blur-md"
+                    style={{
+                      backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 82%, transparent)`,
+                      color: theme.swatches[4],
+                    }}
+                  >
+                    <Terminal className="w-3 h-3 opacity-80" />
+                    <FolderOpen className="w-3 h-3 opacity-80 hidden sm:inline" />
+                    <Search className="w-3 h-3 opacity-80 hidden sm:inline" />
+                    <Palette className="w-3 h-3" style={{ color: theme.swatches[3] }} />
+                    <Power className="w-3 h-3 opacity-80" />
+                  </div>
+                </div>
+
+                {/* Mini 3-Column Desktop Widgets + Center Clock */}
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center flex-1">
+                  {/* Left Column Widgets */}
+                  <div className="md:col-span-3 flex flex-col gap-2.5">
+                    {/* Mini Profile Widget */}
+                    <div
+                      className="rounded-2xl overflow-hidden backdrop-blur-xl shadow-lg"
+                      style={{
+                        backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 84%, transparent)`,
+                        color: theme.swatches[4],
+                      }}
+                    >
+                      <div className="relative h-12 overflow-hidden">
+                        <img
+                          src={activeWallpaper}
+                          alt=""
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-cover opacity-80"
+                        />
+                        <span
+                          className="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-full text-[8px] font-bold"
+                          style={{
+                            backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 80%, transparent)`,
+                            color: theme.swatches[4],
+                          }}
+                        >
+                          GOOD NIGHT
+                        </span>
+                      </div>
+                      <div className="p-2.5 -mt-5 relative">
+                        <div className="flex items-end gap-2">
+                          <img
+                            src={avatarImg}
+                            alt={PROFILE.name}
+                            className="w-9 h-9 rounded-xl object-cover ring-2"
+                            style={{ ['--tw-ring-color' as string]: theme.swatches[3] }}
+                          />
+                          <div className="min-w-0">
+                            <p className="text-[11px] font-extrabold truncate leading-tight">
+                              {PROFILE.name}
+                            </p>
+                            <p className="text-[9px] opacity-70 truncate">
+                              @cachyos-x8664 · Bandung
+                            </p>
+                          </div>
+                        </div>
+                        <div className="grid grid-cols-3 gap-1 mt-2 text-center">
+                          {[
+                            { k: 'UPTIME', v: PROFILE.uptime },
+                            { k: 'SHELL', v: 'fish' },
+                            { k: 'WM', v: 'Hyprland' },
+                          ].map((st) => (
+                            <div
+                              key={st.k}
+                              className="rounded-lg py-1 px-1"
+                              style={{ backgroundColor: 'rgba(255,255,255,0.06)' }}
+                            >
+                              <div className="text-[7px] opacity-60">{st.k}</div>
+                              <div className="text-[9px] font-bold truncate">{st.v}</div>
+                            </div>
+                          ))}
+                        </div>
+                        <div className="grid grid-cols-4 gap-1 mt-1.5">
+                          {[Terminal, FolderOpen, Briefcase, User].map((Icon, i) => (
+                            <div
+                              key={i}
+                              className="h-5 rounded-lg flex items-center justify-center"
+                              style={
+                                i === 3
+                                  ? { backgroundColor: theme.swatches[3], color: theme.swatches[0] }
+                                  : { backgroundColor: 'rgba(255,255,255,0.07)' }
+                              }
+                            >
+                              <Icon className="w-2.5 h-2.5" />
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Mini Calendar Widget */}
+                    <div
+                      className="hidden lg:block rounded-2xl p-2.5 backdrop-blur-xl shadow-lg"
+                      style={{
+                        backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 84%, transparent)`,
+                        color: theme.swatches[4],
+                      }}
+                    >
+                      <div className="flex items-center justify-between text-[10px] font-extrabold mb-1.5">
+                        <span>December 2026</span>
+                        <span className="opacity-60 text-[9px]">‹ ›</span>
+                      </div>
+                      <div className="grid grid-cols-7 gap-0.5 text-center text-[8px] font-mono-code">
+                        {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => (
+                          <span key={i} className="opacity-50">
+                            {d}
+                          </span>
+                        ))}
+                        {Array.from({ length: 14 }, (_, i) => i + 1).map((day) => (
+                          <span
+                            key={day}
+                            className="py-0.5 rounded-full"
                             style={
-                              isSelected
+                              day === 8
                                 ? {
                                     backgroundColor: theme.swatches[3],
                                     color: theme.swatches[0],
+                                    fontWeight: 800,
                                   }
-                                : {
-                                    backgroundColor: `color-mix(in srgb, ${theme.swatches[1]} 65%, transparent)`,
-                                    color: theme.swatches[4],
-                                  }
+                                : undefined
                             }
                           >
-                            {ws.id}
-                          </button>
-                        );
-                      })}
+                            {day}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                  </div>
 
-                  <span
-                    className="font-mono-code text-[11px] hidden md:inline"
-                    style={{ color: theme.swatches[4] }}
-                  >
-                    {currentWs.activeWindow}
-                  </span>
-
-                  <div
-                    className="flex items-center gap-3 font-mono-code text-[11px] tabular-nums"
-                    style={{ color: theme.swatches[4] }}
-                  >
-                    <span className="inline-flex items-center gap-1">
-                      <Wifi className="w-[14px] h-[14px] text-[#34D399]" aria-hidden="true" />
-                      <span className="hidden sm:inline">wlan0</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <BatteryCharging
-                        className="w-[14px] h-[14px]"
-                        style={{ color: theme.swatches[3] }}
-                        aria-hidden="true"
-                      />
-                      <span>92%</span>
-                    </span>
-                    <span className="font-semibold" style={{ color: theme.swatches[3] }}>
-                      {clockText}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Tiled / Floating Windows Area */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-                  {/* Kitty Terminal Window */}
-                  <div
-                    className="lg:col-span-7 rounded-[20px] overflow-hidden border backdrop-blur-xl transition-all duration-200"
-                    style={{
-                      backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 86%, transparent)`,
-                      borderColor: `color-mix(in srgb, ${theme.swatches[3]} 48%, transparent)`,
-                      boxShadow: `0 12px 32px rgba(0, 0, 0, 0.4), 0 0 0 1px color-mix(in srgb, ${theme.swatches[3]} 18%, transparent)`,
-                    }}
-                  >
+                    {/* Mini Palette Widget */}
                     <div
-                      className="px-4 py-2.5 border-b flex items-center justify-between"
+                      className="rounded-2xl p-2.5 backdrop-blur-xl shadow-lg"
                       style={{
-                        backgroundColor: `color-mix(in srgb, ${theme.swatches[1]} 55%, ${theme.swatches[0]})`,
-                        borderColor: `color-mix(in srgb, ${theme.swatches[3]} 20%, transparent)`,
+                        backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 84%, transparent)`,
+                        color: theme.swatches[4],
                       }}
                     >
-                      <div className="flex items-center gap-2">
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#FB7185]" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#FBBF24]" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#34D399]" />
-                        <span
-                          className="font-mono-code text-[11px] ml-2 opacity-80"
-                          style={{ color: theme.swatches[4] }}
-                        >
-                          kitty — deryana@cachyos
+                      <div className="flex items-center justify-between text-[10px] font-bold mb-1.5">
+                        <span className="inline-flex items-center gap-1">
+                          <Palette className="w-3 h-3" style={{ color: theme.swatches[3] }} />
+                          <span>Palette</span>
+                        </span>
+                        <span className="text-[8px] opacity-75 truncate max-w-[90px]">
+                          ✓ {theme.name}
                         </span>
                       </div>
-                      <span
-                        className="font-mono-code text-[11px] font-semibold"
-                        style={{ color: theme.swatches[3] }}
-                      >
-                        focused
-                      </span>
-                    </div>
-
-                    <div
-                      className="p-4 sm:p-5 font-mono-code text-[13px] leading-[20px] flex flex-col gap-2"
-                      style={{ color: theme.swatches[4] }}
-                    >
-                      <div className="font-semibold">{PROFILE.name.toLowerCase()}@cachyos</div>
-                      <div
-                        className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-1 text-[11px] py-1.5 border-y"
-                        style={{
-                          borderColor: `color-mix(in srgb, ${theme.swatches[3]} 18%, transparent)`,
-                        }}
-                      >
-                        <span>
-                          <span style={{ color: theme.swatches[3] }}>OS</span> CachyOS Linux
-                        </span>
-                        <span>
-                          <span style={{ color: theme.swatches[3] }}>WM</span> Hyprland
-                        </span>
-                        <span>
-                          <span style={{ color: theme.swatches[3] }}>Shell</span> Fish
-                        </span>
-                        <span>
-                          <span style={{ color: theme.swatches[3] }}>Kernel</span> Linux
-                        </span>
-                        <span>
-                          <span style={{ color: theme.swatches[3] }}>Editor</span> Neovim
-                        </span>
-                      </div>
-                      <div className="mt-1">
-                        <span style={{ color: theme.swatches[3] }}>$</span>{' '}
-                        <span className="font-semibold">whoami</span>
-                        <div className="opacity-80">deryana</div>
-                      </div>
-                      <div>
-                        <span style={{ color: theme.swatches[3] }}>$</span>{' '}
-                        <span className="font-semibold">cat interests.txt</span>
-                        <div style={{ color: theme.swatches[3] }}>
-                          backend &nbsp; linux &nbsp; systems &nbsp; artificial-intelligence
-                        </div>
-                      </div>
-                      <div>
-                        <span style={{ color: theme.swatches[3] }}>$</span>{' '}
-                        <span className="font-semibold">
-                          echo &quot;Building things that matter.&quot;
-                        </span>
-                        <div className="opacity-80">Building things that matter.</div>
-                      </div>
-                      <div className="flex items-center gap-1.5 mt-1">
-                        <span style={{ color: theme.swatches[3] }}>❯</span>
-                        <span className="opacity-70 text-[12px]">hyprctl dispatch workspace {activeWs}</span>
-                        <span
-                          className="inline-block w-2 h-4 terminal-cursor"
-                          style={{ backgroundColor: theme.swatches[3] }}
-                          aria-hidden="true"
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Secondary Floating Window (Context switches with workspace) */}
-                  <div
-                    className="lg:col-span-5 rounded-[20px] overflow-hidden border backdrop-blur-xl flex flex-col justify-between transition-all duration-200"
-                    style={{
-                      backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 82%, transparent)`,
-                      borderColor: `color-mix(in srgb, ${theme.swatches[3]} 24%, transparent)`,
-                    }}
-                  >
-                    <div
-                      className="px-4 py-2.5 border-b flex items-center justify-between"
-                      style={{
-                        backgroundColor: `color-mix(in srgb, ${theme.swatches[1]} 50%, ${theme.swatches[0]})`,
-                        borderColor: `color-mix(in srgb, ${theme.swatches[3]} 18%, transparent)`,
-                      }}
-                    >
-                      <span
-                        className="font-mono-code text-[11px] opacity-85"
-                        style={{ color: theme.swatches[4] }}
-                      >
-                        {currentWs.secondaryTitle}
-                      </span>
-                      <span
-                        className="font-mono-code text-[11px] font-semibold"
-                        style={{ color: theme.swatches[3] }}
-                      >
-                        WS {currentWs.id}
-                      </span>
-                    </div>
-
-                    <div
-                      className="p-4 sm:p-5 flex flex-col gap-3.5 font-mono-code text-[11px] flex-1 justify-center"
-                      style={{ color: theme.swatches[4] }}
-                    >
-                      {currentWs.items.map((item) =>
-                        typeof item.percent === 'number' ? (
-                          <div key={item.label} className="flex flex-col gap-1.5">
-                            <div className="flex justify-between">
-                              <span className="opacity-80">{item.label}</span>
-                              <span className="tabular-nums font-semibold" style={{ color: theme.swatches[3] }}>
-                                {item.value}
-                              </span>
-                            </div>
-                            <div
-                              className="w-full h-1.5 rounded-full overflow-hidden"
-                              style={{
-                                backgroundColor: `color-mix(in srgb, ${theme.swatches[1]} 70%, transparent)`,
-                              }}
-                            >
-                              <div
-                                className="h-full rounded-full transition-all duration-300"
-                                style={{
-                                  width: `${item.percent}%`,
-                                  backgroundColor: theme.swatches[3],
-                                }}
-                              />
-                            </div>
-                          </div>
-                        ) : (
+                      <div className="grid grid-cols-5 gap-1">
+                        {theme.swatches.map((hex) => (
                           <div
-                            key={item.label}
-                            className="flex justify-between items-center py-1 border-b last:border-b-0"
-                            style={{
-                              borderColor: `color-mix(in srgb, ${theme.swatches[3]} 12%, transparent)`,
-                            }}
-                          >
-                            <span className="opacity-75">{item.label}</span>
-                            <span
-                              className="font-semibold"
-                              style={{ color: item.statusColor ?? theme.swatches[3] }}
-                            >
-                              {item.value}
-                            </span>
-                          </div>
-                        )
-                      )}
+                            key={hex}
+                            className="h-5 rounded-md border border-white/15"
+                            style={{ backgroundColor: hex }}
+                          />
+                        ))}
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                {/* Bottom Floating Audio Visualizer Capsule */}
-                <div className="flex justify-center">
-                  <div
-                    className={`rounded-full px-4 py-2 flex items-center gap-4 max-w-full backdrop-blur-xl border ${
-                      eqPlaying ? '' : 'eq-paused'
-                    }`}
-                    style={{
-                      backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 85%, transparent)`,
-                      borderColor: `color-mix(in srgb, ${theme.swatches[3]} 28%, transparent)`,
-                    }}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setEqPlaying((p) => !p)}
-                      aria-label={
-                        eqPlaying
-                          ? 'Pause procedural waveform animation'
-                          : 'Play procedural waveform animation'
-                      }
-                      className="w-7 h-7 rounded-full flex items-center justify-center transition-all hover:brightness-110 cursor-pointer"
+                  {/* Center Hero Clock */}
+                  <div className="md:col-span-6 flex flex-col items-center justify-center py-6 text-center">
+                    <div
+                      className="text-[52px] sm:text-[68px] font-black tracking-tight leading-none drop-shadow-[0_6px_24px_rgba(0,0,0,0.45)] tabular-nums"
+                      style={{ color: theme.swatches[4] }}
+                    >
+                      {clockText}
+                    </div>
+                    <div
+                      className="mt-2 px-3.5 py-1 rounded-full text-[10px] font-bold backdrop-blur-md"
                       style={{
-                        backgroundColor: theme.swatches[3],
+                        backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 78%, transparent)`,
+                        color: theme.swatches[4],
+                      }}
+                    >
+                      Tuesday, Dec 8 • GOOD NIGHT
+                    </div>
+                  </div>
+
+                  {/* Right Column Widgets */}
+                  <div className="md:col-span-3 flex flex-col gap-2.5">
+                    {/* Mini Weather Widget */}
+                    <div
+                      className="rounded-2xl p-3 backdrop-blur-xl shadow-lg"
+                      style={{
+                        backgroundColor: `color-mix(in srgb, ${theme.swatches[3]} 88%, white)`,
                         color: theme.swatches[0],
                       }}
                     >
-                      {eqPlaying ? (
-                        <Pause className="w-3.5 h-3.5" aria-hidden="true" />
-                      ) : (
-                        <Play className="w-3.5 h-3.5" aria-hidden="true" />
-                      )}
-                    </button>
+                      <div className="flex items-start justify-between">
+                        <div>
+                          <div className="text-[8px] font-extrabold uppercase tracking-wider opacity-75">
+                            Cloudy
+                          </div>
+                          <div className="text-[22px] font-black leading-tight">24°C</div>
+                          <div className="text-[9px] font-bold opacity-80">Bandung</div>
+                        </div>
+                        <Cloud className="w-5 h-5 opacity-80" />
+                      </div>
+                    </div>
 
-                    {/* Procedural Waveform */}
-                    <div className="flex items-end gap-1 h-5" aria-hidden="true">
+                    {/* Mini Socials & Contact Widget */}
+                    <div
+                      className="rounded-2xl p-2.5 backdrop-blur-xl shadow-lg flex flex-col gap-1.5"
+                      style={{
+                        backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 84%, transparent)`,
+                        color: theme.swatches[4],
+                      }}
+                    >
+                      <div className="flex items-center justify-between text-[10px] font-extrabold px-0.5">
+                        <span>Socials &amp; Contact</span>
+                        <span className="text-[8px] opacity-65">Message</span>
+                      </div>
                       {[
-                        { h: 'h-4', delay: '0ms', color: theme.swatches[3] },
-                        { h: 'h-5', delay: '140ms', color: theme.glowSecondary },
-                        { h: 'h-3', delay: '280ms', color: theme.swatches[3] },
-                        { h: 'h-5', delay: '420ms', color: theme.glowSecondary },
-                        { h: 'h-4', delay: '200ms', color: theme.swatches[3] },
-                        { h: 'h-3', delay: '350ms', color: theme.glowSecondary },
-                      ].map((bar, idx) => (
-                        <span
-                          key={idx}
-                          className={`eq-bar w-1 ${bar.h} rounded-full`}
-                          style={{
-                            animationDelay: bar.delay,
-                            backgroundColor: bar.color,
-                          }}
-                        />
+                        { name: 'GitHub', handle: '@deriana' },
+                        { name: 'Instagram', handle: '@deryana.dev' },
+                        { name: 'LinkedIn', handle: 'in/deryana' },
+                      ].map((s) => (
+                        <div
+                          key={s.name}
+                          className="px-2 py-1 rounded-lg flex items-center justify-between text-[9px]"
+                          style={{ backgroundColor: 'rgba(255,255,255,0.06)' }}
+                        >
+                          <span className="font-bold">{s.name}</span>
+                          <span className="opacity-65 truncate">{s.handle}</span>
+                        </div>
                       ))}
+                      <div
+                        className="mt-0.5 py-1.5 px-2 rounded-full text-center text-[9px] font-extrabold truncate"
+                        style={{
+                          backgroundColor: theme.swatches[3],
+                          color: theme.swatches[0],
+                        }}
+                      >
+                        {PROFILE.email}
+                      </div>
                     </div>
+                  </div>
+                </div>
 
-                    <div className="flex flex-col min-w-0">
+                {/* Mini Bottom Floating Dock */}
+                <div className="flex justify-center pt-1">
+                  <div
+                    className="rounded-full px-3 py-1.5 flex items-center gap-2.5 backdrop-blur-xl border text-[10px] font-bold"
+                    style={{
+                      backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 84%, transparent)`,
+                      borderColor: `color-mix(in srgb, ${theme.swatches[3]} 25%, transparent)`,
+                      color: theme.swatches[4],
+                    }}
+                  >
+                    <span
+                      className="w-5 h-5 rounded-lg flex items-center justify-center"
+                      style={{ backgroundColor: theme.swatches[3], color: theme.swatches[0] }}
+                    >
+                      <LayoutGrid className="w-3 h-3" />
+                    </span>
+                    {[
+                      { icon: Terminal, label: 'Terminal' },
+                      { icon: FolderOpen, label: 'Files' },
+                      { icon: User, label: 'About' },
+                      { icon: Briefcase, label: 'Projects' },
+                      { icon: FileText, label: 'Resume' },
+                      { icon: Mail, label: 'Contact' },
+                    ].map((d) => (
                       <span
-                        className="text-[12px] font-medium"
-                        style={{ color: theme.swatches[4] }}
+                        key={d.label}
+                        className="inline-flex items-center gap-1 opacity-85 hidden sm:inline-flex"
                       >
-                        Procedural Visualizer
+                        <d.icon className="w-3 h-3" />
+                        <span>{d.label}</span>
                       </span>
-                      <span
-                        className="font-mono-code text-[11px] opacity-70 hidden sm:inline"
-                        style={{ color: theme.swatches[4] }}
-                      >
-                        {theme.trackTitle} · {theme.trackArtist}
-                      </span>
-                    </div>
+                    ))}
+                    <span className="sm:hidden text-[10px] opacity-85">Tap to Enter Hyprland OS</span>
                   </div>
                 </div>
               </div>
@@ -1113,7 +1123,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
           </section>
 
           {/* 4. SPECIALIZATIONS — BENTO GRID */}
-          <section id="services" className="max-w-[1200px] mx-auto px-6 py-16 lg:py-24">
+          <section id="services" className="scroll-mt-24 max-w-[1200px] mx-auto px-6 py-16 lg:py-24">
             <div className="flex flex-col gap-3 mb-12 max-w-2xl">
               <span
                 className={`font-mono-code text-[11px] font-medium uppercase tracking-wider ${neutral.accentText}`}
@@ -1219,28 +1229,72 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                 </article>
               ))}
             </div>
+
+            {/* Portfolio Pagination */}
+            {totalProjectPages > 1 && (
+              <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
+                <button
+                  type="button"
+                  disabled={projectPage === 1}
+                  onClick={() => handleProjectPageChange(projectPage - 1)}
+                  className={`px-4 py-2 rounded-full text-[12px] font-medium border transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${neutral.elevated}`}
+                >
+                  Prev
+                </button>
+                {Array.from({ length: totalProjectPages }, (_, idx) => idx + 1).map((pageNum) => {
+                  const isCurrent = pageNum === projectPage;
+                  return (
+                    <button
+                      key={pageNum}
+                      type="button"
+                      onClick={() => handleProjectPageChange(pageNum)}
+                      aria-current={isCurrent ? 'page' : undefined}
+                      className={`w-9 h-9 rounded-full font-mono-code text-[12px] font-semibold border transition-colors cursor-pointer ${
+                        isCurrent ? neutral.primaryBtn : neutral.elevated
+                      }`}
+                    >
+                      {pageNum}
+                    </button>
+                  );
+                })}
+                <button
+                  type="button"
+                  disabled={projectPage === totalProjectPages}
+                  onClick={() => handleProjectPageChange(projectPage + 1)}
+                  className={`px-4 py-2 rounded-full text-[12px] font-medium border transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${neutral.elevated}`}
+                >
+                  Next
+                </button>
+              </div>
+            )}
           </section>
 
           {/* 5. SELECTED WORK — PORTFOLIO */}
-          <section id="portfolio" className="max-w-[1200px] mx-auto px-6 py-16 lg:py-24">
-            <div className="flex flex-col gap-3 mb-12 max-w-2xl">
-              <span
-                className={`font-mono-code text-[11px] font-medium uppercase tracking-wider ${neutral.accentText}`}
-              >
-                Selected Work
+          <section id="portfolio" className="scroll-mt-24 max-w-[1200px] mx-auto px-6 py-16 lg:py-24">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+              <div className="flex flex-col gap-3 max-w-2xl">
+                <span
+                  className={`font-mono-code text-[11px] font-medium uppercase tracking-wider ${neutral.accentText}`}
+                >
+                  Selected Work
+                </span>
+                <h2
+                  className={`text-[28px] leading-[34px] md:text-[40px] md:leading-[48px] tracking-[-0.4px] md:tracking-[-0.8px] font-bold ${neutral.textHighlight}`}
+                >
+                  Selected Engineering Projects
+                </h2>
+                <p className={`text-[16px] leading-[26px] ${neutral.textSecondary}`}>
+                  Experiments, products, and systems built through practical engineering.
+                </p>
+              </div>
+              <span className={`font-mono-code text-[12px] shrink-0 ${neutral.textMuted}`}>
+                Showing {(projectPage - 1) * PROJECTS_PER_PAGE + 1}–
+                {Math.min(projectPage * PROJECTS_PER_PAGE, PROJECTS.length)} of {PROJECTS.length}
               </span>
-              <h2
-                className={`text-[28px] leading-[34px] md:text-[40px] md:leading-[48px] tracking-[-0.4px] md:tracking-[-0.8px] font-bold ${neutral.textHighlight}`}
-              >
-                Selected Engineering Projects
-              </h2>
-              <p className={`text-[16px] leading-[26px] ${neutral.textSecondary}`}>
-                Experiments, products, and systems built through practical engineering.
-              </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-              {PROJECTS.map((project) => (
+              {paginatedProjects.map((project) => (
                 <article
                   key={project.id}
                   role="button"
@@ -1327,6 +1381,44 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                 </article>
               ))}
             </div>
+
+            {/* Portfolio Pagination */}
+            {totalProjectPages > 1 && (
+              <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
+                <button
+                  type="button"
+                  disabled={projectPage === 1}
+                  onClick={() => handleProjectPageChange(projectPage - 1)}
+                  className={`px-4 py-2 rounded-full text-[12px] font-medium border transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${neutral.elevated}`}
+                >
+                  Prev
+                </button>
+                {Array.from({ length: totalProjectPages }, (_, idx) => idx + 1).map((pageNum) => {
+                  const isCurrent = pageNum === projectPage;
+                  return (
+                    <button
+                      key={pageNum}
+                      type="button"
+                      onClick={() => handleProjectPageChange(pageNum)}
+                      aria-current={isCurrent ? 'page' : undefined}
+                      className={`w-9 h-9 rounded-full font-mono-code text-[12px] font-semibold border transition-colors cursor-pointer ${
+                        isCurrent ? neutral.primaryBtn : neutral.elevated
+                      }`}
+                    >
+                      {pageNum}
+                    </button>
+                  );
+                })}
+                <button
+                  type="button"
+                  disabled={projectPage === totalProjectPages}
+                  onClick={() => handleProjectPageChange(projectPage + 1)}
+                  className={`px-4 py-2 rounded-full text-[12px] font-medium border transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${neutral.elevated}`}
+                >
+                  Next
+                </button>
+              </div>
+            )}
           </section>
 
           {/* 6. CAPABILITIES & BACKGROUND */}
@@ -1467,7 +1559,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
           </section>
 
           {/* 7. CONTACT & FOOTER */}
-          <footer id="contact" className="max-w-[1200px] mx-auto px-6 pb-20 pt-8">
+          <footer id="contact" className="scroll-mt-24 max-w-[1200px] mx-auto px-6 pb-20 pt-8">
             <div className="max-w-[780px] mx-auto glass-surface rounded-3xl p-8 sm:p-12 text-center flex flex-col items-center gap-5">
               <span
                 className={`font-mono-code text-[11px] font-medium uppercase tracking-wider ${neutral.accentText}`}
@@ -1547,7 +1639,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="glass-surface rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto hypr-scroll shadow-2xl"
+            className="glass-surface rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto neutral-scroll shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Banner */}
@@ -1718,6 +1810,36 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
               </button>
             </div>
           </div>
+        </div>
+      )}
+      {/* Fullscreen Expand Transition Overlay into Hyprland OS */}
+      {expandAnim && (
+        <div
+          aria-hidden="true"
+          className="fixed z-[100] overflow-hidden pointer-events-none"
+          style={{
+            top: expandAnim.active ? 0 : expandAnim.top,
+            left: expandAnim.active ? 0 : expandAnim.left,
+            width: expandAnim.active ? '100vw' : expandAnim.width,
+            height: expandAnim.active ? '100vh' : expandAnim.height,
+            borderRadius: expandAnim.active ? 0 : 24,
+            backgroundColor: theme.swatches[0],
+            transition:
+              'top 420ms cubic-bezier(0.16, 1, 0.3, 1), left 420ms cubic-bezier(0.16, 1, 0.3, 1), width 420ms cubic-bezier(0.16, 1, 0.3, 1), height 420ms cubic-bezier(0.16, 1, 0.3, 1), border-radius 420ms cubic-bezier(0.16, 1, 0.3, 1)',
+          }}
+        >
+          <img
+            src={activeWallpaper}
+            alt=""
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover object-center blur-[6px]"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background: `radial-gradient(circle at 55% 40%, transparent 20%, ${theme.swatches[0]}99 100%)`,
+            }}
+          />
         </div>
       )}
     </div>

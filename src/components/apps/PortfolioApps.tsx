@@ -21,7 +21,6 @@ import {
   MapPin,
   Palette,
   Search,
-  Send,
   Server,
   Sparkles,
   Terminal,
@@ -779,152 +778,108 @@ export const ResumeApp: React.FC<{ theme: ThemePalette }> = ({ theme }) => {
 
 /* ---------------- CONTACT APP ---------------- */
 export const ContactApp: React.FC<{ theme: ThemePalette }> = ({ theme }) => {
-  const [sent, setSent] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [form, setForm] = useState({ name: '', email: '', message: '' });
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!form.name || !form.email || !form.message) return;
-    setSent(true);
-    setTimeout(() => {
-      setForm({ name: '', email: '', message: '' });
-    }, 400);
-  };
+  const channels = [
+    {
+      label: 'Email',
+      href: `mailto:${PROFILE.email}`,
+      icon: <Mail className="w-3.5 h-3.5 shrink-0" />,
+    },
+    {
+      label: 'GitHub',
+      href: `https://${PROFILE.github}`,
+      icon: <GitBranch className="w-3.5 h-3.5 shrink-0" />,
+    },
+    {
+      label: 'LinkedIn',
+      href: `https://${PROFILE.linkedin}`,
+      icon: <Briefcase className="w-3.5 h-3.5 shrink-0" />,
+    },
+    {
+      label: 'Instagram',
+      href: `https://${PROFILE.instagram}`,
+      icon: <Globe className="w-3.5 h-3.5 shrink-0" />,
+    },
+    {
+      label: 'Hugging Face',
+      href: `https://${PROFILE.huggingface}`,
+      icon: <Sparkles className="w-3.5 h-3.5 shrink-0" />,
+    },
+  ];
 
   return (
     <div
-      className="h-full overflow-y-auto hypr-scroll p-5"
+      className="h-full overflow-y-auto hypr-scroll p-6 flex items-center justify-center"
       style={{ backgroundColor: 'var(--app-bg)', color: 'var(--card-text)' }}
     >
-      <div className="max-w-3xl mx-auto space-y-4">
-      <div>
-        <h1 className="text-lg font-black">Let&apos;s Collaborate</h1>
-        <p className="text-xs opacity-75">
-          Open to full-stack projects, systems architecture consulting, or engineering roles.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-        <button
-          onClick={() => {
-            navigator.clipboard?.writeText(PROFILE.email);
-            setCopied(true);
-            setTimeout(() => setCopied(false), 1500);
-          }}
-          className="flex items-center justify-between p-3 rounded-xl border hover:brightness-95 cursor-pointer"
-          style={{ backgroundColor: 'var(--app-surface)', borderColor: 'var(--card-border)' }}
-        >
-          <span className="flex items-center gap-2 font-bold truncate">
-            <Mail className="w-4 h-4 shrink-0" /> {PROFILE.email}
-          </span>
-          {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5 opacity-60" />}
-        </button>
-
-        <a
-          href={`https://${PROFILE.github}`}
-          target="_blank"
-          rel="noreferrer"
-          className="flex items-center gap-2 p-3 rounded-xl border font-bold hover:brightness-95"
-          style={{ backgroundColor: 'var(--app-surface)', borderColor: 'var(--card-border)' }}
-        >
-          <GitBranch className="w-4 h-4 shrink-0" /> GitHub
-        </a>
-
-        <a
-          href={`https://${PROFILE.linkedin}`}
-          target="_blank"
-          rel="noreferrer"
-          className="flex items-center gap-2 p-3 rounded-xl border font-bold hover:brightness-95"
-          style={{ backgroundColor: 'var(--app-surface)', borderColor: 'var(--card-border)' }}
-        >
-          <Globe className="w-4 h-4 shrink-0" /> LinkedIn
-        </a>
-      </div>
-
-      <form
-        onSubmit={handleSubmit}
-        className="rounded-2xl border p-4 space-y-3"
+      <div
+        className="max-w-xl w-full rounded-3xl border p-7 sm:p-9 text-center flex flex-col items-center gap-4"
         style={{ backgroundColor: 'var(--app-surface)', borderColor: 'var(--card-border)' }}
       >
-        {sent ? (
-          <div className="py-6 text-center space-y-2">
-            <div
-              className="w-10 h-10 rounded-full mx-auto flex items-center justify-center border"
-              style={{
-                backgroundColor: theme.swatches[3],
-                borderColor: 'var(--card-border)',
-                color: theme.swatches[0],
-              }}
+        <span
+          className="font-mono-code text-[11px] font-semibold uppercase tracking-wider"
+          style={{ color: theme.swatches[3] }}
+        >
+          Contact
+        </span>
+
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+          Let&apos;s Build Something Meaningful.
+        </h1>
+
+        <p className="text-xs sm:text-sm opacity-75 leading-relaxed max-w-md">
+          I&apos;m interested in engineering challenges, backend systems, developer infrastructure,
+          and opportunities to build useful technology.
+        </p>
+
+        <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+          <a
+            href={`mailto:${PROFILE.email}`}
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs font-extrabold transition hover:brightness-110 active:scale-95"
+            style={{
+              backgroundColor: theme.swatches[3],
+              color: theme.swatches[0],
+            }}
+          >
+            <Mail className="w-3.5 h-3.5" />
+            <span>Get in Touch</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={() => {
+              navigator.clipboard?.writeText(PROFILE.email);
+              setCopied(true);
+              setTimeout(() => setCopied(false), 1500);
+            }}
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border text-xs font-semibold hover:brightness-110 cursor-pointer"
+            style={{ backgroundColor: 'var(--card-muted)', borderColor: 'var(--card-border)' }}
+          >
+            {copied ? (
+              <Check className="w-3.5 h-3.5 text-emerald-400" />
+            ) : (
+              <Copy className="w-3.5 h-3.5 opacity-75" />
+            )}
+            <span>{copied ? 'Copied!' : PROFILE.email}</span>
+          </button>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
+          {channels.map((ch) => (
+            <a
+              key={ch.label}
+              href={ch.href}
+              target={ch.label === 'Email' ? undefined : '_blank'}
+              rel={ch.label === 'Email' ? undefined : 'noopener noreferrer'}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-xs font-semibold transition hover:brightness-110"
+              style={{ backgroundColor: 'var(--card-muted)', borderColor: 'var(--card-border)' }}
             >
-              <Check className="w-5 h-5" />
-            </div>
-            <p className="font-extrabold text-sm">Message Sent (Demo Preview)!</p>
-            <p className="text-xs opacity-75">
-              Thanks for reaching out to {PROFILE.name}.
-            </p>
-            <button
-              type="button"
-              onClick={() => setSent(false)}
-              className="px-3 py-1 rounded-xl border text-xs font-bold cursor-pointer"
-              style={{ borderColor: 'var(--card-border)' }}
-            >
-              Send Another Message
-            </button>
-          </div>
-        ) : (
-          <>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label className="block text-[11px] font-extrabold mb-1">Name</label>
-                <input
-                  required
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  placeholder="Your Name"
-                  className="w-full px-3 py-2 rounded-xl border text-xs outline-none bg-transparent"
-                  style={{ borderColor: 'var(--card-border)' }}
-                />
-              </div>
-              <div>
-                <label className="block text-[11px] font-extrabold mb-1">Email</label>
-                <input
-                  required
-                  type="email"
-                  value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  placeholder="email@domain.com"
-                  className="w-full px-3 py-2 rounded-xl border text-xs outline-none bg-transparent"
-                  style={{ borderColor: 'var(--card-border)' }}
-                />
-              </div>
-            </div>
-            <div>
-              <label className="block text-[11px] font-extrabold mb-1">Message</label>
-              <textarea
-                required
-                rows={4}
-                value={form.message}
-                onChange={(e) => setForm({ ...form, message: e.target.value })}
-                placeholder="Tell me about the project or collaboration you'd like to build..."
-                className="w-full px-3 py-2 rounded-xl border text-xs outline-none resize-none bg-transparent"
-                style={{ borderColor: 'var(--card-border)' }}
-              />
-            </div>
-            <button
-              type="submit"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border text-xs font-extrabold hover:brightness-95 cursor-pointer"
-              style={{
-                backgroundColor: theme.swatches[3],
-                borderColor: 'var(--card-border)',
-                color: theme.swatches[0],
-              }}
-            >
-              <Send className="w-3.5 h-3.5" /> Send Message
-            </button>
-          </>
-        )}
-      </form>
+              {ch.icon}
+              <span>{ch.label}</span>
+            </a>
+          ))}
+        </div>
       </div>
     </div>
   );
