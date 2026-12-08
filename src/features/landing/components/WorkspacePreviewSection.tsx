@@ -570,7 +570,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                   {/* Center Hero Clock (Dead Center) */}
                   <div className="md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 flex flex-col items-center justify-center py-6 md:py-0 text-center pointer-events-none">
                     <div
-                      className="px-5 py-2 rounded-3xl backdrop-blur-[3px] bg-black/15 text-[52px] sm:text-[68px] font-black tracking-tight leading-none tabular-nums"
+                      className="text-[52px] sm:text-[68px] font-black tracking-tight leading-none tabular-nums"
                       style={{
                         color: theme.swatches[4],
                         textShadow: '0 4px 24px rgba(0, 0, 0, 0.65)',
