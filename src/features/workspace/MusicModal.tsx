@@ -340,7 +340,7 @@ export const MusicModal: React.FC<MusicModalProps> = ({
         </div>
 
         {/* Results List */}
-        <div className="px-4 pb-4 overflow-y-auto space-y-2 flex-1">
+        <div className="px-4 pb-4 overflow-y-auto hypr-scroll space-y-2 flex-1">
           {error && (
             <div className="p-3 rounded-xl text-xs bg-red-500/15 border border-red-400/30 text-red-200">
               {error}

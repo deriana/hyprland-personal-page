@@ -239,7 +239,7 @@ export const WallpaperModal: React.FC<WallpaperModalProps> = ({
         </div>
 
         {/* Results Grid */}
-        <div className="p-4 pt-2 overflow-y-auto flex-1">
+        <div className="p-4 pt-2 overflow-y-auto hypr-scroll flex-1">
           {error && (
             <div className="mb-3 p-3 rounded-xl text-xs bg-red-500/15 border border-red-400/30 text-red-200">
               {error}
