@@ -1,0 +1,1725 @@
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  ArrowRight,
+  BatteryCharging,
+  Briefcase,
+  Camera,
+  Code2,
+  Contrast,
+  ExternalLink,
+  Globe,
+  Mail,
+  MapPin,
+  Menu,
+  Pause,
+  Play,
+  Server,
+  Smartphone,
+  Sparkles,
+  Terminal,
+  Wifi,
+  X,
+} from 'lucide-react';
+import avatarImg from '../assets/avatar.jpg';
+import wallpaperImg from '../assets/wallpaper.jpg';
+import { PROFILE, PROJECTS, type ProjectItem } from '../data/portfolio';
+import type { ThemePalette } from '../data/themes';
+
+interface SimplePortfolioViewProps {
+  theme: ThemePalette;
+  wallpaperUrl?: string | null;
+  colorMode: 'light' | 'dark';
+  isMobile?: boolean;
+  onToggleColorMode: () => void;
+  onSwitchToDesktop: () => void;
+}
+
+type NavSectionId = 'home' | 'hyprland-os' | 'services' | 'portfolio' | 'contact';
+
+interface WorkspacePreview {
+  id: number;
+  activeWindow: string;
+  secondaryTitle: string;
+  items: { label: string; value: string; percent?: number; statusColor?: string }[];
+}
+
+const NAV_ITEMS: { id: NavSectionId; label: string }[] = [
+  { id: 'home', label: 'Home' },
+  { id: 'hyprland-os', label: 'Hyprland OS' },
+  { id: 'services', label: 'Services' },
+  { id: 'portfolio', label: 'Portfolio' },
+  { id: 'contact', label: 'Contact' },
+];
+
+const WORKSPACES: WorkspacePreview[] = [
+  {
+    id: 1,
+    activeWindow: 'kitty — fish',
+    secondaryTitle: 'btop — system monitor',
+    items: [
+      { label: 'CPU Load', value: '14.2%', percent: 20 },
+      { label: 'Memory', value: '4.8 / 16.0 GiB', percent: 32 },
+      { label: 'hyprland', value: 'active', statusColor: '#34D399' },
+      { label: 'dockerd', value: 'running', statusColor: '#34D399' },
+      { label: 'ollama', value: 'standby', statusColor: '#93C5FD' },
+    ],
+  },
+  {
+    id: 2,
+    activeWindow: 'nvim — src/App.tsx',
+    secondaryTitle: 'nvim — projects/hyprshell',
+    items: [
+      { label: 'Buffer', value: 'SimplePortfolioView.tsx' },
+      { label: 'LSP', value: 'tsserver (attached)', statusColor: '#34D399' },
+      { label: 'Branch', value: 'main • clean', statusColor: '#93C5FD' },
+      { label: 'Diagnostics', value: '0 errors, 0 warnings', statusColor: '#34D399' },
+    ],
+  },
+  {
+    id: 3,
+    activeWindow: 'docker — compose',
+    secondaryTitle: 'docker ps — services',
+    items: [
+      { label: 'orbiteam-api', value: 'Up 14h (healthy)', statusColor: '#34D399' },
+      { label: 'keycloak-iam', value: 'Up 14h (healthy)', statusColor: '#34D399' },
+      { label: 'postgres-16', value: 'Up 14h (5432)', statusColor: '#34D399' },
+      { label: 'redis-cache', value: 'Up 14h (6379)', statusColor: '#34D399' },
+    ],
+  },
+  {
+    id: 4,
+    activeWindow: 'ollama — local llm',
+    secondaryTitle: 'ollama — model runner',
+    items: [
+      { label: 'qwen2.5-coder:7b', value: 'loaded (4.7 GB)', statusColor: '#34D399' },
+      { label: 'nomic-embed-text', value: 'ready', statusColor: '#93C5FD' },
+      { label: 'VRAM Usage', value: '5.2 / 8.0 GiB', percent: 65 },
+      { label: 'Inference', value: '74.3 tok/s', statusColor: '#34D399' },
+    ],
+  },
+];
+
+const SPECIALIZATIONS = [
+  {
+    index: '01',
+    title: 'Web & UI Engineering',
+    desc: 'Building maintainable, performant, and intuitive digital experiences.',
+    icon: <Globe className="w-5 h-5" />,
+    stack: ['React', 'TypeScript', 'Laravel', 'REST APIs', 'Tailwind CSS'],
+    illustration: 'browser' as const,
+  },
+  {
+    index: '02',
+    title: 'Backend & Cloud Systems',
+    desc: 'Designing reliable APIs, data systems, and scalable application infrastructure.',
+    icon: <Server className="w-5 h-5" />,
+    stack: ['PHP / Laravel', 'Go', 'Python', 'MySQL / PostgreSQL', 'Docker'],
+    illustration: 'nodes' as const,
+  },
+  {
+    index: '03',
+    title: 'Linux & Systems Tooling',
+    desc: 'Exploring Linux environments, automation, developer workflows, and system-level tooling.',
+    icon: <Terminal className="w-5 h-5" />,
+    stack: ['CachyOS', 'Arch Linux', 'Hyprland', 'Fish Shell', 'Git'],
+    illustration: 'terminal' as const,
+  },
+];
+
+const CAPABILITY_GROUPS = [
+  {
+    title: 'Backend Development',
+    skills: [
+      { name: 'PHP / Laravel', level: 'Mastery' },
+      { name: 'Golang & gRPC', level: 'Primary' },
+      { name: 'Java / Spring Boot', level: 'Proficient' },
+      { name: 'Node.js & REST API', level: 'Primary' },
+    ],
+  },
+  {
+    title: 'Frontend & Mobile',
+    skills: [
+      { name: 'React / Next.js', level: 'Primary' },
+      { name: 'TypeScript', level: 'Proficient' },
+      { name: 'Vue.js', level: 'Familiar' },
+      { name: 'Tailwind CSS', level: 'Primary' },
+    ],
+  },
+  {
+    title: 'Systems & Infrastructure',
+    skills: [
+      { name: 'Linux (CachyOS)', level: 'Primary' },
+      { name: 'Docker & Kubernetes', level: 'Proficient' },
+      { name: 'PostgreSQL / Redis', level: 'Primary' },
+      { name: 'Git & CI/CD', level: 'Primary' },
+    ],
+  },
+  {
+    title: 'AI & Experimentation',
+    skills: [
+      { name: 'Python / FastAPI', level: 'Proficient' },
+      { name: 'LLM Fine-Tuning', level: 'Familiar' },
+      { name: 'Ollama & Qwen 2.5B', level: 'Exploring' },
+      { name: 'WebRTC & Kokoro TTS', level: 'Exploring' },
+    ],
+  },
+];
+
+const EXPERIENCE_TIMELINE = [
+  {
+    period: '2026 — 2027',
+    badge: 'Upcoming',
+    role: 'Backend & Microservices Engineer',
+    org: 'Asqi',
+    summary:
+      'Arsitektur layanan microservices berkecepatan tinggi dengan Go dan Java, gRPC Protocol Buffers, Redis cluster, serta deployment Docker & Kubernetes.',
+    bullets: [
+      'High-Throughput gRPC & REST inter-service communication',
+      'Distributed caching & concurrency control dengan Redis cluster',
+    ],
+  },
+  {
+    period: '2026 (3 Months)',
+    badge: 'Internship',
+    role: 'Backend Developer Intern',
+    org: 'Asqi',
+    summary:
+      'Berkontribusi dalam pengembangan endpoint microservice backend menggunakan Go dan Java, kontrak schema gRPC Protobuf, optimasi query, dan Docker.',
+    bullets: [
+      'Perancangan kontrak schema gRPC Protobuf & Redis cache layer',
+      'Standardisasi environment pengembangan lokal dengan Docker',
+    ],
+  },
+  {
+    period: '2025 (6 Months)',
+    badge: 'Apprenticeship',
+    role: 'Backend Developer (Laravel Full)',
+    org: 'Mobilus Interactive',
+    summary:
+      'Mengembangkan arsitektur backend dan aplikasi web fullstack berbasis Laravel, skema relasional 3NF, REST API terproteksi, dan background queue worker.',
+    bullets: [
+      'Full Laravel architecture & Eloquent ORM optimization',
+      'Kolaborasi tim menggunakan alur Git branching di Linux',
+    ],
+  },
+  {
+    period: 'Ongoing',
+    badge: 'Independent R&D',
+    role: 'Personal Projects & Systems Experiments',
+    org: '',
+    summary:
+      'Continuous independent exploration across CachyOS/Hyprland rice configurations, Dockerized backend services, and local LLM orchestration with Ollama.',
+    bullets: [],
+  },
+];
+
+const STATUS_BADGE_COLORS: Record<string, string> = {
+  Production: 'text-[#34D399]',
+  'Open Source': 'text-[#93C5FD]',
+  Featured: 'text-[#FBBF24]',
+};
+
+const PROFILE_PHOTO_URL = 'https://www.deryana.my.id/profile-opt.webp';
+
+function formatClock(date: Date): string {
+  const hh = String(date.getHours()).padStart(2, '0');
+  const mm = String(date.getMinutes()).padStart(2, '0');
+  return `${hh}:${mm}`;
+}
+
+export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
+  theme,
+  wallpaperUrl,
+  colorMode,
+  isMobile = false,
+  onToggleColorMode,
+  onSwitchToDesktop,
+}) => {
+  const storedWallpaper = (() => {
+    try {
+      const raw = localStorage.getItem('hypr_wallpaper_url');
+      return raw ? (JSON.parse(raw) as string | null) : null;
+    } catch {
+      return null;
+    }
+  })();
+  const activeWallpaper = wallpaperUrl || storedWallpaper || wallpaperImg;
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+  const [activeNav, setActiveNav] = useState<NavSectionId>('home');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeWs, setActiveWs] = useState<number>(1);
+  const [eqPlaying, setEqPlaying] = useState(true);
+  const [clockText, setClockText] = useState(() => formatClock(new Date()));
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [profilePhotoSrc, setProfilePhotoSrc] = useState<string>(PROFILE_PHOTO_URL);
+  const [previewMedia, setPreviewMedia] = useState<{
+    src: string;
+    alt: string;
+    title: string;
+    subtitle?: string;
+  } | null>(null);
+
+  const isLight = colorMode === 'light';
+
+  // Neutral palette tokens (strictly neutral for landing page)
+  const neutral = {
+    bg: isLight ? 'bg-[#F5F5F7] text-[#18181B]' : 'bg-[#0B0B0D] text-[#F4F4F5]',
+    bgScrim: isLight ? 'bg-[#F5F5F7]/85' : 'bg-[#0B0B0D]/80',
+    surfaceSecondary: isLight ? 'bg-[#E4E4E7]/80' : 'bg-[#121215]/80',
+    elevated: isLight
+      ? 'bg-[#E4E4E7] text-[#18181B] border-[#D4D4D8]'
+      : 'bg-[#27272A] text-[#F4F4F5] border-[#3F3F46]/40',
+    primaryBtn: isLight
+      ? 'bg-[#18181B] text-[#FAFAFA] hover:bg-[#27272A]'
+      : 'bg-[#E4E4E7] text-[#18181B] hover:bg-[#D4D4D8]',
+    textHighlight: isLight ? 'text-[#09090B]' : 'text-[#FAFAFA]',
+    textPrimary: isLight ? 'text-[#18181B]' : 'text-[#F4F4F5]',
+    textSecondary: isLight ? 'text-[#52525B]' : 'text-[#A1A1AA]',
+    textMuted: isLight ? 'text-[#71717A]' : 'text-[#94949E]',
+    accentText: isLight ? 'text-[#18181B]' : 'text-[#E4E4E7]',
+    borderSubtle: isLight ? 'border-[#18181B]/10' : 'border-white/10',
+    navActive: isLight ? 'bg-[#18181B] text-[#FAFAFA]' : 'bg-[#27272A] text-[#FAFAFA]',
+    navInactive: isLight
+      ? 'text-[#52525B] hover:text-[#09090B]'
+      : 'text-[#A1A1AA] hover:text-[#FAFAFA]',
+  };
+
+  // Close modals on Escape key
+  useEffect(() => {
+    if (!selectedProject && !previewMedia) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSelectedProject(null);
+        setPreviewMedia(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedProject, previewMedia]);
+
+  // Update Waybar clock
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setClockText(formatClock(new Date()));
+    }, 15_000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  // Scroll-spy for active nav pill synced with scroll container position
+  useEffect(() => {
+    const rootEl = scrollContainerRef.current;
+    if (!rootEl) return;
+
+    const sectionIds: NavSectionId[] = ['home', 'hyprland-os', 'services', 'portfolio', 'contact'];
+
+    const updateActiveOnScroll = () => {
+      const { scrollTop, clientHeight, scrollHeight } = rootEl;
+      if (scrollTop + clientHeight >= scrollHeight - 40) {
+        setActiveNav('contact');
+        return;
+      }
+
+      const rootTop = rootEl.getBoundingClientRect().top;
+      let current: NavSectionId = 'home';
+
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const offsetTop = el.getBoundingClientRect().top - rootTop;
+        if (offsetTop <= 160) {
+          current = id;
+        }
+      }
+
+      setActiveNav(current);
+    };
+
+    updateActiveOnScroll();
+    rootEl.addEventListener('scroll', updateActiveOnScroll, { passive: true });
+    return () => rootEl.removeEventListener('scroll', updateActiveOnScroll);
+  }, []);
+
+  const currentWs = WORKSPACES.find((w) => w.id === activeWs) ?? WORKSPACES[0];
+
+  const handleNavClick = (id: NavSectionId) => {
+    setActiveNav(id);
+    setMobileMenuOpen(false);
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  return (
+    <div
+      ref={scrollContainerRef}
+      id="portfolio-root"
+      className={`fixed inset-0 z-30 overflow-y-auto scroll-smooth select-text hypr-scroll antialiased ${neutral.bg} ${
+        isLight ? 'landing-light' : ''
+      }`}
+    >
+      {/* Ambient Fixed Wallpaper & Neutral Scrim */}
+      <div className="fixed inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
+        <img
+          src={activeWallpaper}
+          alt=""
+          referrerPolicy="no-referrer"
+          className="w-full h-full object-cover scale-105 blur-[6px] grayscale opacity-25"
+        />
+        <div className={`absolute inset-0 ${neutral.bgScrim}`} />
+        <div className="absolute -top-32 left-1/4 w-[520px] h-[520px] rounded-full bg-[#52525B]/15 blur-[140px]" />
+        <div className="absolute bottom-0 right-1/5 w-[440px] h-[440px] rounded-full bg-[#E4E4E7]/5 blur-[140px]" />
+      </div>
+
+      <div className="min-h-screen flex flex-col">
+        {/* 1. Floating Pill Navbar */}
+        <header className="sticky top-4 z-40 px-4 sm:px-6">
+          <nav
+            aria-label="Primary navigation"
+            className="max-w-[1200px] mx-auto glass-pill rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4"
+          >
+            <a
+              href="#home"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick('home');
+              }}
+              className="inline-flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4E4E7] rounded-full px-1"
+            >
+              <span
+                className={`w-2.5 h-2.5 rounded-full ${
+                  isLight
+                    ? 'bg-[#18181B] shadow-[0_0_10px_rgba(24,24,27,0.3)]'
+                    : 'bg-[#E4E4E7] shadow-[0_0_12px_rgba(228,228,231,0.45)]'
+                }`}
+                aria-hidden="true"
+              />
+              <span className={`text-[16px] font-semibold tracking-tight ${neutral.textHighlight}`}>
+                Deryana.dev
+              </span>
+            </a>
+
+            {/* Desktop Links */}
+            <div className="hidden lg:flex items-center gap-1">
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeNav === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNavClick(item.id);
+                    }}
+                    className={`px-3.5 py-1.5 rounded-full text-[12px] font-medium transition-colors duration-200 ${
+                      isActive ? neutral.navActive : neutral.navInactive
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
+            </div>
+
+            {/* Navbar Actions */}
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={onToggleColorMode}
+                aria-label="Toggle ambient contrast mode"
+                title={isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
+                className={`inline-flex items-center justify-center w-10 h-10 rounded-full border transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4E4E7] ${neutral.elevated}`}
+              >
+                <Contrast className="w-[17px] h-[17px]" aria-hidden="true" />
+              </button>
+
+              <button
+                type="button"
+                onClick={onSwitchToDesktop}
+                className={`hidden sm:inline-flex items-center justify-center gap-2 h-10 px-4 rounded-full text-[12px] font-semibold shadow-[0_0_20px_rgba(228,228,231,0.12)] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4E4E7] ${neutral.primaryBtn}`}
+              >
+                {isMobile ? (
+                  <Smartphone className="w-4 h-4" aria-hidden="true" />
+                ) : (
+                  <Terminal className="w-4 h-4" aria-hidden="true" />
+                )}
+                <span>Launch Hyprland OS</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen((prev) => !prev)}
+                aria-label="Toggle navigation menu"
+                aria-expanded={mobileMenuOpen}
+                className={`lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4E4E7] ${neutral.elevated}`}
+              >
+                {mobileMenuOpen ? (
+                  <X className="w-5 h-5" aria-hidden="true" />
+                ) : (
+                  <Menu className="w-5 h-5" aria-hidden="true" />
+                )}
+              </button>
+            </div>
+          </nav>
+
+          {/* Mobile Drawer */}
+          {mobileMenuOpen && (
+            <div className="lg:hidden max-w-[1200px] mx-auto mt-2 glass-surface rounded-3xl p-4 flex flex-col gap-2">
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeNav === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNavClick(item.id);
+                    }}
+                    className={`px-4 py-2.5 rounded-xl text-[14px] font-semibold transition-colors ${
+                      isActive ? neutral.navActive : neutral.navInactive
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onSwitchToDesktop();
+                }}
+                className={`mt-2 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-[14px] font-semibold cursor-pointer ${neutral.primaryBtn}`}
+              >
+                {isMobile ? (
+                  <Smartphone className="w-[18px] h-[18px]" aria-hidden="true" />
+                ) : (
+                  <Terminal className="w-[18px] h-[18px]" aria-hidden="true" />
+                )}
+                <span>Launch Hyprland OS</span>
+              </button>
+            </div>
+          )}
+        </header>
+
+        <main className="flex-1">
+          {/* 2. HERO SECTION — PERSONAL IDENTITY */}
+          <section id="home" className="max-w-[1200px] mx-auto px-6 pt-14 pb-20 lg:pt-24 lg:pb-28">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              {/* Left Column */}
+              <div className="lg:col-span-7 flex flex-col items-start gap-6">
+                <span
+                  className={`inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full font-mono-code text-[11px] font-medium tracking-[0.4px] border border-[#34D399]/30 ${neutral.elevated}`}
+                >
+                  <span
+                    className="w-2 h-2 rounded-full bg-[#34D399] shadow-[0_0_10px_rgba(52,211,153,0.85)]"
+                    aria-hidden="true"
+                  />
+                  <span>AVAILABLE FOR ENGINEERING OPPORTUNITIES</span>
+                </span>
+
+                <div className="flex flex-col gap-3">
+                  <span
+                    className={`font-mono-code text-[13px] font-medium tracking-wider ${neutral.accentText}`}
+                  >
+                    HELLO, WORLD!
+                  </span>
+                  <h1
+                    className={`text-[36px] leading-[42px] md:text-[64px] md:leading-[72px] tracking-[-0.5px] md:tracking-[-1.5px] font-extrabold ${neutral.textHighlight}`}
+                  >
+                    {PROFILE.fullName}
+                  </h1>
+                  <p className={`text-[20px] leading-[28px] font-semibold ${neutral.textSecondary}`}>
+                    {PROFILE.role}
+                  </p>
+                </div>
+
+                <p className={`text-[16px] leading-[26px] max-w-prose ${neutral.textSecondary}`}>
+                  {PROFILE.bio}
+                </p>
+
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto pt-1">
+                  <a
+                    href="#contact"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNavClick('contact');
+                    }}
+                    className={`inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-[14px] font-semibold shadow-[0_0_24px_rgba(228,228,231,0.12)] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4E4E7] ${neutral.primaryBtn}`}
+                  >
+                    <span>Contact Me</span>
+                    <ArrowRight className="w-[18px] h-[18px]" aria-hidden="true" />
+                  </a>
+
+                  <a
+                    href="#hyprland-os"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNavClick('hyprland-os');
+                    }}
+                    className={`inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-[14px] font-semibold border transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4E4E7] ${neutral.elevated}`}
+                  >
+                    <Terminal className="w-[18px] h-[18px]" aria-hidden="true" />
+                    <span>Explore My Workspace</span>
+                  </a>
+                </div>
+
+                {/* Small Metadata */}
+                <div
+                  className={`flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 font-mono-code text-[11px] ${neutral.textMuted}`}
+                >
+                  <span className="inline-flex items-center gap-1.5">
+                    <MapPin className="w-[14px] h-[14px]" aria-hidden="true" />
+                    <span>Based in Indonesia</span>
+                  </span>
+                  <span aria-hidden="true">/</span>
+                  <span>Backend-focused engineering</span>
+                  <span aria-hidden="true">/</span>
+                  <span>Linux enthusiast</span>
+                </div>
+              </div>
+
+              {/* Right Column — Identity Bento Card */}
+              <div className="lg:col-span-5">
+                <article className="glass-surface rounded-3xl overflow-hidden">
+                  {/* Top Banner (Interactive) */}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setPreviewMedia({
+                        src: activeWallpaper,
+                        alt: 'Profile header banner',
+                        title: 'Workspace Banner',
+                        subtitle: 'tty1 // hyprland',
+                      })
+                    }
+                    aria-label="Preview profile banner"
+                    className="group relative h-36 sm:h-40 w-full overflow-hidden block text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4E4E7]"
+                  >
+                    <img
+                      src={activeWallpaper}
+                      alt="Profile header banner"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <div
+                      className={`absolute inset-0 bg-gradient-to-t ${
+                        isLight
+                          ? 'from-white via-white/30 to-transparent'
+                          : 'from-[#18181B] via-[#18181B]/30 to-transparent'
+                      }`}
+                    />
+                    <span
+                      className={`absolute top-3 right-3 px-2.5 py-1 rounded-full glass-elevated font-mono-code text-[11px] ${neutral.textHighlight}`}
+                    >
+                      tty1 // hyprland
+                    </span>
+                  </button>
+
+                  {/* Profile Details */}
+                  <div className="px-6 pb-6 -mt-12 relative z-10 flex flex-col gap-5">
+                    <div className="flex items-end justify-between gap-4">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setPreviewMedia({
+                            src: profilePhotoSrc,
+                            alt: PROFILE.fullName,
+                            title: PROFILE.fullName,
+                            subtitle: PROFILE.role,
+                          })
+                        }
+                        aria-label="Preview profile photo"
+                        className="group relative rounded-[20px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4E4E7]"
+                      >
+                        <img
+                          src={profilePhotoSrc}
+                          alt={PROFILE.fullName}
+                          onError={() => {
+                            if (profilePhotoSrc !== avatarImg) setProfilePhotoSrc(avatarImg);
+                          }}
+                          className={`w-24 h-24 rounded-[20px] object-cover ring-2 shadow-lg transition-transform duration-200 group-hover:scale-[1.03] ${
+                            isLight ? 'ring-[#18181B] bg-[#E4E4E7]' : 'ring-[#E4E4E7] bg-[#27272A]'
+                          }`}
+                        />
+                      </button>
+                      <span
+                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#34D399]/30 font-mono-code text-[11px] text-[#34D399] ${
+                          isLight ? 'bg-white/90' : 'bg-[#27272A]'
+                        }`}
+                      >
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#34D399]" aria-hidden="true" />
+                        <span>Available</span>
+                      </span>
+                    </div>
+
+                    <div className="flex flex-col gap-1">
+                      <h2 className={`text-[20px] leading-[28px] font-semibold ${neutral.textHighlight}`}>
+                        {PROFILE.fullName}
+                      </h2>
+                      <p className={`text-[14px] leading-[22px] ${neutral.textSecondary}`}>
+                        {PROFILE.role}
+                      </p>
+                      <p
+                        className={`font-mono-code text-[11px] flex items-center gap-1.5 mt-1 ${neutral.textMuted}`}
+                      >
+                        <Globe className="w-[14px] h-[14px]" aria-hidden="true" />
+                        <span>
+                          {PROFILE.location} ({PROFILE.timezone})
+                        </span>
+                      </p>
+                    </div>
+
+                    {/* Compact System Metadata Pills */}
+                    <div className={`pt-3 border-t flex flex-col gap-2.5 ${neutral.borderSubtle}`}>
+                      <span
+                        className={`font-mono-code text-[11px] uppercase tracking-wider ${neutral.textMuted}`}
+                      >
+                        System Environment
+                      </span>
+                      <div className="flex flex-wrap gap-2">
+                        {[
+                          { label: 'OS', val: 'CachyOS' },
+                          { label: 'WM', val: 'Hyprland' },
+                          { label: 'Shell', val: 'Fish' },
+                          { label: 'Terminal', val: 'Kitty' },
+                          { label: 'Editor', val: 'VS Code / Neovim' },
+                        ].map((env) => (
+                          <span
+                            key={env.label}
+                            className={`px-3 py-1 rounded-full border font-mono-code text-[11px] ${neutral.elevated}`}
+                          >
+                            <span className={`font-semibold ${neutral.textHighlight}`}>
+                              {env.label}:
+                            </span>{' '}
+                            <span className={neutral.textSecondary}>{env.val}</span>
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          {/* 3. INTERACTIVE HYPRLAND DESKTOP EXPERIENCE (ONLY SECTION THAT CHANGES COLOR WITH THEME) */}
+          <section id="hyprland-os" className="max-w-[1200px] mx-auto px-6 py-16 lg:py-24">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+              <div className="flex flex-col gap-3 max-w-2xl">
+                <div className="flex items-center gap-3 flex-wrap">
+                  <span
+                    className="font-mono-code text-[11px] font-semibold uppercase tracking-wider"
+                    style={{ color: theme.swatches[3] }}
+                  >
+                    Interactive Environment
+                  </span>
+                  <span
+                    className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-mono-code text-[11px] border"
+                    style={{
+                      backgroundColor: `color-mix(in srgb, ${theme.swatches[3]} 14%, transparent)`,
+                      borderColor: `color-mix(in srgb, ${theme.swatches[3]} 35%, transparent)`,
+                      color: theme.swatches[3],
+                    }}
+                  >
+                    <span
+                      className="w-2 h-2 rounded-full"
+                      style={{ backgroundColor: theme.swatches[3] }}
+                    />
+                    <span>Theme: {theme.name}</span>
+                  </span>
+                </div>
+
+                <h2
+                  className={`text-[28px] leading-[34px] md:text-[40px] md:leading-[48px] tracking-[-0.4px] md:tracking-[-0.8px] font-bold ${neutral.textHighlight}`}
+                >
+                  More Than a Desktop. It&apos;s My Workspace.
+                </h2>
+                <p className={`text-[16px] leading-[26px] ${neutral.textSecondary}`}>
+                  Explore the environment where I build, experiment, and engineer software.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={onSwitchToDesktop}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-[14px] font-semibold transition-all duration-200 hover:brightness-110 active:scale-95 cursor-pointer shrink-0"
+                style={{
+                  backgroundColor: theme.swatches[3],
+                  color: theme.swatches[0],
+                  boxShadow: `0 0 24px color-mix(in srgb, ${theme.swatches[3]} 32%, transparent)`,
+                }}
+              >
+                {isMobile ? (
+                  <Smartphone className="w-[18px] h-[18px]" aria-hidden="true" />
+                ) : (
+                  <Terminal className="w-[18px] h-[18px]" aria-hidden="true" />
+                )}
+                <span>Boot Hyprland OS</span>
+              </button>
+            </div>
+
+            {/* Desktop Preview Frame (Themed by active Hyprland palette) */}
+            <div
+              className="relative rounded-3xl overflow-hidden border shadow-[0_24px_64px_rgba(0,0,0,0.55)]"
+              style={{
+                backgroundColor: theme.swatches[0],
+                borderColor: `color-mix(in srgb, ${theme.swatches[3]} 30%, transparent)`,
+              }}
+            >
+              {/* Preview Wallpaper + Theme Gradient */}
+              <div className="absolute inset-0 pointer-events-none">
+                <img
+                  src={activeWallpaper}
+                  alt="Hyprland desktop wallpaper preview"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover opacity-50"
+                />
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background: theme.wallpaperBg,
+                    opacity: 0.72,
+                  }}
+                />
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 45%, transparent)`,
+                  }}
+                />
+              </div>
+
+              <div className="relative z-10 p-4 sm:p-6 flex flex-col gap-5 min-h-[520px] justify-between">
+                {/* Top Waybar */}
+                <div
+                  className="rounded-full px-4 py-2 flex flex-wrap items-center justify-between gap-3 backdrop-blur-xl border"
+                  style={{
+                    backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 82%, transparent)`,
+                    borderColor: `color-mix(in srgb, ${theme.swatches[3]} 28%, transparent)`,
+                  }}
+                >
+                  <div className="flex items-center gap-2">
+                    <span
+                      className="font-mono-code text-[11px] font-semibold hidden sm:inline"
+                      style={{ color: theme.swatches[3] }}
+                    >
+                      CachyOS
+                    </span>
+                    <div className="flex items-center gap-1" role="tablist" aria-label="Hyprland workspaces">
+                      {WORKSPACES.map((ws) => {
+                        const isSelected = ws.id === activeWs;
+                        return (
+                          <button
+                            key={ws.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={isSelected}
+                            onClick={() => setActiveWs(ws.id)}
+                            className="px-2.5 py-0.5 rounded-full font-mono-code text-[11px] font-semibold transition-colors duration-200 cursor-pointer"
+                            style={
+                              isSelected
+                                ? {
+                                    backgroundColor: theme.swatches[3],
+                                    color: theme.swatches[0],
+                                  }
+                                : {
+                                    backgroundColor: `color-mix(in srgb, ${theme.swatches[1]} 65%, transparent)`,
+                                    color: theme.swatches[4],
+                                  }
+                            }
+                          >
+                            {ws.id}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <span
+                    className="font-mono-code text-[11px] hidden md:inline"
+                    style={{ color: theme.swatches[4] }}
+                  >
+                    {currentWs.activeWindow}
+                  </span>
+
+                  <div
+                    className="flex items-center gap-3 font-mono-code text-[11px] tabular-nums"
+                    style={{ color: theme.swatches[4] }}
+                  >
+                    <span className="inline-flex items-center gap-1">
+                      <Wifi className="w-[14px] h-[14px] text-[#34D399]" aria-hidden="true" />
+                      <span className="hidden sm:inline">wlan0</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <BatteryCharging
+                        className="w-[14px] h-[14px]"
+                        style={{ color: theme.swatches[3] }}
+                        aria-hidden="true"
+                      />
+                      <span>92%</span>
+                    </span>
+                    <span className="font-semibold" style={{ color: theme.swatches[3] }}>
+                      {clockText}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Tiled / Floating Windows Area */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+                  {/* Kitty Terminal Window */}
+                  <div
+                    className="lg:col-span-7 rounded-[20px] overflow-hidden border backdrop-blur-xl transition-all duration-200"
+                    style={{
+                      backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 86%, transparent)`,
+                      borderColor: `color-mix(in srgb, ${theme.swatches[3]} 48%, transparent)`,
+                      boxShadow: `0 12px 32px rgba(0, 0, 0, 0.4), 0 0 0 1px color-mix(in srgb, ${theme.swatches[3]} 18%, transparent)`,
+                    }}
+                  >
+                    <div
+                      className="px-4 py-2.5 border-b flex items-center justify-between"
+                      style={{
+                        backgroundColor: `color-mix(in srgb, ${theme.swatches[1]} 55%, ${theme.swatches[0]})`,
+                        borderColor: `color-mix(in srgb, ${theme.swatches[3]} 20%, transparent)`,
+                      }}
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#FB7185]" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#FBBF24]" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#34D399]" />
+                        <span
+                          className="font-mono-code text-[11px] ml-2 opacity-80"
+                          style={{ color: theme.swatches[4] }}
+                        >
+                          kitty — deryana@cachyos
+                        </span>
+                      </div>
+                      <span
+                        className="font-mono-code text-[11px] font-semibold"
+                        style={{ color: theme.swatches[3] }}
+                      >
+                        focused
+                      </span>
+                    </div>
+
+                    <div
+                      className="p-4 sm:p-5 font-mono-code text-[13px] leading-[20px] flex flex-col gap-2"
+                      style={{ color: theme.swatches[4] }}
+                    >
+                      <div className="font-semibold">{PROFILE.name.toLowerCase()}@cachyos</div>
+                      <div
+                        className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-1 text-[11px] py-1.5 border-y"
+                        style={{
+                          borderColor: `color-mix(in srgb, ${theme.swatches[3]} 18%, transparent)`,
+                        }}
+                      >
+                        <span>
+                          <span style={{ color: theme.swatches[3] }}>OS</span> CachyOS Linux
+                        </span>
+                        <span>
+                          <span style={{ color: theme.swatches[3] }}>WM</span> Hyprland
+                        </span>
+                        <span>
+                          <span style={{ color: theme.swatches[3] }}>Shell</span> Fish
+                        </span>
+                        <span>
+                          <span style={{ color: theme.swatches[3] }}>Kernel</span> Linux
+                        </span>
+                        <span>
+                          <span style={{ color: theme.swatches[3] }}>Editor</span> Neovim
+                        </span>
+                      </div>
+                      <div className="mt-1">
+                        <span style={{ color: theme.swatches[3] }}>$</span>{' '}
+                        <span className="font-semibold">whoami</span>
+                        <div className="opacity-80">deryana</div>
+                      </div>
+                      <div>
+                        <span style={{ color: theme.swatches[3] }}>$</span>{' '}
+                        <span className="font-semibold">cat interests.txt</span>
+                        <div style={{ color: theme.swatches[3] }}>
+                          backend &nbsp; linux &nbsp; systems &nbsp; artificial-intelligence
+                        </div>
+                      </div>
+                      <div>
+                        <span style={{ color: theme.swatches[3] }}>$</span>{' '}
+                        <span className="font-semibold">
+                          echo &quot;Building things that matter.&quot;
+                        </span>
+                        <div className="opacity-80">Building things that matter.</div>
+                      </div>
+                      <div className="flex items-center gap-1.5 mt-1">
+                        <span style={{ color: theme.swatches[3] }}>❯</span>
+                        <span className="opacity-70 text-[12px]">hyprctl dispatch workspace {activeWs}</span>
+                        <span
+                          className="inline-block w-2 h-4 terminal-cursor"
+                          style={{ backgroundColor: theme.swatches[3] }}
+                          aria-hidden="true"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Secondary Floating Window (Context switches with workspace) */}
+                  <div
+                    className="lg:col-span-5 rounded-[20px] overflow-hidden border backdrop-blur-xl flex flex-col justify-between transition-all duration-200"
+                    style={{
+                      backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 82%, transparent)`,
+                      borderColor: `color-mix(in srgb, ${theme.swatches[3]} 24%, transparent)`,
+                    }}
+                  >
+                    <div
+                      className="px-4 py-2.5 border-b flex items-center justify-between"
+                      style={{
+                        backgroundColor: `color-mix(in srgb, ${theme.swatches[1]} 50%, ${theme.swatches[0]})`,
+                        borderColor: `color-mix(in srgb, ${theme.swatches[3]} 18%, transparent)`,
+                      }}
+                    >
+                      <span
+                        className="font-mono-code text-[11px] opacity-85"
+                        style={{ color: theme.swatches[4] }}
+                      >
+                        {currentWs.secondaryTitle}
+                      </span>
+                      <span
+                        className="font-mono-code text-[11px] font-semibold"
+                        style={{ color: theme.swatches[3] }}
+                      >
+                        WS {currentWs.id}
+                      </span>
+                    </div>
+
+                    <div
+                      className="p-4 sm:p-5 flex flex-col gap-3.5 font-mono-code text-[11px] flex-1 justify-center"
+                      style={{ color: theme.swatches[4] }}
+                    >
+                      {currentWs.items.map((item) =>
+                        typeof item.percent === 'number' ? (
+                          <div key={item.label} className="flex flex-col gap-1.5">
+                            <div className="flex justify-between">
+                              <span className="opacity-80">{item.label}</span>
+                              <span className="tabular-nums font-semibold" style={{ color: theme.swatches[3] }}>
+                                {item.value}
+                              </span>
+                            </div>
+                            <div
+                              className="w-full h-1.5 rounded-full overflow-hidden"
+                              style={{
+                                backgroundColor: `color-mix(in srgb, ${theme.swatches[1]} 70%, transparent)`,
+                              }}
+                            >
+                              <div
+                                className="h-full rounded-full transition-all duration-300"
+                                style={{
+                                  width: `${item.percent}%`,
+                                  backgroundColor: theme.swatches[3],
+                                }}
+                              />
+                            </div>
+                          </div>
+                        ) : (
+                          <div
+                            key={item.label}
+                            className="flex justify-between items-center py-1 border-b last:border-b-0"
+                            style={{
+                              borderColor: `color-mix(in srgb, ${theme.swatches[3]} 12%, transparent)`,
+                            }}
+                          >
+                            <span className="opacity-75">{item.label}</span>
+                            <span
+                              className="font-semibold"
+                              style={{ color: item.statusColor ?? theme.swatches[3] }}
+                            >
+                              {item.value}
+                            </span>
+                          </div>
+                        )
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Bottom Floating Audio Visualizer Capsule */}
+                <div className="flex justify-center">
+                  <div
+                    className={`rounded-full px-4 py-2 flex items-center gap-4 max-w-full backdrop-blur-xl border ${
+                      eqPlaying ? '' : 'eq-paused'
+                    }`}
+                    style={{
+                      backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 85%, transparent)`,
+                      borderColor: `color-mix(in srgb, ${theme.swatches[3]} 28%, transparent)`,
+                    }}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setEqPlaying((p) => !p)}
+                      aria-label={
+                        eqPlaying
+                          ? 'Pause procedural waveform animation'
+                          : 'Play procedural waveform animation'
+                      }
+                      className="w-7 h-7 rounded-full flex items-center justify-center transition-all hover:brightness-110 cursor-pointer"
+                      style={{
+                        backgroundColor: theme.swatches[3],
+                        color: theme.swatches[0],
+                      }}
+                    >
+                      {eqPlaying ? (
+                        <Pause className="w-3.5 h-3.5" aria-hidden="true" />
+                      ) : (
+                        <Play className="w-3.5 h-3.5" aria-hidden="true" />
+                      )}
+                    </button>
+
+                    {/* Procedural Waveform */}
+                    <div className="flex items-end gap-1 h-5" aria-hidden="true">
+                      {[
+                        { h: 'h-4', delay: '0ms', color: theme.swatches[3] },
+                        { h: 'h-5', delay: '140ms', color: theme.glowSecondary },
+                        { h: 'h-3', delay: '280ms', color: theme.swatches[3] },
+                        { h: 'h-5', delay: '420ms', color: theme.glowSecondary },
+                        { h: 'h-4', delay: '200ms', color: theme.swatches[3] },
+                        { h: 'h-3', delay: '350ms', color: theme.glowSecondary },
+                      ].map((bar, idx) => (
+                        <span
+                          key={idx}
+                          className={`eq-bar w-1 ${bar.h} rounded-full`}
+                          style={{
+                            animationDelay: bar.delay,
+                            backgroundColor: bar.color,
+                          }}
+                        />
+                      ))}
+                    </div>
+
+                    <div className="flex flex-col min-w-0">
+                      <span
+                        className="text-[12px] font-medium"
+                        style={{ color: theme.swatches[4] }}
+                      >
+                        Procedural Visualizer
+                      </span>
+                      <span
+                        className="font-mono-code text-[11px] opacity-70 hidden sm:inline"
+                        style={{ color: theme.swatches[4] }}
+                      >
+                        {theme.trackTitle} · {theme.trackArtist}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* 4. SPECIALIZATIONS — BENTO GRID */}
+          <section id="services" className="max-w-[1200px] mx-auto px-6 py-16 lg:py-24">
+            <div className="flex flex-col gap-3 mb-12 max-w-2xl">
+              <span
+                className={`font-mono-code text-[11px] font-medium uppercase tracking-wider ${neutral.accentText}`}
+              >
+                Specializations
+              </span>
+              <h2
+                className={`text-[28px] leading-[34px] md:text-[40px] md:leading-[48px] tracking-[-0.4px] md:tracking-[-0.8px] font-bold ${neutral.textHighlight}`}
+              >
+                What I Work With
+              </h2>
+              <p className={`text-[16px] leading-[26px] ${neutral.textSecondary}`}>
+                Engineering across application layers, infrastructure, and developer tooling.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+              {SPECIALIZATIONS.map((spec) => (
+                <article
+                  key={spec.index}
+                  className="glass-surface rounded-3xl p-6 flex flex-col justify-between gap-6 hover:-translate-y-1 transition-all duration-200"
+                >
+                  <div className="flex flex-col gap-4">
+                    <div className="flex items-center justify-between">
+                      <div
+                        className={`w-11 h-11 rounded-[20px] border flex items-center justify-center ${neutral.elevated}`}
+                      >
+                        {spec.icon}
+                      </div>
+                      <span className={`font-mono-code text-[11px] ${neutral.textMuted}`}>
+                        {spec.index}
+                      </span>
+                    </div>
+                    <h3 className={`text-[20px] leading-[28px] font-semibold ${neutral.textHighlight}`}>
+                      {spec.title}
+                    </h3>
+                    <p className={`text-[14px] leading-[22px] ${neutral.textSecondary}`}>
+                      {spec.desc}
+                    </p>
+                  </div>
+
+                  {/* Mini Visual + Stack */}
+                  <div className="flex flex-col gap-4">
+                    {spec.illustration === 'browser' && (
+                      <div
+                        className={`rounded-[16px] border p-3 flex flex-col gap-2 ${neutral.surfaceSecondary} ${neutral.borderSubtle}`}
+                        aria-hidden="true"
+                      >
+                        <div className="flex items-center gap-1.5">
+                          <span className="w-2 h-2 rounded-full bg-[#A1A1AA]/60" />
+                          <span className="w-2 h-2 rounded-full bg-[#71717A]/40" />
+                          <span className="w-16 h-1.5 rounded-full bg-[#3F3F46]/40 ml-2" />
+                        </div>
+                        <div className="grid grid-cols-3 gap-2 pt-1">
+                          <div className="h-8 rounded bg-[#3F3F46]/30" />
+                          <div className="col-span-2 h-8 rounded bg-[#A1A1AA]/15 border border-[#A1A1AA]/25" />
+                        </div>
+                      </div>
+                    )}
+
+                    {spec.illustration === 'nodes' && (
+                      <div
+                        className={`rounded-[16px] border p-3 flex items-center justify-between gap-2 ${neutral.surfaceSecondary} ${neutral.borderSubtle}`}
+                        aria-hidden="true"
+                      >
+                        <div className={`px-2 py-1 rounded font-mono-code text-[11px] ${neutral.elevated}`}>
+                          API
+                        </div>
+                        <div className="flex-1 h-px bg-[#71717A]/40" />
+                        <div className={`px-2 py-1 rounded font-mono-code text-[11px] ${neutral.elevated}`}>
+                          Redis
+                        </div>
+                        <div className="flex-1 h-px bg-[#71717A]/40" />
+                        <div className={`px-2 py-1 rounded font-mono-code text-[11px] ${neutral.elevated}`}>
+                          DB
+                        </div>
+                      </div>
+                    )}
+
+                    {spec.illustration === 'terminal' && (
+                      <div
+                        className={`rounded-[16px] border p-3 font-mono-code text-[11px] flex flex-col gap-1 ${neutral.surfaceSecondary} ${neutral.borderSubtle} ${neutral.textMuted}`}
+                        aria-hidden="true"
+                      >
+                        <div>
+                          <span className={neutral.textHighlight}>❯</span> systemctl status docker
+                        </div>
+                        <div className="text-[#34D399]">● active (running)</div>
+                      </div>
+                    )}
+
+                    <div className="flex flex-wrap gap-1.5">
+                      {spec.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className={`px-2.5 py-1 rounded-full font-mono-code text-[11px] ${neutral.elevated}`}
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          {/* 5. SELECTED WORK — PORTFOLIO */}
+          <section id="portfolio" className="max-w-[1200px] mx-auto px-6 py-16 lg:py-24">
+            <div className="flex flex-col gap-3 mb-12 max-w-2xl">
+              <span
+                className={`font-mono-code text-[11px] font-medium uppercase tracking-wider ${neutral.accentText}`}
+              >
+                Selected Work
+              </span>
+              <h2
+                className={`text-[28px] leading-[34px] md:text-[40px] md:leading-[48px] tracking-[-0.4px] md:tracking-[-0.8px] font-bold ${neutral.textHighlight}`}
+              >
+                Selected Engineering Projects
+              </h2>
+              <p className={`text-[16px] leading-[26px] ${neutral.textSecondary}`}>
+                Experiments, products, and systems built through practical engineering.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+              {PROJECTS.map((project) => (
+                <article
+                  key={project.id}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setSelectedProject(project)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setSelectedProject(project);
+                    }
+                  }}
+                  className="glass-surface rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:border-white/20 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4E4E7]"
+                >
+                  <div>
+                    <div className="aspect-video w-full overflow-hidden bg-[#121215] relative">
+                      <img
+                        src={project.banner}
+                        alt={project.name}
+                        className="w-full h-full object-cover"
+                        loading="lazy"
+                      />
+                      <div
+                        className={`absolute inset-0 bg-gradient-to-t ${
+                          isLight
+                            ? 'from-white/90 via-transparent to-transparent'
+                            : 'from-[#18181B]/90 via-transparent to-transparent'
+                        }`}
+                      />
+                      <div className="absolute top-3 left-3">
+                        <span
+                          className={`px-2.5 py-1 rounded-full glass-elevated font-mono-code text-[11px] ${neutral.textHighlight}`}
+                        >
+                          {project.category}
+                        </span>
+                      </div>
+                      <div className="absolute top-3 right-3">
+                        <span
+                          className={`px-2.5 py-1 rounded-full glass-elevated font-mono-code text-[11px] tabular-nums ${neutral.textSecondary}`}
+                        >
+                          {project.year}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="p-5 sm:p-6 flex flex-col gap-3">
+                      <div>
+                        <h3 className={`text-[19px] leading-[26px] font-semibold ${neutral.textHighlight}`}>
+                          {project.name}
+                        </h3>
+                        <p className={`text-[13px] leading-[20px] mt-1 line-clamp-2 ${neutral.textSecondary}`}>
+                          {project.tagline}
+                        </p>
+                      </div>
+
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {project.stack.slice(0, 3).map((tech) => (
+                          <span
+                            key={tech}
+                            className={`px-2.5 py-0.5 rounded-full font-mono-code text-[11px] ${neutral.elevated}`}
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                        {project.stack.length > 3 && (
+                          <span className={`px-2.5 py-0.5 rounded-full font-mono-code text-[11px] ${neutral.textMuted}`}>
+                            +{project.stack.length - 3}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  <footer className="px-5 sm:px-6 pb-5 pt-1 flex items-center justify-between gap-3">
+                    <span className={`font-mono-code text-[11px] truncate ${neutral.textMuted}`}>
+                      {project.metrics}
+                    </span>
+                    <span
+                      className={`inline-flex items-center gap-1.5 text-[12px] font-semibold shrink-0 ${neutral.textHighlight}`}
+                    >
+                      <span>View Details</span>
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </span>
+                  </footer>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          {/* 6. CAPABILITIES & BACKGROUND */}
+          <section className="max-w-[1200px] mx-auto px-6 py-16 lg:py-24">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+              {/* Left: Skills & Technical Expertise */}
+              <div className="lg:col-span-6 flex flex-col gap-6">
+                <div className="flex flex-col gap-2">
+                  <span
+                    className={`font-mono-code text-[11px] font-medium uppercase tracking-wider ${neutral.accentText}`}
+                  >
+                    Capabilities
+                  </span>
+                  <h2
+                    className={`text-[28px] leading-[34px] md:text-[34px] md:leading-[42px] tracking-[-0.4px] font-bold ${neutral.textHighlight}`}
+                  >
+                    Skills &amp; Technical Expertise
+                  </h2>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {CAPABILITY_GROUPS.map((group) => (
+                    <div key={group.title} className="glass-surface rounded-2xl p-5 flex flex-col gap-4">
+                      <h3 className={`text-[15px] font-bold ${neutral.textHighlight}`}>
+                        {group.title}
+                      </h3>
+                      <ul className="flex flex-col gap-2.5">
+                        {group.skills.map((skill) => {
+                          const isExploring = skill.level === 'Exploring';
+                          return (
+                            <li
+                              key={skill.name}
+                              className="flex items-center justify-between gap-2 text-[13px]"
+                            >
+                              <span className={neutral.textSecondary}>{skill.name}</span>
+                              <span
+                                className={`px-2.5 py-0.5 rounded-full font-mono-code text-[10px] font-medium shrink-0 border ${
+                                  isExploring
+                                    ? 'bg-[#93C5FD]/10 text-[#93C5FD] border-[#93C5FD]/30'
+                                    : neutral.elevated
+                                }`}
+                              >
+                                {skill.level}
+                              </span>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Right: Experience & R&D */}
+              <div className="lg:col-span-6 flex flex-col gap-6">
+                <div className="flex flex-col gap-2">
+                  <span
+                    className={`font-mono-code text-[11px] font-medium uppercase tracking-wider ${neutral.accentText}`}
+                  >
+                    Background
+                  </span>
+                  <h2
+                    className={`text-[28px] leading-[34px] md:text-[34px] md:leading-[42px] tracking-[-0.4px] font-bold ${neutral.textHighlight}`}
+                  >
+                    Experience &amp; R&amp;D
+                  </h2>
+                </div>
+
+                <div className="relative pl-6 flex flex-col gap-5">
+                  {/* Vertical Timeline Line */}
+                  <div
+                    className={`absolute left-[5px] top-3 bottom-3 w-px ${
+                      isLight ? 'bg-[#18181B]/15' : 'bg-white/15'
+                    }`}
+                    aria-hidden="true"
+                  />
+
+                  {EXPERIENCE_TIMELINE.map((item) => (
+                    <article
+                      key={item.role}
+                      className="relative glass-surface rounded-2xl p-5 sm:p-6 flex flex-col gap-3"
+                    >
+                      {/* Timeline Dot */}
+                      <span
+                        className={`absolute -left-[23px] top-6 w-2.5 h-2.5 rounded-full ring-4 ${
+                          isLight
+                            ? 'bg-[#18181B] ring-[#F5F5F7]'
+                            : 'bg-[#E4E4E7] ring-[#0B0B0D]'
+                        }`}
+                        aria-hidden="true"
+                      />
+
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className={`font-mono-code text-[11px] ${neutral.textMuted}`}>
+                          {item.period}
+                        </span>
+                        <span
+                          className={`px-2.5 py-0.5 rounded-full font-mono-code text-[10px] border ${neutral.elevated}`}
+                        >
+                          {item.badge}
+                        </span>
+                      </div>
+
+                      <div>
+                        <h3 className={`text-[17px] font-bold ${neutral.textHighlight}`}>
+                          {item.role}
+                        </h3>
+                        {item.org && (
+                          <p className={`text-[13px] font-medium mt-0.5 ${neutral.textSecondary}`}>
+                            {item.org}
+                          </p>
+                        )}
+                      </div>
+
+                      <p className={`text-[13px] leading-[21px] ${neutral.textSecondary}`}>
+                        {item.summary}
+                      </p>
+
+                      {item.bullets.length > 0 && (
+                        <ul className={`flex flex-col gap-1.5 text-[13px] ${neutral.textSecondary}`}>
+                          {item.bullets.map((b) => (
+                            <li key={b} className="flex items-start gap-2">
+                              <span
+                                className={`w-1.5 h-1.5 rounded-full mt-2 shrink-0 ${
+                                  isLight ? 'bg-[#18181B]' : 'bg-[#E4E4E7]'
+                                }`}
+                              />
+                              <span>{b}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* 7. CONTACT & FOOTER */}
+          <footer id="contact" className="max-w-[1200px] mx-auto px-6 pb-20 pt-8">
+            <div className="max-w-[780px] mx-auto glass-surface rounded-3xl p-8 sm:p-12 text-center flex flex-col items-center gap-5">
+              <span
+                className={`font-mono-code text-[11px] font-medium uppercase tracking-wider ${neutral.accentText}`}
+              >
+                Contact
+              </span>
+              <h2
+                className={`text-[28px] leading-[34px] md:text-[38px] md:leading-[44px] tracking-[-0.6px] font-bold ${neutral.textHighlight}`}
+              >
+                Let&apos;s Build Something Meaningful.
+              </h2>
+              <p className={`text-[14px] leading-[22px] max-w-lg ${neutral.textSecondary}`}>
+                I&apos;m interested in engineering challenges, backend systems, developer
+                infrastructure, and opportunities to build useful technology.
+              </p>
+
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className={`inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-[13px] font-semibold transition-colors duration-200 shadow-[0_0_20px_rgba(228,228,231,0.12)] ${neutral.primaryBtn}`}
+              >
+                <Mail className="w-4 h-4" aria-hidden="true" />
+                <span>Get in Touch</span>
+              </a>
+
+              <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+                {[
+                  {
+                    label: 'Email',
+                    href: `mailto:${PROFILE.email}`,
+                    icon: <Mail className="w-3.5 h-3.5" aria-hidden="true" />,
+                  },
+                  {
+                    label: 'GitHub',
+                    href: `https://${PROFILE.github}`,
+                    icon: <Code2 className="w-3.5 h-3.5" aria-hidden="true" />,
+                  },
+                  {
+                    label: 'LinkedIn',
+                    href: `https://${PROFILE.linkedin}`,
+                    icon: <Briefcase className="w-3.5 h-3.5" aria-hidden="true" />,
+                  },
+                  {
+                    label: 'Instagram',
+                    href: `https://${PROFILE.instagram}`,
+                    icon: <Camera className="w-3.5 h-3.5" aria-hidden="true" />,
+                  },
+                  {
+                    label: 'Hugging Face',
+                    href: `https://${PROFILE.huggingface}`,
+                    icon: <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />,
+                  },
+                ].map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target={link.label === 'Email' ? undefined : '_blank'}
+                    rel={link.label === 'Email' ? undefined : 'noopener noreferrer'}
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[12px] font-medium border transition-colors duration-200 ${neutral.elevated}`}
+                  >
+                    {link.icon}
+                    <span>{link.label}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </footer>
+        </main>
+      </div>
+
+      {/* Simple Project Detail Modal */}
+      {selectedProject && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="project-modal-title"
+          onClick={() => setSelectedProject(null)}
+        >
+          <div
+            className="glass-surface rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto hypr-scroll shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Banner */}
+            <div className="relative aspect-video w-full overflow-hidden bg-[#121215]">
+              <img
+                src={selectedProject.banner}
+                alt={selectedProject.name}
+                className="w-full h-full object-cover"
+              />
+              <div
+                className={`absolute inset-0 bg-gradient-to-t ${
+                  isLight
+                    ? 'from-white via-transparent to-transparent'
+                    : 'from-[#18181B] via-transparent to-transparent'
+                }`}
+              />
+              <button
+                type="button"
+                onClick={() => setSelectedProject(null)}
+                aria-label="Close project modal"
+                className={`absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center border transition-colors cursor-pointer ${neutral.elevated}`}
+              >
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
+              <div className="absolute top-4 left-4 flex items-center gap-2">
+                <span className={`px-3 py-1 rounded-full glass-elevated font-mono-code text-[11px] ${neutral.textHighlight}`}>
+                  {selectedProject.category}
+                </span>
+                <span
+                  className={`px-3 py-1 rounded-full glass-elevated font-mono-code text-[11px] ${
+                    STATUS_BADGE_COLORS[selectedProject.status] ?? neutral.textPrimary
+                  }`}
+                >
+                  {selectedProject.status} • {selectedProject.year}
+                </span>
+              </div>
+            </div>
+
+            {/* Modal Body */}
+            <div className="p-6 sm:p-8 flex flex-col gap-5">
+              <div>
+                {selectedProject.client && (
+                  <span className={`font-mono-code text-[11px] uppercase tracking-wider ${neutral.textMuted}`}>
+                    {selectedProject.client}
+                  </span>
+                )}
+                <h3
+                  id="project-modal-title"
+                  className={`text-[24px] leading-[32px] font-bold mt-1 ${neutral.textHighlight}`}
+                >
+                  {selectedProject.name}
+                </h3>
+                <p className={`text-[13px] font-mono-code mt-1 ${neutral.textMuted}`}>
+                  {selectedProject.tagline}
+                </p>
+              </div>
+
+              <p className={`text-[14px] leading-[22px] ${neutral.textSecondary}`}>
+                {selectedProject.summary}
+              </p>
+
+              <div className="flex flex-col gap-2">
+                <span className={`font-mono-code text-[11px] uppercase tracking-wider ${neutral.textMuted}`}>
+                  Key Features &amp; Architecture
+                </span>
+                <ul className={`flex flex-col gap-2 text-[13px] leading-[20px] ${neutral.textSecondary}`}>
+                  {selectedProject.highlights.map((hl) => (
+                    <li key={hl} className="flex items-start gap-2.5">
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full mt-2 shrink-0 ${
+                          isLight ? 'bg-[#18181B]' : 'bg-[#E4E4E7]'
+                        }`}
+                      />
+                      <span>{hl}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="flex flex-wrap gap-1.5">
+                {selectedProject.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className={`px-3 py-1 rounded-full font-mono-code text-[11px] border ${neutral.elevated}`}
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+
+              <div className={`pt-4 border-t flex flex-wrap items-center justify-between gap-3 ${neutral.borderSubtle}`}>
+                <span className={`font-mono-code text-[12px] ${neutral.textMuted}`}>
+                  {selectedProject.metrics}
+                </span>
+                <div className="flex items-center gap-2.5">
+                  <a
+                    href={selectedProject.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[12px] font-medium border transition-colors ${neutral.elevated}`}
+                  >
+                    <Code2 className="w-4 h-4" aria-hidden="true" />
+                    <span>GitHub</span>
+                  </a>
+                  {selectedProject.liveUrl && selectedProject.liveUrl !== '#' && (
+                    <a
+                      href={selectedProject.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[12px] font-semibold transition-colors ${neutral.primaryBtn}`}
+                    >
+                      <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                      <span>Live Demo</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Profile Photo / Banner Preview Modal */}
+      {previewMedia && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="media-modal-title"
+          onClick={() => setPreviewMedia(null)}
+        >
+          <div
+            className="glass-surface rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="relative bg-[#121215]">
+              <img
+                src={previewMedia.src}
+                alt={previewMedia.alt}
+                className="w-full max-h-[65vh] object-cover"
+              />
+              <button
+                type="button"
+                onClick={() => setPreviewMedia(null)}
+                aria-label="Close image preview"
+                className={`absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center border transition-colors cursor-pointer ${neutral.elevated}`}
+              >
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+            <div className="px-6 py-4 flex items-center justify-between gap-3">
+              <div>
+                <h3 id="media-modal-title" className={`text-[16px] font-semibold ${neutral.textHighlight}`}>
+                  {previewMedia.title}
+                </h3>
+                {previewMedia.subtitle && (
+                  <p className={`text-[12px] font-mono-code mt-0.5 ${neutral.textMuted}`}>
+                    {previewMedia.subtitle}
+                  </p>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => setPreviewMedia(null)}
+                className={`px-4 py-1.5 rounded-full text-[12px] font-medium border cursor-pointer ${neutral.elevated}`}
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};

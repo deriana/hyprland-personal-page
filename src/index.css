@@ -143,8 +143,74 @@ body {
   animation-iteration-count: infinite;
 }
 
+@keyframes eqBar {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eqBar 1.1s ease-in-out infinite;
+}
+
+.eq-paused .eq-bar {
+  animation-play-state: paused;
+  transform: scaleY(0.35);
+}
+
+@keyframes cursorBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.terminal-cursor {
+  animation: cursorBlink 1.1s steps(1) infinite;
+}
+
+.glass-surface {
+  background: rgba(24, 24, 27, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-pill {
+  background: rgba(24, 24, 27, 0.84);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-elevated {
+  background: rgba(39, 39, 42, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.landing-light .glass-surface {
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(24, 24, 27, 0.08);
+}
+
+.landing-light .glass-pill {
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(24, 24, 27, 0.1);
+}
+
+.landing-light .glass-elevated {
+  background: rgba(244, 244, 245, 0.9);
+  border: 1px solid rgba(24, 24, 27, 0.1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cava-bar,
+  .eq-bar,
+  .terminal-cursor,
   .animate-float-slow,
   .hypr-window-enter {
     animation: none !important;

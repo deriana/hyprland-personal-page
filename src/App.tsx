@@ -50,6 +50,15 @@ const ResumeApp = lazy(() =>
 const ContactApp = lazy(() =>
   import('./components/apps/PortfolioApps').then((m) => ({ default: m.ContactApp }))
 );
+const SimplePortfolioView = lazy(() =>
+  import('./components/SimplePortfolioView').then((m) => ({ default: m.SimplePortfolioView }))
+);
+const WelcomeGuideModal = lazy(() =>
+  import('./components/WelcomeGuideModal').then((m) => ({ default: m.WelcomeGuideModal }))
+);
+const OsBootScreen = lazy(() =>
+  import('./components/OsBootScreen').then((m) => ({ default: m.OsBootScreen }))
+);
 
 const APP_META: Record<
   AppId,
@@ -73,7 +82,13 @@ const STORAGE_KEYS = {
   track: 'hypr_music_track',
   workspace: 'hypr_workspace',
   windows: 'hypr_windows',
+  welcomeSeen: 'hypr_welcome_seen',
 } as const;
+
+function getModeFromPath(): 'desktop' | 'simple' {
+  if (typeof window === 'undefined') return 'simple';
+  return window.location.pathname.toLowerCase().startsWith('/hyprland') ? 'desktop' : 'simple';
+}
 
 function readStorage<T>(key: string, fallback: T): T {
   try {
@@ -139,6 +154,15 @@ export function App() {
   );
   const [mobileActiveApp, setMobileActiveApp] = useState<AppId | null>(null);
   const [contextMenuPos, setContextMenuPos] = useState<{ x: number; y: number } | null>(null);
+  const [viewMode, setViewMode] = useState<'desktop' | 'simple'>(() => getModeFromPath());
+  const [isBootingOs, setIsBootingOs] = useState(false);
+  const [showWelcome, setShowWelcome] = useState<boolean>(() => {
+    try {
+      return !localStorage.getItem(STORAGE_KEYS.welcomeSeen);
+    } catch {
+      return false;
+    }
+  });
 
   useEffect(() => {
     const onResize = () => setIsMobile(window.innerWidth < 768);
@@ -414,10 +438,50 @@ export function App() {
     }
   }, [customWallpaperUrl, theme, handleSelectTheme]);
 
+  useEffect(() => {
+    const onPopState = () => {
+      setIsBootingOs(false);
+      setViewMode(getModeFromPath());
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const handleEnterOs = useCallback(() => {
+    if (window.location.pathname !== '/hyprland') {
+      window.history.pushState({}, '', '/hyprland');
+    }
+    setIsBootingOs(true);
+    setViewMode('desktop');
+  }, []);
+
+  const handleSwitchSimpleMode = useCallback(() => {
+    if (window.location.pathname !== '/') {
+      window.history.pushState({}, '', '/');
+    }
+    setIsBootingOs(false);
+    setViewMode('simple');
+  }, []);
+
+  const handleDismissWelcome = useCallback(() => {
+    setShowWelcome(false);
+    try {
+      localStorage.setItem(STORAGE_KEYS.welcomeSeen, '1');
+    } catch {
+      // ignore
+    }
+  }, []);
+
   const handleResetSession = useCallback(() => {
     try {
       Object.values(STORAGE_KEYS).forEach((k) => localStorage.removeItem(k));
       localStorage.removeItem('hypr_session_start');
+      if (window.location.pathname !== '/') {
+        window.history.pushState({}, '', '/');
+      }
+      setIsBootingOs(false);
+      setViewMode('simple');
+      setShowWelcome(true);
       localStorage.removeItem('hypr_custom_uptime');
     } catch {
       // ignore
@@ -519,11 +583,6 @@ export function App() {
     );
   };
 
-  const handleScreenshot = () => {
-    setFlashMsg('Hyprshot: Screenshot saved to ~/Pictures/hyprshot.png');
-    setTimeout(() => setFlashMsg(null), 2400);
-  };
-
   const visibleWindows = windows.filter((w) => w.workspace === activeWorkspace);
   const highestZ = visibleWindows.reduce((m, w) => Math.max(m, w.zIndex), 0);
   const hasMaximizedWindow = visibleWindows.some((w) => w.isMaximized && !w.isMinimized);
@@ -565,12 +624,23 @@ export function App() {
 
   return (
     <div
-      onContextMenu={isMobile ? undefined : handleDesktopContextMenu}
+      onContextMenu={isMobile || viewMode === 'simple' ? undefined : handleDesktopContextMenu}
       className="relative w-screen h-screen overflow-hidden"
     >
       <WallpaperBackdrop theme={theme} wallpaperUrl={customWallpaperUrl} />
 
-      {isMobile ? (
+      {viewMode === 'simple' ? (
+        <Suspense fallback={null}>
+          <SimplePortfolioView
+            theme={theme}
+            wallpaperUrl={customWallpaperUrl}
+            colorMode={colorMode}
+            isMobile={isMobile}
+            onToggleColorMode={() => setColorMode((m) => (m === 'dark' ? 'light' : 'dark'))}
+            onSwitchToDesktop={handleEnterOs}
+          />
+        </Suspense>
+      ) : isMobile ? (
         <Suspense fallback={null}>
           <MobileShell
             theme={theme}
@@ -589,6 +659,7 @@ export function App() {
             onSelectTrack={handleSelectTrack}
             onOpenWallpaperModal={() => setWallpaperModalOpen(true)}
             onOpenLauncher={() => setLauncherOpen(true)}
+            onSwitchSimpleMode={handleSwitchSimpleMode}
             onResetSession={handleResetSession}
             activeApp={mobileActiveApp}
             onOpenApp={(appId) => setMobileActiveApp(appId)}
@@ -614,7 +685,7 @@ export function App() {
             showWidgets={showWidgets}
             onToggleWidgets={() => setShowWidgets((s) => !s)}
             onOpenWallpaperModal={() => setWallpaperModalOpen(true)}
-            onScreenshot={handleScreenshot}
+            onSwitchSimpleMode={handleSwitchSimpleMode}
             onResetSession={handleResetSession}
           />
 
@@ -808,6 +879,31 @@ export function App() {
       )}
 
       <Suspense fallback={null}>
+        {isBootingOs && (
+          <OsBootScreen
+            theme={theme}
+            isMobile={isMobile}
+            onComplete={() => setIsBootingOs(false)}
+          />
+        )}
+      </Suspense>
+
+      <Suspense fallback={null}>
+        {showWelcome && viewMode === 'desktop' && !isBootingOs && (
+          <WelcomeGuideModal
+            isOpen={showWelcome}
+            theme={theme}
+            onDismiss={handleDismissWelcome}
+            onOpenApp={(appId) => {
+              if (isMobile) setMobileActiveApp(appId);
+              else openApp(appId);
+            }}
+            onSwitchSimpleMode={handleSwitchSimpleMode}
+          />
+        )}
+      </Suspense>
+
+      <Suspense fallback={null}>
         {launcherOpen && (
           <AppLauncher
             isOpen={launcherOpen}
@@ -832,7 +928,6 @@ export function App() {
             onOpenMusicModal={() => setMusicModalOpen(true)}
             onToggleWidgets={() => setShowWidgets((s) => !s)}
             onNextTheme={handleNextTheme}
-            onScreenshot={handleScreenshot}
             onResetSession={handleResetSession}
           />
         )}

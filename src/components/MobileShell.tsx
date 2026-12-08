@@ -9,6 +9,7 @@ import {
   FolderOpen,
   Image as ImageIcon,
   Images,
+  LayoutList,
   Loader2,
   Mail,
   MapPin,
@@ -57,6 +58,7 @@ interface MobileShellProps {
   onSelectTrack: (track: MusicTrack) => void;
   onOpenWallpaperModal: () => void;
   onOpenLauncher: () => void;
+  onSwitchSimpleMode: () => void;
   onResetSession: () => void;
   activeApp: AppId | null;
   onOpenApp: (appId: AppId) => void;
@@ -114,6 +116,7 @@ export const MobileShell: React.FC<MobileShellProps> = ({
   onSelectTrack,
   onOpenWallpaperModal,
   onOpenLauncher,
+  onSwitchSimpleMode,
   onResetSession,
   activeApp,
   onOpenApp,
@@ -536,6 +539,15 @@ export const MobileShell: React.FC<MobileShellProps> = ({
             </div>
           </div>
           <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              onClick={onSwitchSimpleMode}
+              className="px-2.5 py-1 rounded-full text-[10px] font-extrabold inline-flex items-center gap-1"
+              style={{ backgroundColor: 'var(--card-muted)' }}
+              title="Simple Portfolio Mode"
+            >
+              <LayoutList className="w-3 h-3" style={{ color: theme.swatches[3] }} />
+              Simple
+            </button>
             <button
               onClick={onSyncWallpaperPalette}
               className="px-2.5 py-1 rounded-full text-[10px] font-extrabold"

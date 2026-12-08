@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import {
   Briefcase,
-  Camera,
   Eye,
   EyeOff,
   FolderOpen,
@@ -25,7 +24,6 @@ interface ContextMenuProps {
   onOpenMusicModal: () => void;
   onToggleWidgets: () => void;
   onNextTheme: () => void;
-  onScreenshot: () => void;
   onResetSession: () => void;
 }
 
@@ -42,7 +40,6 @@ export const ContextMenu: React.FC<ContextMenuProps> = ({
   onOpenMusicModal,
   onToggleWidgets,
   onNextTheme,
-  onScreenshot,
   onResetSession,
 }) => {
   const menuRef = useRef<HTMLDivElement | null>(null);
@@ -172,13 +169,6 @@ export const ContextMenu: React.FC<ContextMenuProps> = ({
             <Eye className="w-3.5 h-3.5" style={{ color: theme.swatches[3] }} />
           )}
           {showWidgets ? 'Hide Widgets' : 'Show Widgets'}
-        </span>
-      </button>
-
-      <button onClick={() => runAction(onScreenshot)} className={itemClass}>
-        <span className="flex items-center gap-2">
-          <Camera className="w-3.5 h-3.5" style={{ color: theme.swatches[3] }} />
-          Hyprshot Capture
         </span>
       </button>
 
