@@ -94,7 +94,8 @@ const STORAGE_KEYS = {
 
 function getModeFromPath(): 'desktop' | 'simple' {
   if (typeof window === 'undefined') return 'simple';
-  return window.location.pathname.toLowerCase().startsWith('/hyprland') ? 'desktop' : 'simple';
+  const path = window.location.pathname.toLowerCase();
+  return path.startsWith('/workspace') || path.startsWith('/hyprland') ? 'desktop' : 'simple';
 }
 
 export function App() {
@@ -444,8 +445,8 @@ export function App() {
   const handleEnterOs = useCallback(() => {
     setExitAnim(null);
     setFocusHyprlandOnExit(false);
-    if (window.location.pathname !== '/hyprland') {
-      window.history.pushState({}, '', '/hyprland');
+    if (window.location.pathname !== '/workspace') {
+      window.history.pushState({}, '', '/workspace');
     }
     setViewMode('desktop');
   }, []);
