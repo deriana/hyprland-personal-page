@@ -39,7 +39,7 @@ export const PROFILE = {
   timezone: 'WIB (UTC+7)',
   email: 'deryana.maruf@gmail.com',
   github: 'github.com/deriana',
-  instagram: 'instagram.com/deryana.dev',
+  instagram: 'instagram.com/hi_deri_',
   linkedin: 'linkedin.com/in/deryana-ma-ruf-00b926292',
   huggingface: 'huggingface.co/deryana',
   uptime: '5h 7m',

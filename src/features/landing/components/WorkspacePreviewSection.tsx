@@ -670,7 +670,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                         },
                         {
                           name: 'Instagram',
-                          handle: '@deryana.dev',
+                          handle: '@hi_deri_',
                           icon: (
                             <svg viewBox="0 0 24 24" className="w-2.5 h-2.5 stroke-current fill-none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />

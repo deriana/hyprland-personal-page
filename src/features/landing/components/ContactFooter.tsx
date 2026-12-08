@@ -42,7 +42,7 @@ const SOCIAL_LINKS = [
   },
   {
     label: 'Instagram',
-    handle: '@deryana.dev',
+    handle: '@hi_deri_',
     href: `https://${PROFILE.instagram}`,
     icon: (
       <svg
