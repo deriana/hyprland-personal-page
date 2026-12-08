@@ -340,7 +340,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
 
           <CapabilitiesSection isLight={isLight} neutral={neutral} />
 
-          <ContactFooter neutral={neutral} />
+          <ContactFooter isLight={isLight} neutral={neutral} />
         </main>
       </div>
 
