@@ -16,13 +16,18 @@ import {
   Globe,
   Heart,
   Image as ImageIcon,
+  Images,
   Info,
   LayoutGrid,
+  LayoutList,
   Mail,
   MapPin,
   Menu,
+  Moon,
+  Music,
   Music2,
   Palette,
+  Play,
   Power,
   RefreshCw,
   RotateCcw,
@@ -863,8 +868,8 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                 />
               </div>
 
-              {/* Miniature Desktop Shell */}
-              <div className="relative z-10 p-3 sm:p-4 flex flex-col justify-between gap-3 min-h-[540px] lg:min-h-[580px]">
+              {/* Miniature Desktop Shell (Desktop / Tablet) */}
+              <div className="hidden md:flex relative z-10 p-3 sm:p-4 flex-col justify-between gap-3 min-h-[540px] lg:min-h-[580px]">
                 {/* Mini TopBar */}
                 <div className="relative flex items-center justify-between gap-2 text-[10px] font-semibold">
                   {/* Left: Apps + Music */}
@@ -1519,6 +1524,327 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                       </span>
                     </span>
                     <span className="sm:hidden text-[10px] opacity-85">Tap to Enter Hyprland OS</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Miniature Mobile Shell (1:1 match with MobileShell on Mobile) */}
+              <div className="md:hidden relative z-10 px-3 pt-2.5 pb-3 flex flex-col gap-2.5">
+                {/* Mobile Status Bar + Dynamic Island */}
+                <div
+                  className="grid grid-cols-[1fr_auto_1fr] items-center gap-1.5 text-[11px] font-bold text-white"
+                  style={{ textShadow: '0 1px 6px rgba(0,0,0,0.75)' }}
+                >
+                  <span className="font-mono-code font-extrabold justify-self-start tabular-nums">
+                    {clockText}
+                  </span>
+                  <div
+                    className="px-2.5 py-1 rounded-full flex items-center gap-1.5 backdrop-blur-md border max-w-[140px]"
+                    style={{
+                      backgroundColor: 'rgba(12, 12, 16, 0.78)',
+                      borderColor: 'rgba(255, 255, 255, 0.12)',
+                    }}
+                  >
+                    <span
+                      className="w-2.5 h-2.5 rounded-full shrink-0"
+                      style={{ backgroundColor: theme.swatches[3] }}
+                    />
+                    <span className="text-[10px] font-semibold truncate text-white">
+                      {theme.trackTitle}
+                    </span>
+                    <span className="flex items-end gap-[1.5px] h-2 shrink-0">
+                      <span className="w-[1.5px] h-1.5 rounded-full opacity-75" style={{ backgroundColor: theme.swatches[3] }} />
+                      <span className="w-[1.5px] h-2 rounded-full" style={{ backgroundColor: theme.swatches[3] }} />
+                      <span className="w-[1.5px] h-1 rounded-full opacity-75" style={{ backgroundColor: theme.swatches[3] }} />
+                    </span>
+                  </div>
+                  <div className="justify-self-end flex items-center gap-1">
+                    <ImageIcon className="w-3.5 h-3.5 opacity-90" />
+                    {isLight ? (
+                      <Moon className="w-3.5 h-3.5 opacity-90" />
+                    ) : (
+                      <Sun className="w-3.5 h-3.5 opacity-90" />
+                    )}
+                    <Search className="w-3.5 h-3.5 opacity-90" />
+                    <Power className="w-3.5 h-3.5 text-rose-400" />
+                  </div>
+                </div>
+
+                {/* Mobile Hero Clock */}
+                <div className="text-center py-1 select-none">
+                  <div
+                    className="text-3xl font-black tracking-tight tabular-nums leading-none"
+                    style={{
+                      color: theme.swatches[4],
+                      textShadow: `0 4px 20px ${theme.swatches[0]}`,
+                    }}
+                  >
+                    {clockText}
+                  </div>
+                  <div
+                    className="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[9px] font-bold backdrop-blur-md"
+                    style={{
+                      backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 65%, transparent)`,
+                      color: theme.swatches[4],
+                    }}
+                  >
+                    Tue, Dec 8
+                  </div>
+                </div>
+
+                {/* Mobile Profile Card */}
+                <div
+                  className="rounded-2xl overflow-hidden border backdrop-blur-xl"
+                  style={{
+                    backgroundColor: hypr.cardBg,
+                    borderColor: isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.12)',
+                    color: hypr.text,
+                  }}
+                >
+                  <div className="h-24 relative overflow-hidden">
+                    <img
+                      src={profileBannerImg}
+                      alt="Profile banner"
+                      className="w-full h-full object-cover object-center"
+                    />
+                    <div
+                      className="absolute inset-0"
+                      style={{
+                        background: `linear-gradient(to top, ${theme.swatches[0]}cc 0%, transparent 65%)`,
+                      }}
+                    />
+                  </div>
+                  <div className="px-3 pb-2.5 -mt-6 relative flex items-end justify-between gap-2">
+                    <div className="flex items-end gap-2 min-w-0">
+                      <div className="relative shrink-0">
+                        <img
+                          src={avatarImg}
+                          alt={PROFILE.fullName}
+                          className="w-11 h-11 rounded-xl border-2 object-cover shadow-md"
+                          style={{ borderColor: theme.swatches[3] }}
+                        />
+                        <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-black" />
+                      </div>
+                      <div className="min-w-0 pb-0.5">
+                        <p className="text-[11px] font-extrabold truncate leading-tight">
+                          {PROFILE.fullName}
+                        </p>
+                        <p className="text-[9px] opacity-75 truncate">
+                          Backend Developer &amp; DevOps Engineer
+                        </p>
+                      </div>
+                    </div>
+                    <span
+                      className="text-[9px] font-bold px-2 py-0.5 rounded-full shrink-0"
+                      style={{ backgroundColor: theme.swatches[3], color: theme.swatches[0] }}
+                    >
+                      About →
+                    </span>
+                  </div>
+                </div>
+
+                {/* Mobile 2-Col Widgets: Music + Weather */}
+                <div className="grid grid-cols-2 gap-2">
+                  <div
+                    className="rounded-2xl p-2.5 flex flex-col justify-between gap-2 border relative overflow-hidden text-white"
+                    style={{
+                      backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 82%, transparent)`,
+                      borderColor: isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.12)',
+                    }}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="flex items-center gap-1 text-[9px] font-extrabold uppercase tracking-wider text-white/85">
+                        <Music className="w-2.5 h-2.5" style={{ color: theme.swatches[3] }} />
+                        Music
+                      </span>
+                      <span
+                        className="w-5 h-5 rounded-full flex items-center justify-center"
+                        style={{ backgroundColor: theme.swatches[3], color: theme.swatches[0] }}
+                      >
+                        <Play className="w-2.5 h-2.5" />
+                      </span>
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-extrabold truncate">{theme.trackTitle}</p>
+                      <p className="text-[9px] text-white/75 truncate">{theme.trackArtist}</p>
+                    </div>
+                  </div>
+
+                  <div
+                    className="rounded-2xl p-2.5 flex flex-col justify-between gap-1.5 border backdrop-blur-xl"
+                    style={{
+                      backgroundColor: hypr.cardBg,
+                      borderColor: isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.12)',
+                      color: hypr.text,
+                    }}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-[9px] font-extrabold uppercase tracking-wider opacity-65">
+                        Cloudy
+                      </span>
+                      <CloudSun className="w-3.5 h-3.5 opacity-80" />
+                    </div>
+                    <div>
+                      <p className="text-base font-black leading-none">23°C</p>
+                      <p className="text-[9px] opacity-70 flex items-center gap-1 mt-1">
+                        <MapPin className="w-2.5 h-2.5" /> Bandung
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Mobile Social Links Row */}
+                <div
+                  className="rounded-2xl p-2 grid grid-cols-4 gap-1.5 border backdrop-blur-xl"
+                  style={{
+                    backgroundColor: hypr.cardBg,
+                    borderColor: isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.12)',
+                    color: hypr.text,
+                  }}
+                >
+                  {[
+                    <svg key="gh" viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current" aria-hidden="true">
+                      <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                    </svg>,
+                    <svg key="ig" viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-none stroke-current" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                    </svg>,
+                    <svg key="li" viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current" aria-hidden="true">
+                      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                    </svg>,
+                    <svg key="hf" viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-none stroke-current" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" />
+                      <circle cx="9" cy="10" r="1" className="fill-current" />
+                      <circle cx="15" cy="10" r="1" className="fill-current" />
+                      <path d="M8.5 14.2c1 1.3 2.2 1.8 3.5 1.8s2.5-.5 3.5-1.8" />
+                    </svg>,
+                  ].map((icon, idx) => (
+                    <span
+                      key={idx}
+                      className="py-1.5 rounded-lg flex items-center justify-center"
+                      style={{ backgroundColor: hypr.mutedBg }}
+                    >
+                      {icon}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Mobile App Icon Grid */}
+                <div className="grid grid-cols-4 gap-2 pt-0.5">
+                  {[
+                    { label: 'Resume', icon: FileText, accent: false },
+                    { label: 'Contact', icon: Mail, accent: false },
+                    { label: 'Wallpaper', icon: ImageIcon, accent: false },
+                    { label: 'Music', icon: Music, accent: true },
+                  ].map((app) => (
+                    <div key={app.label} className="flex flex-col items-center gap-1">
+                      <div
+                        className="w-10 h-10 rounded-xl flex items-center justify-center shadow-md backdrop-blur-md"
+                        style={{
+                          backgroundColor: app.accent ? theme.swatches[3] : hypr.cardBg,
+                          color: app.accent ? theme.swatches[0] : hypr.text,
+                        }}
+                      >
+                        <app.icon className="w-4 h-4" />
+                      </div>
+                      <span
+                        className="text-[9px] font-bold px-1.5 py-0.5 rounded-full"
+                        style={{
+                          backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 55%, transparent)`,
+                          color: theme.swatches[4],
+                        }}
+                      >
+                        {app.label}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Mobile Compact Palette Row */}
+                <div
+                  className="rounded-2xl p-2 flex items-center justify-between gap-1.5 border backdrop-blur-xl"
+                  style={{
+                    backgroundColor: hypr.cardBg,
+                    borderColor: isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.12)',
+                    color: hypr.text,
+                  }}
+                >
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <Palette className="w-3.5 h-3.5 shrink-0" style={{ color: hypr.iconAccent }} />
+                    <div className="flex gap-1">
+                      {theme.swatches.map((hex) => (
+                        <span
+                          key={hex}
+                          className="w-3 h-3 rounded-full"
+                          style={{ backgroundColor: hex }}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1 shrink-0">
+                    <span
+                      className="px-1.5 py-0.5 rounded-full text-[8px] font-extrabold inline-flex items-center gap-0.5"
+                      style={{ backgroundColor: hypr.mutedBg }}
+                    >
+                      <LayoutList className="w-2.5 h-2.5" style={{ color: hypr.iconAccent }} />
+                      Simple
+                    </span>
+                    <span
+                      className="px-1.5 py-0.5 rounded-full text-[8px] font-extrabold"
+                      style={{ backgroundColor: theme.swatches[3], color: theme.swatches[0] }}
+                    >
+                      Sync
+                    </span>
+                    <span
+                      className="p-1 rounded-full"
+                      style={{ backgroundColor: hypr.mutedBg }}
+                    >
+                      <Shuffle className="w-2.5 h-2.5" />
+                    </span>
+                    <span
+                      className="p-1 rounded-full text-rose-400"
+                      style={{ backgroundColor: hypr.mutedBg }}
+                    >
+                      <RotateCcw className="w-2.5 h-2.5" />
+                    </span>
+                  </div>
+                </div>
+
+                {/* Mobile Smartphone Floating Bottom Dock */}
+                <div className="pt-1">
+                  <div
+                    className="mx-auto max-w-[290px] rounded-2xl px-2.5 py-2 grid grid-cols-4 gap-1.5 backdrop-blur-xl border shadow-xl"
+                    style={{
+                      backgroundColor: hypr.barBg,
+                      borderColor: isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.12)',
+                    }}
+                  >
+                    {[
+                      { label: 'About', icon: User, accent: true },
+                      { label: 'Projects', icon: Images, accent: false },
+                      { label: 'Files', icon: FolderOpen, accent: false },
+                      { label: 'Terminal', icon: Terminal, accent: false },
+                    ].map((app) => (
+                      <div key={app.label} className="flex flex-col items-center gap-0.5">
+                        <div
+                          className="w-9 h-9 rounded-xl flex items-center justify-center shadow-sm"
+                          style={{
+                            backgroundColor: app.accent ? theme.swatches[3] : hypr.cardBg,
+                            color: app.accent ? theme.swatches[0] : hypr.text,
+                          }}
+                        >
+                          <app.icon className="w-4 h-4" />
+                        </div>
+                        <span
+                          className="text-[8px] font-bold leading-none"
+                          style={{ color: hypr.text }}
+                        >
+                          {app.label}
+                        </span>
+                      </div>
+                    ))}
                   </div>
                 </div>
               </div>

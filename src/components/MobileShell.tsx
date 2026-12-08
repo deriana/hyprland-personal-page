@@ -18,6 +18,7 @@ import {
   Palette,
   Pause,
   Play,
+  Power,
   RotateCcw,
   Search,
   Shuffle,
@@ -264,6 +265,14 @@ export const MobileShell: React.FC<MobileShellProps> = ({
             title="Search"
           >
             <Search className="w-[18px] h-[18px]" />
+          </button>
+          <button
+            onClick={onSwitchSimpleMode}
+            className="p-2 rounded-full hover:bg-black/10 transition text-rose-400 hover:text-rose-300"
+            title="Exit Hyprland OS"
+            aria-label="Exit Hyprland OS"
+          >
+            <Power className="w-[18px] h-[18px]" />
           </button>
         </div>
       </header>
