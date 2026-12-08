@@ -277,6 +277,29 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: '#',
     banner: '/portfolio_photos/gov-hris.svg',
   },
+  {
+    id: 'national-simpeg',
+    name: 'National Government SIMPEG & HRIS',
+    tagline: 'Sistem Pengelolaan Pegawai, Absensi & Unit Kerja Nasional (Confidential)',
+    category: 'GovTech & HRIS',
+    client: 'National Government Agency (Confidential)',
+    year: '2026',
+    status: 'Production',
+    stack: ['PHP / Laravel', 'PostgreSQL', 'Redis', 'REST API', 'Docker'],
+    summary:
+      'Sistem Informasi Kepegawaian (SIMPEG) internal untuk instansi pemerintah yang beroperasi di seluruh titik kantor regional dan unit kerja se-Indonesia, mencakup riwayat kepegawaian, dashboard monitoring, absensi multi-lokasi, kenaikan gaji berkala, mutasi jabatan, dan manajemen unit kerja.',
+    highlights: [
+      'Dashboard Monitoring & Riwayat Kepegawaian Terpusat (History & Audit Trail)',
+      'Manajemen Absensi Multi-Titik Kerja Seluruh Indonesia dengan Validasi Wilayah',
+      'Otomasi Kenaikan Gaji Berkala (KGB) & Workflow Kenaikan Pangkat/Jabatan',
+      'Manajemen Struktur Organisasi, Unit Kerja & Penempatan Posko Regional',
+      'Kontrol Akses Berbasis Role (RBAC) Aman untuk Admin Pusat & Operator Daerah',
+    ],
+    metrics: 'Seluruh Indonesia • Multi-Unit Kerja',
+    repoUrl: 'https://github.com/deriana',
+    liveUrl: '#',
+    banner: '/portfolio_photos/simpeg-nasional.svg',
+  },
 ];
 
 export const EXPERIENCES: ExperienceItem[] = [
