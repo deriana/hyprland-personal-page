@@ -265,6 +265,21 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
       : 'text-[#A1A1AA] hover:text-[#FAFAFA]',
   };
 
+  // Hyprland OS section tokens (follows both active theme & light/dark mode)
+  const hypr = {
+    cardBg: isLight
+      ? 'rgba(252, 252, 253, 0.88)'
+      : `color-mix(in srgb, ${theme.swatches[0]} 86%, transparent)`,
+    barBg: isLight
+      ? 'rgba(252, 252, 253, 0.86)'
+      : `color-mix(in srgb, ${theme.swatches[0]} 82%, transparent)`,
+    text: isLight ? theme.swatches[0] : theme.swatches[4],
+    mutedBg: isLight ? 'rgba(0, 0, 0, 0.06)' : 'rgba(255, 255, 255, 0.06)',
+    mutedBgStrong: isLight ? 'rgba(0, 0, 0, 0.09)' : 'rgba(255, 255, 255, 0.08)',
+    frameBg: isLight ? '#F6F7F9' : theme.swatches[0],
+    tooltipBg: isLight ? '#FFFFFF' : theme.swatches[0],
+  };
+
   // Close modals on Escape key
   useEffect(() => {
     if (!selectedProject && !previewMedia) return;
@@ -802,7 +817,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
               aria-label="Open interactive Hyprland OS fullscreen"
               className="group relative rounded-3xl overflow-hidden border shadow-[0_24px_64px_rgba(0,0,0,0.55)] cursor-pointer select-none transition-transform duration-300 hover:scale-[1.006] focus-visible:outline-none focus-visible:ring-2"
               style={{
-                backgroundColor: theme.swatches[0],
+                backgroundColor: hypr.frameBg,
                 borderColor: `color-mix(in srgb, ${theme.swatches[3]} 32%, transparent)`,
               }}
             >
@@ -836,8 +851,8 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                       title="Open App Launcher (Ctrl+K)"
                       className="group/tip relative p-0.5 rounded-full flex items-center backdrop-blur-md"
                       style={{
-                        backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 82%, transparent)`,
-                        color: theme.swatches[4],
+                        backgroundColor: hypr.barBg,
+                        color: hypr.text,
                       }}
                     >
                       <span
@@ -853,8 +868,8 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                       <span
                         className="pointer-events-none opacity-0 group-hover/tip:opacity-100 transition-opacity duration-150 absolute left-0 top-full mt-1.5 px-2 py-0.5 rounded-md text-[9px] whitespace-nowrap z-30 border shadow-md"
                         style={{
-                          backgroundColor: theme.swatches[0],
-                          color: theme.swatches[4],
+                          backgroundColor: hypr.tooltipBg,
+                          color: hypr.text,
                           borderColor: `color-mix(in srgb, ${theme.swatches[3]} 35%, transparent)`,
                         }}
                       >
@@ -865,8 +880,8 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                       title={`Now Playing: ${theme.trackTitle} — ${theme.trackArtist}`}
                       className="group/tip relative hidden sm:flex px-2.5 py-1 rounded-full items-center gap-1.5 backdrop-blur-md max-w-[170px]"
                       style={{
-                        backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 82%, transparent)`,
-                        color: theme.swatches[4],
+                        backgroundColor: hypr.barBg,
+                        color: hypr.text,
                       }}
                     >
                       <Music2 className="w-3 h-3 shrink-0" style={{ color: theme.swatches[3] }} />
@@ -875,8 +890,8 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                       <span
                         className="pointer-events-none opacity-0 group-hover/tip:opacity-100 transition-opacity duration-150 absolute left-1/2 -translate-x-1/2 top-full mt-1.5 px-2 py-0.5 rounded-md text-[9px] whitespace-nowrap z-30 border shadow-md"
                         style={{
-                          backgroundColor: theme.swatches[0],
-                          color: theme.swatches[4],
+                          backgroundColor: hypr.tooltipBg,
+                          color: hypr.text,
                           borderColor: `color-mix(in srgb, ${theme.swatches[3]} 35%, transparent)`,
                         }}
                       >
@@ -890,8 +905,8 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                     title="System Clock & Calendar"
                     className="group/tip relative md:absolute md:left-1/2 md:-translate-x-1/2 px-3 py-1 rounded-full flex items-center gap-1.5 backdrop-blur-md tabular-nums"
                     style={{
-                      backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 84%, transparent)`,
-                      color: theme.swatches[4],
+                      backgroundColor: hypr.barBg,
+                      color: hypr.text,
                     }}
                   >
                     <span className="font-bold">{clockText}</span>
@@ -913,8 +928,8 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                   <div
                     className="px-2 py-1 rounded-full flex items-center gap-1.5 backdrop-blur-md"
                     style={{
-                      backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 82%, transparent)`,
-                      color: theme.swatches[4],
+                      backgroundColor: hypr.barBg,
+                      color: hypr.text,
                     }}
                   >
                     {[
@@ -959,8 +974,8 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                       <span
                         className="pointer-events-none opacity-0 group-hover/tip:opacity-100 transition-opacity duration-150 absolute right-0 top-full mt-1.5 px-2 py-0.5 rounded-md text-[9px] whitespace-nowrap z-30 border shadow-md"
                         style={{
-                          backgroundColor: theme.swatches[0],
-                          color: theme.swatches[4],
+                          backgroundColor: hypr.tooltipBg,
+                          color: hypr.text,
                           borderColor: `color-mix(in srgb, ${theme.swatches[3]} 35%, transparent)`,
                         }}
                       >
@@ -978,8 +993,8 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                     <div
                       className="rounded-[10px] overflow-hidden backdrop-blur-xl shadow-lg"
                       style={{
-                        backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 86%, transparent)`,
-                        color: theme.swatches[4],
+                        backgroundColor: hypr.cardBg,
+                        color: hypr.text,
                       }}
                     >
                       <div className="relative h-10 overflow-hidden">
@@ -1030,7 +1045,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                             <div
                               key={st.k}
                               className="rounded-full py-1 px-1"
-                              style={{ backgroundColor: 'rgba(255,255,255,0.06)' }}
+                              style={{ backgroundColor: hypr.mutedBg }}
                             >
                               <div className="text-[6.5px] opacity-60">{st.k}</div>
                               <div className="text-[8.5px] font-bold truncate">{st.v}</div>
@@ -1058,8 +1073,8 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                               <span
                                 className="pointer-events-none opacity-0 group-hover/tip:opacity-100 transition-opacity duration-150 absolute left-1/2 -translate-x-1/2 bottom-full mb-1 px-2 py-0.5 rounded-md text-[8px] whitespace-nowrap z-30 border shadow-md"
                                 style={{
-                                  backgroundColor: theme.swatches[0],
-                                  color: theme.swatches[4],
+                                  backgroundColor: hypr.tooltipBg,
+                                  color: hypr.text,
                                   borderColor: `color-mix(in srgb, ${theme.swatches[3]} 35%, transparent)`,
                                 }}
                               >
@@ -1075,8 +1090,8 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                     <div
                       className="hidden lg:block rounded-[10px] p-2.5 backdrop-blur-xl shadow-lg"
                       style={{
-                        backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 86%, transparent)`,
-                        color: theme.swatches[4],
+                        backgroundColor: hypr.cardBg,
+                        color: hypr.text,
                       }}
                     >
                       <div className="flex items-center justify-between mb-1.5">
@@ -1087,13 +1102,13 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                         <div className="flex items-center gap-1">
                           <span
                             className="w-4 h-4 rounded-full flex items-center justify-center text-[9px] opacity-75"
-                            style={{ backgroundColor: 'rgba(255,255,255,0.08)' }}
+                            style={{ backgroundColor: hypr.mutedBgStrong }}
                           >
                             ‹
                           </span>
                           <span
                             className="w-4 h-4 rounded-full flex items-center justify-center text-[9px] opacity-75"
-                            style={{ backgroundColor: 'rgba(255,255,255,0.08)' }}
+                            style={{ backgroundColor: hypr.mutedBgStrong }}
                           >
                             ›
                           </span>
@@ -1131,8 +1146,8 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                     <div
                       className="rounded-[10px] p-2.5 backdrop-blur-xl shadow-lg"
                       style={{
-                        backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 86%, transparent)`,
-                        color: theme.swatches[4],
+                        backgroundColor: hypr.cardBg,
+                        color: hypr.text,
                       }}
                     >
                       <div className="flex items-center justify-between text-[9px] font-bold mb-1.5">
@@ -1148,7 +1163,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                       {/* Segmented Tabs: Sync Wallpaper | Random */}
                       <div
                         className="grid grid-cols-2 rounded-full p-0.5 mb-2 text-[7.5px] font-bold text-center"
-                        style={{ backgroundColor: 'rgba(255,255,255,0.06)' }}
+                        style={{ backgroundColor: hypr.mutedBg }}
                       >
                         <span
                           className="py-0.5 rounded-full"
@@ -1177,8 +1192,8 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                             <span
                               className="pointer-events-none opacity-0 group-hover/tip:opacity-100 transition-opacity duration-150 absolute left-1/2 -translate-x-1/2 bottom-full mb-1 px-1.5 py-0.5 rounded text-[8px] font-mono-code whitespace-nowrap z-30 border shadow-md"
                               style={{
-                                backgroundColor: theme.swatches[0],
-                                color: theme.swatches[4],
+                                backgroundColor: hypr.tooltipBg,
+                                color: hypr.text,
                                 borderColor: `color-mix(in srgb, ${theme.swatches[3]} 35%, transparent)`,
                               }}
                             >
@@ -1192,7 +1207,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                       <div className="flex items-center gap-1 mt-2">
                         <div
                           className="flex-1 py-1 rounded-full flex items-center justify-center gap-1 text-[8px] font-bold"
-                          style={{ backgroundColor: 'rgba(255,255,255,0.08)' }}
+                          style={{ backgroundColor: hypr.mutedBgStrong }}
                         >
                           <Shuffle className="w-2.5 h-2.5" />
                           <span>Shuffle</span>
@@ -1206,14 +1221,14 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                             key={b.tip}
                             title={b.tip}
                             className="group/tip relative w-5 h-5 rounded-full flex items-center justify-center"
-                            style={{ backgroundColor: 'rgba(255,255,255,0.08)' }}
+                            style={{ backgroundColor: hypr.mutedBgStrong }}
                           >
                             <b.Icon className="w-2.5 h-2.5 opacity-80" />
                             <span
                               className="pointer-events-none opacity-0 group-hover/tip:opacity-100 transition-opacity duration-150 absolute left-1/2 -translate-x-1/2 bottom-full mb-1 px-1.5 py-0.5 rounded text-[8px] whitespace-nowrap z-30 border shadow-md"
                               style={{
-                                backgroundColor: theme.swatches[0],
-                                color: theme.swatches[4],
+                                backgroundColor: hypr.tooltipBg,
+                                color: hypr.text,
                                 borderColor: `color-mix(in srgb, ${theme.swatches[3]} 35%, transparent)`,
                               }}
                             >
@@ -1236,8 +1251,8 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                     <div
                       className="mt-2 px-3.5 py-1 rounded-full text-[10px] font-bold backdrop-blur-md"
                       style={{
-                        backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 78%, transparent)`,
-                        color: theme.swatches[4],
+                        backgroundColor: hypr.tooltipBg,
+                        color: hypr.text,
                       }}
                     >
                       Tuesday, Dec 8 • GOOD NIGHT
@@ -1250,8 +1265,8 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                     <div
                       className="rounded-[10px] p-2 backdrop-blur-xl shadow-lg flex flex-col gap-1.5"
                       style={{
-                        backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 86%, transparent)`,
-                        color: theme.swatches[4],
+                        backgroundColor: hypr.cardBg,
+                        color: hypr.text,
                       }}
                     >
                       <div
@@ -1272,8 +1287,8 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                             <span
                               className="w-6 h-6 rounded-full flex items-center justify-center"
                               style={{
-                                backgroundColor: theme.swatches[0],
-                                color: theme.swatches[4],
+                                backgroundColor: hypr.tooltipBg,
+                                color: hypr.text,
                               }}
                             >
                               <CloudSun className="w-3.5 h-3.5" />
@@ -1299,7 +1314,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                           <div
                             key={h.t}
                             className="flex flex-col items-center gap-0.5 py-1.5 px-1 rounded-lg"
-                            style={{ backgroundColor: 'rgba(255,255,255,0.06)' }}
+                            style={{ backgroundColor: hypr.mutedBg }}
                           >
                             <span className="opacity-65 text-[7px]">{h.t}</span>
                             <h.Icon className="w-2.5 h-2.5 opacity-85" />
@@ -1313,15 +1328,15 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                     <div
                       className="rounded-[10px] p-2.5 backdrop-blur-xl shadow-lg flex flex-col gap-1.5"
                       style={{
-                        backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 86%, transparent)`,
-                        color: theme.swatches[4],
+                        backgroundColor: hypr.cardBg,
+                        color: hypr.text,
                       }}
                     >
                       <div className="flex items-center justify-between text-[9.5px] font-extrabold px-0.5">
                         <span>Socials &amp; Contact</span>
                         <span
                           className="px-1.5 py-0.5 rounded-full text-[7px] font-bold"
-                          style={{ backgroundColor: 'rgba(255,255,255,0.08)' }}
+                          style={{ backgroundColor: hypr.mutedBgStrong }}
                         >
                           Message
                         </span>
@@ -1365,7 +1380,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                         <div
                           key={s.name}
                           className="px-2 py-1 rounded-xl flex items-center justify-between gap-2 text-[8.5px]"
-                          style={{ backgroundColor: 'rgba(255,255,255,0.06)' }}
+                          style={{ backgroundColor: hypr.mutedBg }}
                         >
                           <div className="flex items-center gap-1.5 min-w-0">
                             <span
@@ -1418,8 +1433,8 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                       <span
                         className="pointer-events-none opacity-0 group-hover/tip:opacity-100 transition-opacity duration-150 absolute left-1/2 -translate-x-1/2 bottom-full mb-1.5 px-2 py-0.5 rounded-md text-[9px] whitespace-nowrap z-30 border shadow-md"
                         style={{
-                          backgroundColor: theme.swatches[0],
-                          color: theme.swatches[4],
+                          backgroundColor: hypr.tooltipBg,
+                          color: hypr.text,
                           borderColor: `color-mix(in srgb, ${theme.swatches[3]} 35%, transparent)`,
                         }}
                       >
@@ -1463,8 +1478,8 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                       <span
                         className="pointer-events-none opacity-0 group-hover/tip:opacity-100 transition-opacity duration-150 absolute left-1/2 -translate-x-1/2 bottom-full mb-1.5 px-2 py-0.5 rounded-md text-[9px] whitespace-nowrap z-30 border shadow-md"
                         style={{
-                          backgroundColor: theme.swatches[0],
-                          color: theme.swatches[4],
+                          backgroundColor: hypr.tooltipBg,
+                          color: hypr.text,
                           borderColor: `color-mix(in srgb, ${theme.swatches[3]} 35%, transparent)`,
                         }}
                       >
