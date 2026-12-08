@@ -183,6 +183,15 @@ const STATUS_BADGE_COLORS: Record<string, string> = {
 const PROFILE_PHOTO_URL = 'https://www.deryana.my.id/profile-opt.webp';
 const PROJECTS_PER_PAGE = 4;
 
+const HELLO_SNIPPETS = [
+  'console.log("Hello, World!");',
+  'fmt.Println("Hello, World!")',
+  'System.out.println("Hello, World!");',
+  'print("Hello, World!")',
+  'echo "Hello, World!";',
+  'println!("Hello, World!");',
+];
+
 function formatClock(date: Date): string {
   const hh = String(date.getHours()).padStart(2, '0');
   const mm = String(date.getMinutes()).padStart(2, '0');
@@ -211,6 +220,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
   const [activeNav, setActiveNav] = useState<NavSectionId>('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [clockText, setClockText] = useState(() => formatClock(new Date()));
+  const [helloText, setHelloText] = useState(HELLO_SNIPPETS[0]);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [projectPage, setProjectPage] = useState<number>(1);
   const [profilePhotoSrc, setProfilePhotoSrc] = useState<string>(PROFILE_PHOTO_URL);
@@ -265,6 +275,46 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [selectedProject, previewMedia]);
+
+  // Typewriter animation for "Hello, World!" across languages
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    let snippetIdx = 0;
+    let charIdx = HELLO_SNIPPETS[0].length;
+    let deleting = true;
+    let timeoutId: number;
+
+    const tick = () => {
+      const current = HELLO_SNIPPETS[snippetIdx];
+      if (!deleting) {
+        charIdx += 1;
+        setHelloText(current.slice(0, charIdx));
+        if (charIdx >= current.length) {
+          deleting = true;
+          timeoutId = window.setTimeout(tick, 1600);
+          return;
+        }
+        timeoutId = window.setTimeout(tick, 55);
+      } else {
+        charIdx -= 1;
+        setHelloText(current.slice(0, Math.max(0, charIdx)));
+        if (charIdx <= 0) {
+          deleting = false;
+          snippetIdx = (snippetIdx + 1) % HELLO_SNIPPETS.length;
+          timeoutId = window.setTimeout(tick, 320);
+          return;
+        }
+        timeoutId = window.setTimeout(tick, 28);
+      }
+    };
+
+    timeoutId = window.setTimeout(tick, 1800);
+    return () => window.clearTimeout(timeoutId);
+  }, []);
 
   // Update Waybar clock
   useEffect(() => {
@@ -529,9 +579,15 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
 
                 <div className="flex flex-col gap-3">
                   <span
-                    className={`font-mono-code text-[13px] font-medium tracking-wider ${neutral.accentText}`}
+                    className={`inline-flex items-center gap-1 min-h-[20px] font-mono-code text-[13px] font-medium tracking-wide ${neutral.accentText}`}
                   >
-                    HELLO, WORLD!
+                    <span>{helloText}</span>
+                    <span
+                      className={`inline-block w-[7px] h-[14px] terminal-cursor ${
+                        isLight ? 'bg-[#18181B]' : 'bg-[#E4E4E7]'
+                      }`}
+                      aria-hidden="true"
+                    />
                   </span>
                   <h1
                     className={`text-[36px] leading-[42px] md:text-[64px] md:leading-[72px] tracking-[-0.5px] md:tracking-[-1.5px] font-extrabold ${neutral.textHighlight}`}
@@ -677,34 +733,6 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                           {PROFILE.location} ({PROFILE.timezone})
                         </span>
                       </p>
-                    </div>
-
-                    {/* Compact System Metadata Pills */}
-                    <div className={`pt-3 border-t flex flex-col gap-2.5 ${neutral.borderSubtle}`}>
-                      <span
-                        className={`font-mono-code text-[11px] uppercase tracking-wider ${neutral.textMuted}`}
-                      >
-                        System Environment
-                      </span>
-                      <div className="flex flex-wrap gap-2">
-                        {[
-                          { label: 'OS', val: 'CachyOS' },
-                          { label: 'WM', val: 'Hyprland' },
-                          { label: 'Shell', val: 'Fish' },
-                          { label: 'Terminal', val: 'Kitty' },
-                          { label: 'Editor', val: 'VS Code / Neovim' },
-                        ].map((env) => (
-                          <span
-                            key={env.label}
-                            className={`px-3 py-1 rounded-full border font-mono-code text-[11px] ${neutral.elevated}`}
-                          >
-                            <span className={`font-semibold ${neutral.textHighlight}`}>
-                              {env.label}:
-                            </span>{' '}
-                            <span className={neutral.textSecondary}>{env.val}</span>
-                          </span>
-                        ))}
-                      </div>
                     </div>
                   </div>
                 </article>
