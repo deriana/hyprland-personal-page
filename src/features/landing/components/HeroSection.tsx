@@ -6,6 +6,7 @@ import { SocialIcon } from '../../../shared/components/BrandIcon';
 import { SkeletonImage } from '../../../shared/components/Skeletons';
 import { SpotlightCard } from '../../../shared/components/SpotlightCard';
 import {
+  pickRandomAzuki,
   PROFILE_PHOTO_URL,
   type NavSectionId,
   type NeutralTokens,
@@ -32,6 +33,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onOpenCvModal,
 }) => {
   const [profilePhotoSrc, setProfilePhotoSrc] = useState<string>(PROFILE_PHOTO_URL);
+  const [azukiSrc, setAzukiSrc] = useState<string>(() => pickRandomAzuki());
   const [avatarFlipped, setAvatarFlipped] = useState(false);
   const avatarClickTimerRef = useRef<number | null>(null);
 
@@ -160,11 +162,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     avatarClickTimerRef.current = window.setTimeout(() => {
                       avatarClickTimerRef.current = null;
                       onPreviewMedia({
-                        src: avatarFlipped ? avatarImg : profilePhotoSrc,
-                        alt: PROFILE.fullName,
-                        title: PROFILE.fullName,
-                        subtitle: PROFILE.role,
-                        hint: 'Tip: Double-click the avatar to flip',
+                        src: avatarFlipped ? azukiSrc : profilePhotoSrc,
+                        alt: avatarFlipped ? 'Azuki (Nekopara)' : PROFILE.fullName,
+                        title: avatarFlipped ? 'Azuki — Nekopara Oshi' : PROFILE.fullName,
+                        subtitle: avatarFlipped
+                          ? 'Double-click again to flip & shuffle'
+                          : PROFILE.role,
+                        hint: 'Tip: Double-click the avatar to flip & reveal random Azuki',
                       });
                     }, 220);
                   }}
@@ -173,7 +177,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       window.clearTimeout(avatarClickTimerRef.current);
                       avatarClickTimerRef.current = null;
                     }
-                    setAvatarFlipped((prev) => !prev);
+                    setAvatarFlipped((prev) => {
+                      const next = !prev;
+                      if (next) {
+                        setAzukiSrc((curr) => pickRandomAzuki(curr));
+                      }
+                      return next;
+                    });
                   }}
                   aria-label="Preview profile photo or double-click to flip"
                   style={{ perspective: '900px' }}
@@ -202,12 +212,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       }`}
                     />
                     <img
-                      src={avatarImg}
-                      alt={`${PROFILE.name} anime avatar`}
+                      src={azukiSrc}
+                      alt="Azuki (Nekopara) — oshi avatar"
                       width={96}
                       height={96}
                       loading="eager"
                       decoding="async"
+                      onError={(e) => {
+                        if (e.currentTarget.src !== avatarImg) {
+                          e.currentTarget.src = avatarImg;
+                        }
+                      }}
                       style={{
                         backfaceVisibility: 'hidden',
                         transform: 'rotateY(180deg)',
@@ -293,10 +308,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   </div>
                 </div>
                 <p
-                  className={`font-mono-code text-[11px] flex items-center gap-1.5 pt-0.5 opacity-80 ${neutral.textMuted}`}
+                  className={`font-mono-code text-[11px] flex items-center gap-1.5 pt-0.5 opacity-85 ${neutral.textMuted}`}
                 >
                   <Gamepad2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>Fan of Nekopara VN &mdash; inspiring my local AI &amp; TTS experiments</span>
+                  <span>
+                    Oshi: Azuki (Nekopara) &mdash; a dev without anime taste isn&apos;t complete
+                  </span>
                 </p>
               </div>
 

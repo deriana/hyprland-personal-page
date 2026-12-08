@@ -24,6 +24,7 @@ import {
   User,
 } from 'lucide-react';
 import { SocialIcon } from '../../shared/components/BrandIcon';
+import { pickRandomAzuki } from '../landing/data/landingData';
 import avatarImg from '../../assets/avatar.webp';
 import profileBanner from '../../assets/profile-banner.webp';
 import { PROFILE } from '../../data/portfolio';
@@ -63,6 +64,7 @@ export const DesktopWidgets: React.FC<DesktopWidgetsProps> = ({
   const [unixMode, setUnixMode] = useState(false);
   const clockClickCountRef = React.useRef(0);
   const clockClickTimerRef = React.useRef<number | null>(null);
+  const [azukiAvatar] = useState<string>(() => pickRandomAzuki());
   const [now, setNow] = useState(() => new Date());
   const [sessionStart] = useState<number>(() => {
     try {
@@ -243,8 +245,12 @@ export const DesktopWidgets: React.FC<DesktopWidgetsProps> = ({
                   }}
                 >
                   <img
-                    src={avatarImg}
-                    alt={PROFILE.name}
+                    src={azukiAvatar}
+                    alt={`${PROFILE.name} — Azuki oshi`}
+                    decoding="async"
+                    onError={(e) => {
+                      if (e.currentTarget.src !== avatarImg) e.currentTarget.src = avatarImg;
+                    }}
                     className="w-full h-full object-cover"
                   />
                 </button>

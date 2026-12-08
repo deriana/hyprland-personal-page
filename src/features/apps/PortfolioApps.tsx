@@ -36,6 +36,7 @@ import {
   CAPABILITY_GROUPS,
   CERTIFICATIONS,
   EXPERIENCE_TIMELINE,
+  pickRandomAzuki,
 } from '../landing/data/landingData';
 
 /* ---------------- ABOUT APP ---------------- */
@@ -43,6 +44,7 @@ export const AboutApp: React.FC<{
   theme: ThemePalette;
   onOpenApp: (appId: AppId) => void;
 }> = ({ theme, onOpenApp }) => {
+  const [azukiAvatar] = useState<string>(() => pickRandomAzuki());
   return (
     <div
       className="h-full overflow-y-auto hypr-scroll p-5"
@@ -88,12 +90,15 @@ export const AboutApp: React.FC<{
             <div className="flex items-end gap-4">
               <div className="relative shrink-0">
                 <SkeletonImage
-                  src={avatarImg}
-                  alt={PROFILE.fullName}
+                  src={azukiAvatar}
+                  alt={`${PROFILE.fullName} — Azuki oshi`}
                   width={80}
                   height={80}
                   loading="eager"
                   decoding="async"
+                  onError={(e) => {
+                    if (e.currentTarget.src !== avatarImg) e.currentTarget.src = avatarImg;
+                  }}
                   wrapperClassName="w-20 h-20 rounded-2xl border-[3px] overflow-hidden shadow-xl"
                   className="w-full h-full object-cover"
                   style={{ borderColor: theme.swatches[3], backgroundColor: theme.swatches[0] }}

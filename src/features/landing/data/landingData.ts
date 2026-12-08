@@ -220,6 +220,19 @@ export const EXPERIENCE_TIMELINE = [
 ];
 
 export const PROFILE_PHOTO_URL = '/profile-opt.webp';
+export const AZUKI_AVATARS = [
+  '/azuki/azuki-1.webp',
+  '/azuki/azuki-2.webp',
+  '/azuki/azuki-3.webp',
+  '/azuki/azuki-4.webp',
+  '/azuki/azuki-5.webp',
+] as const;
+
+export function pickRandomAzuki(exclude?: string): string {
+  const pool = exclude ? AZUKI_AVATARS.filter((src) => src !== exclude) : AZUKI_AVATARS;
+  return pool[Math.floor(Math.random() * pool.length)] || AZUKI_AVATARS[0];
+}
+
 export const PROJECTS_PER_PAGE = 4;
 
 export const HELLO_SNIPPETS = [

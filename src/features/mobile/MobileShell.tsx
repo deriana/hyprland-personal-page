@@ -27,6 +27,7 @@ import {
   User,
 } from 'lucide-react';
 import { SocialIcon } from '../../shared/components/BrandIcon';
+import { pickRandomAzuki } from '../landing/data/landingData';
 import avatarImg from '../../assets/avatar.webp';
 import profileBanner from '../../assets/profile-banner.webp';
 import { PROFILE } from '../../data/portfolio';
@@ -108,6 +109,7 @@ export const MobileShell: React.FC<MobileShellProps> = ({
   onOpenApp,
   onCloseApp,
 }) => {
+  const [azukiAvatar] = useState<string>(() => pickRandomAzuki());
   const [now, setNow] = useState(() => new Date());
   const { weather, loading: wxLoading, requestWeather } = useWeather('en');
   const [islandExpanded, setIslandExpanded] = useState(false);
@@ -284,12 +286,15 @@ export const MobileShell: React.FC<MobileShellProps> = ({
             <div className="flex items-end gap-3 min-w-0">
               <div className="relative shrink-0">
                 <img
-                  src={avatarImg}
-                  alt={PROFILE.fullName}
+                  src={azukiAvatar}
+                  alt={`${PROFILE.fullName} — Azuki oshi`}
                   width={56}
                   height={56}
                   loading="eager"
                   decoding="async"
+                  onError={(e) => {
+                    if (e.currentTarget.src !== avatarImg) e.currentTarget.src = avatarImg;
+                  }}
                   className="w-14 h-14 rounded-2xl border-2 object-cover shadow-md"
                   style={{ borderColor: theme.swatches[3] }}
                 />
