@@ -101,6 +101,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           borderColor: `color-mix(in srgb, ${theme.swatches[3]} 32%, transparent)`,
           color: theme.swatches[4],
         };
+  const iconAccent = colorMode === 'light' ? theme.swatches[2] : theme.swatches[3];
 
   return (
     <header className="fixed top-2.5 left-4 right-4 z-50 grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-xs font-semibold pointer-events-none">
@@ -114,10 +115,13 @@ export const TopBar: React.FC<TopBarProps> = ({
           title="Open App Launcher (Ctrl+K)"
           className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full transition hover:brightness-110 cursor-pointer"
           style={{
-            backgroundColor: `color-mix(in srgb, ${theme.swatches[1]} 85%, transparent)`,
+            backgroundColor:
+              colorMode === 'light'
+                ? `color-mix(in srgb, ${theme.swatches[3]} 22%, white)`
+                : `color-mix(in srgb, ${theme.swatches[1]} 85%, transparent)`,
           }}
         >
-          <LayoutGrid className="w-3.5 h-3.5" style={{ color: theme.swatches[3] }} />
+          <LayoutGrid className="w-3.5 h-3.5" style={{ color: iconAccent }} />
           <span>Apps</span>
         </button>
 
@@ -128,9 +132,9 @@ export const TopBar: React.FC<TopBarProps> = ({
             title={isPlaying ? 'Pause Music' : 'Play Music'}
           >
             {isPlaying ? (
-              <Pause className="w-3 h-3" style={{ color: theme.swatches[3] }} />
+              <Pause className="w-3 h-3" style={{ color: iconAccent }} />
             ) : (
-              <Play className="w-3 h-3" style={{ color: theme.swatches[3] }} />
+              <Play className="w-3 h-3" style={{ color: iconAccent }} />
             )}
           </button>
           <button
@@ -152,9 +156,9 @@ export const TopBar: React.FC<TopBarProps> = ({
             {isMuted || volume === 0 ? (
               <VolumeX className="w-3.5 h-3.5 opacity-75" />
             ) : volume < 50 ? (
-              <Volume1 className="w-3.5 h-3.5" style={{ color: theme.swatches[3] }} />
+              <Volume1 className="w-3.5 h-3.5" style={{ color: iconAccent }} />
             ) : (
-              <Volume2 className="w-3.5 h-3.5" style={{ color: theme.swatches[3] }} />
+              <Volume2 className="w-3.5 h-3.5" style={{ color: iconAccent }} />
             )}
           </button>
 
@@ -218,14 +222,14 @@ export const TopBar: React.FC<TopBarProps> = ({
             title="Open Terminal (fish)"
             className="p-1 rounded-full hover:bg-white/10 transition cursor-pointer"
           >
-            <Terminal className="w-3.5 h-3.5" style={{ color: theme.swatches[3] }} />
+            <Terminal className="w-3.5 h-3.5" style={{ color: iconAccent }} />
           </button>
           <button
             onClick={() => onOpenApp('files')}
             title="Open File Manager"
             className="p-1 rounded-full hover:bg-white/10 transition cursor-pointer"
           >
-            <FolderOpen className="w-3.5 h-3.5" style={{ color: theme.swatches[3] }} />
+            <FolderOpen className="w-3.5 h-3.5" style={{ color: iconAccent }} />
           </button>
           <button
             onClick={onOpenLauncher}
@@ -241,7 +245,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           >
             <Sparkles
               className="w-3.5 h-3.5"
-              style={{ color: showWidgets ? theme.swatches[3] : undefined }}
+              style={{ color: showWidgets ? iconAccent : undefined }}
             />
           </button>
           <button
@@ -249,13 +253,17 @@ export const TopBar: React.FC<TopBarProps> = ({
             title="Change Wallpaper (Safebooru / Danbooru)"
             className="p-1 rounded-full hover:bg-white/10 transition cursor-pointer"
           >
-            <ImageIcon className="w-3.5 h-3.5" style={{ color: theme.swatches[3] }} />
+            <ImageIcon className="w-3.5 h-3.5" style={{ color: iconAccent }} />
           </button>
           <button
             onClick={onSwitchSimpleMode}
             title="Shutdown / Back to Landing Page"
             aria-label="Shutdown and return to landing page"
-            className="p-1 rounded-full hover:bg-rose-500/20 text-rose-300 hover:text-rose-200 transition cursor-pointer"
+            className={`p-1 rounded-full hover:bg-rose-500/20 transition cursor-pointer ${
+              colorMode === 'light'
+                ? 'text-rose-600 hover:text-rose-700'
+                : 'text-rose-300 hover:text-rose-200'
+            }`}
           >
             <Power className="w-3.5 h-3.5" />
           </button>

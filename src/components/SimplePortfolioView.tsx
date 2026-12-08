@@ -48,6 +48,7 @@ interface SimplePortfolioViewProps {
   wallpaperUrl?: string | null;
   colorMode: 'light' | 'dark';
   isMobile?: boolean;
+  focusHyprlandOnMount?: boolean;
   onToggleColorMode: () => void;
   onSwitchToDesktop: () => void;
 }
@@ -205,6 +206,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
   wallpaperUrl,
   colorMode,
   isMobile = false,
+  focusHyprlandOnMount = false,
   onToggleColorMode,
   onSwitchToDesktop,
 }) => {
@@ -219,7 +221,9 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
   const activeWallpaper = wallpaperUrl || storedWallpaper || wallpaperImg;
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const previewFrameRef = useRef<HTMLDivElement | null>(null);
-  const [activeNav, setActiveNav] = useState<NavSectionId>('home');
+  const [activeNav, setActiveNav] = useState<NavSectionId>(
+    focusHyprlandOnMount ? 'hyprland-os' : 'home'
+  );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [clockText, setClockText] = useState(() => formatClock(new Date()));
   const [helloText, setHelloText] = useState(HELLO_SNIPPETS[0]);
@@ -278,7 +282,17 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
     mutedBgStrong: isLight ? 'rgba(0, 0, 0, 0.09)' : 'rgba(255, 255, 255, 0.08)',
     frameBg: isLight ? '#F6F7F9' : theme.swatches[0],
     tooltipBg: isLight ? '#FFFFFF' : theme.swatches[0],
+    iconAccent: isLight ? theme.swatches[2] : theme.swatches[3],
   };
+
+  // Focus #hyprland-os immediately when shutting down from Hyprland OS
+  useEffect(() => {
+    if (!focusHyprlandOnMount) return;
+    const el = document.getElementById('hyprland-os');
+    if (el) {
+      el.scrollIntoView({ behavior: 'auto', block: 'center' });
+    }
+  }, [focusHyprlandOnMount]);
 
   // Close modals on Escape key
   useEffect(() => {
@@ -865,7 +879,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                           boxShadow: `0 0 12px color-mix(in srgb, ${theme.swatches[3]} 28%, transparent)`,
                         }}
                       >
-                        <LayoutGrid className="w-3 h-3" style={{ color: theme.swatches[3] }} />
+                        <LayoutGrid className="w-3 h-3" style={{ color: hypr.iconAccent }} />
                         <span>Apps</span>
                       </span>
                       <span
@@ -887,7 +901,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                         color: hypr.text,
                       }}
                     >
-                      <Music2 className="w-3 h-3 shrink-0" style={{ color: theme.swatches[3] }} />
+                      <Music2 className="w-3 h-3 shrink-0" style={{ color: hypr.iconAccent }} />
                       <span className="truncate">{theme.trackTitle}</span>
                       <Volume2 className="w-3 h-3 shrink-0 opacity-70" />
                       <span
@@ -918,8 +932,8 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                     <span
                       className="pointer-events-none opacity-0 group-hover/tip:opacity-100 transition-opacity duration-150 absolute left-1/2 -translate-x-1/2 top-full mt-1.5 px-2 py-0.5 rounded-md text-[9px] whitespace-nowrap z-30 border shadow-md"
                       style={{
-                        backgroundColor: theme.swatches[0],
-                        color: theme.swatches[4],
+                        backgroundColor: hypr.tooltipBg,
+                        color: hypr.text,
                         borderColor: `color-mix(in srgb, ${theme.swatches[3]} 35%, transparent)`,
                       }}
                     >
@@ -951,7 +965,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                       >
                         <item.icon
                           className="w-3 h-3"
-                          style={item.accent ? { color: theme.swatches[3] } : undefined}
+                          style={item.accent ? { color: hypr.iconAccent } : undefined}
                         />
                         <span
                           className="pointer-events-none opacity-0 group-hover/tip:opacity-100 transition-opacity duration-150 absolute right-0 top-full mt-1.5 px-2 py-0.5 rounded-md text-[9px] whitespace-nowrap z-30 border shadow-md"

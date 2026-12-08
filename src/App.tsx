@@ -154,6 +154,7 @@ export function App() {
   const [contextMenuPos, setContextMenuPos] = useState<{ x: number; y: number } | null>(null);
   const [viewMode, setViewMode] = useState<'desktop' | 'simple'>(() => getModeFromPath());
   const [exitAnim, setExitAnim] = useState<{ active: boolean } | null>(null);
+  const [focusHyprlandOnExit, setFocusHyprlandOnExit] = useState(false);
   const [showWelcome, setShowWelcome] = useState<boolean>(() => {
     try {
       return !localStorage.getItem(STORAGE_KEYS.welcomeSeen);
@@ -446,6 +447,7 @@ export function App() {
 
   const handleEnterOs = useCallback(() => {
     setExitAnim(null);
+    setFocusHyprlandOnExit(false);
     if (window.location.pathname !== '/hyprland') {
       window.history.pushState({}, '', '/hyprland');
     }
@@ -460,6 +462,8 @@ export function App() {
     if (window.location.pathname !== '/') {
       window.history.pushState({}, '', '/');
     }
+
+    setFocusHyprlandOnExit(true);
 
     if (prefersReduced) {
       setViewMode('simple');
@@ -652,6 +656,7 @@ export function App() {
             wallpaperUrl={customWallpaperUrl}
             colorMode={colorMode}
             isMobile={isMobile}
+            focusHyprlandOnMount={focusHyprlandOnExit}
             onToggleColorMode={() => setColorMode((m) => (m === 'dark' ? 'light' : 'dark'))}
             onSwitchToDesktop={handleEnterOs}
           />
@@ -844,7 +849,11 @@ export function App() {
             onClick={handleSwitchSimpleMode}
             title="Shutdown / Back to Landing Page"
             aria-label="Shutdown and return to landing page"
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-150 hover:bg-rose-500/20 text-rose-300 hover:text-rose-200 cursor-pointer"
+            className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-150 hover:bg-rose-500/20 cursor-pointer ${
+              colorMode === 'light'
+                ? 'text-rose-600 hover:text-rose-700'
+                : 'text-rose-300 hover:text-rose-200'
+            }`}
           >
             <Power className="w-4 h-4" />
             <span className="hidden lg:inline">Exit</span>
