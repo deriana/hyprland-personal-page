@@ -62,7 +62,7 @@ type NavSectionId = 'home' | 'hyprland-os' | 'services' | 'portfolio' | 'contact
 
 const NAV_ITEMS: { id: NavSectionId; label: string }[] = [
   { id: 'home', label: 'Home' },
-  { id: 'hyprland-os', label: 'Hyprland OS' },
+  { id: 'hyprland-os', label: 'Workspace' },
   { id: 'services', label: 'Services' },
   { id: 'portfolio', label: 'Portfolio' },
   { id: 'contact', label: 'Contact' },
@@ -256,7 +256,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
   // Neutral palette tokens (strictly neutral for landing page)
   const neutral = {
     bg: isLight ? 'bg-[#F5F5F7] text-[#18181B]' : 'bg-[#0B0B0D] text-[#F4F4F5]',
-    bgScrim: isLight ? 'bg-[#F5F5F7]/85' : 'bg-[#0B0B0D]/80',
+    bgScrim: isLight ? 'bg-[#F5F5F7]/68' : 'bg-[#0B0B0D]/80',
     surfaceSecondary: isLight ? 'bg-[#E4E4E7]/80' : 'bg-[#121215]/80',
     elevated: isLight
       ? 'bg-[#E4E4E7] text-[#18181B] border-[#D4D4D8]'
@@ -472,7 +472,9 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
           src={activeWallpaper}
           alt=""
           referrerPolicy="no-referrer"
-          className="w-full h-full object-cover scale-105 blur-[6px] grayscale opacity-25"
+          className={`w-full h-full object-cover scale-105 blur-[6px] grayscale transition-opacity duration-300 ${
+            isLight ? 'opacity-[0.38] contrast-110' : 'opacity-25'
+          }`}
         />
         <div className={`absolute inset-0 ${neutral.bgScrim}`} />
         <div className="absolute -top-32 left-1/4 w-[520px] h-[520px] rounded-full bg-[#52525B]/15 blur-[140px]" />
@@ -556,7 +558,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                 ) : (
                   <Terminal className="w-4 h-4" aria-hidden="true" />
                 )}
-                <span>Launch Hyprland OS</span>
+                <span>Open Workspace</span>
               </button>
 
               <button
@@ -618,7 +620,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                   ) : (
                     <Terminal className="w-[18px] h-[18px]" aria-hidden="true" />
                   )}
-                  <span>Launch Hyprland OS</span>
+                  <span>Open Workspace</span>
                 </button>
               </div>
             </>
@@ -857,7 +859,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                 </div>
 
                 <h2
-                  className={`text-[28px] leading-[34px] md:text-[40px] md:leading-[48px] tracking-[-0.4px] md:tracking-[-0.8px] font-bold ${neutral.textHighlight}`}
+                  className={`font-display text-[28px] leading-[34px] md:text-[40px] md:leading-[48px] tracking-[-0.4px] md:tracking-[-0.8px] font-bold ${neutral.textHighlight}`}
                 >
                   More Than a Desktop. It&apos;s My Workspace.
                 </h2>
@@ -1913,7 +1915,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                 Specializations
               </span>
               <h2
-                className={`text-[28px] leading-[34px] md:text-[40px] md:leading-[48px] tracking-[-0.4px] md:tracking-[-0.8px] font-bold ${neutral.textHighlight}`}
+                className={`font-display text-[28px] leading-[34px] md:text-[40px] md:leading-[48px] tracking-[-0.4px] md:tracking-[-0.8px] font-bold ${neutral.textHighlight}`}
               >
                 What I Work With
               </h2>
@@ -2023,7 +2025,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                   Selected Work
                 </span>
                 <h2
-                  className={`text-[28px] leading-[34px] md:text-[40px] md:leading-[48px] tracking-[-0.4px] md:tracking-[-0.8px] font-bold ${neutral.textHighlight}`}
+                  className={`font-display text-[28px] leading-[34px] md:text-[40px] md:leading-[48px] tracking-[-0.4px] md:tracking-[-0.8px] font-bold ${neutral.textHighlight}`}
                 >
                   Selected Engineering Projects
                 </h2>
@@ -2170,7 +2172,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                     Capabilities
                   </span>
                   <h2
-                    className={`text-[28px] leading-[34px] md:text-[34px] md:leading-[42px] tracking-[-0.4px] font-bold ${neutral.textHighlight}`}
+                    className={`font-display text-[28px] leading-[34px] md:text-[34px] md:leading-[42px] tracking-[-0.4px] font-bold ${neutral.textHighlight}`}
                   >
                     Skills &amp; Technical Expertise
                   </h2>
@@ -2211,7 +2213,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                     Background
                   </span>
                   <h2
-                    className={`text-[28px] leading-[34px] md:text-[34px] md:leading-[42px] tracking-[-0.4px] font-bold ${neutral.textHighlight}`}
+                    className={`font-display text-[28px] leading-[34px] md:text-[34px] md:leading-[42px] tracking-[-0.4px] font-bold ${neutral.textHighlight}`}
                   >
                     Experience &amp; R&amp;D
                   </h2>
@@ -2297,7 +2299,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                 Contact
               </span>
               <h2
-                className={`text-[28px] leading-[34px] md:text-[38px] md:leading-[44px] tracking-[-0.6px] font-bold ${neutral.textHighlight}`}
+                className={`font-display text-[28px] leading-[34px] md:text-[38px] md:leading-[44px] tracking-[-0.6px] font-bold ${neutral.textHighlight}`}
               >
                 Let&apos;s Build Something Meaningful.
               </h2>
