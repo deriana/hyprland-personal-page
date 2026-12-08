@@ -1,4 +1,4 @@
-﻿import React from 'react';
+﻿import React, { useState } from 'react';
 import {
   ArrowUpRight,
   Briefcase,
@@ -43,7 +43,7 @@ import { PROFILE } from '../../../data/portfolio';
 import type { ThemePalette } from '../../../data/themes';
 import { SocialIcon } from '../../../shared/components/BrandIcon';
 import type { MusicTrack } from '../../workspace/MusicModal';
-import type { HyprTokens, NeutralTokens } from '../data/landingData';
+import { pickRandomAzuki, type HyprTokens, type NeutralTokens } from '../data/landingData';
 
 interface WorkspacePreviewSectionProps {
   theme: ThemePalette;
@@ -79,7 +79,9 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
   onToggleMute,
   onOpenMusicModal,
   onBootToOs,
-}) => (          <section id="hyprland-os" className="scroll-mt-24 max-w-[1200px] mx-auto px-6 py-16 lg:py-24">
+}) => {
+  const [azukiAvatar] = useState<string>(() => pickRandomAzuki());
+  return (          <section id="hyprland-os" className="scroll-mt-24 max-w-[1200px] mx-auto px-6 py-16 lg:py-24">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
               <div className="flex flex-col gap-3 max-w-2xl">
                 <div className="flex items-center gap-3 flex-wrap">
@@ -404,12 +406,15 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                         <div className="flex items-end gap-2">
                           <div className="relative shrink-0">
                             <img
-                              src={avatarImg}
-                              alt={PROFILE.name}
+                              src={azukiAvatar}
+                              alt={`${PROFILE.name} — Azuki oshi`}
                               width={36}
                               height={36}
                               loading="lazy"
                               decoding="async"
+                              onError={(e) => {
+                                if (e.currentTarget.src !== avatarImg) e.currentTarget.src = avatarImg;
+                              }}
                               className="w-9 h-9 rounded-xl object-cover ring-2"
                               style={{ ['--tw-ring-color' as string]: theme.swatches[3] }}
                             />
@@ -423,7 +428,10 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                               {PROFILE.name}
                             </p>
                             <p className="text-[8px] opacity-70 truncate">
-                              @cachyos-1337 • Indonesia
+                              @{PROFILE.host} &bull; {PROFILE.location}
+                            </p>
+                            <p className="text-[7.5px] opacity-65 font-mono-code truncate">
+                              Waifu: Azuki (Nekopara)
                             </p>
                           </div>
                         </div>
@@ -967,8 +975,15 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                     <div className="flex items-end gap-2 min-w-0">
                       <div className="relative shrink-0">
                         <img
-                          src={avatarImg}
-                          alt={PROFILE.fullName}
+                          src={azukiAvatar}
+                          alt={`${PROFILE.fullName} — Azuki oshi`}
+                          width={44}
+                          height={44}
+                          loading="lazy"
+                          decoding="async"
+                          onError={(e) => {
+                            if (e.currentTarget.src !== avatarImg) e.currentTarget.src = avatarImg;
+                          }}
                           className="w-11 h-11 rounded-xl border-2 object-cover shadow-md"
                           style={{ borderColor: theme.swatches[3] }}
                         />
@@ -1181,5 +1196,6 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
               </div>
             </div>
           </section>
-);
+  );
+};
 
