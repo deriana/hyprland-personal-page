@@ -1,5 +1,6 @@
 import React from 'react';
 import { ImageOff } from 'lucide-react';
+import { SkeletonImage } from './Skeletons';
 
 interface ProjectBannerProps {
   banner?: string;
@@ -11,7 +12,7 @@ interface ProjectBannerProps {
 }
 
 /**
- * Renders a project banner image, or a clean monospace placeholder when no photo is set yet.
+ * Renders a project banner image with skeleton loading, or a clean monospace placeholder when no photo is set yet.
  */
 export const ProjectBanner: React.FC<ProjectBannerProps> = ({
   banner,
@@ -22,7 +23,14 @@ export const ProjectBanner: React.FC<ProjectBannerProps> = ({
   compact = false,
 }) => {
   if (banner && banner.trim().length > 0) {
-    return <img src={banner} alt={name} className={className} loading={loading} />;
+    return (
+      <SkeletonImage
+        src={banner}
+        alt={name}
+        className={className}
+        loading={loading}
+      />
+    );
   }
 
   return (

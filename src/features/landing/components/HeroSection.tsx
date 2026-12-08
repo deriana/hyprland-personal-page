@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { ArrowRight, Download, Globe, MapPin, RefreshCw, Terminal } from 'lucide-react';
 import avatarImg from '../../../assets/avatar.jpg';
 import { PROFILE } from '../../../data/portfolio';
+import { SkeletonImage } from '../../../shared/components/Skeletons';
 import { SpotlightCard } from '../../../shared/components/SpotlightCard';
 import {
   PROFILE_PHOTO_URL,
@@ -122,7 +123,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               aria-label="Preview profile banner"
               className="group relative h-36 sm:h-40 w-full overflow-hidden block text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4E4E7]"
             >
-              <img
+              <SkeletonImage
                 src={activeWallpaper}
                 alt="Profile header banner"
                 referrerPolicy="no-referrer"

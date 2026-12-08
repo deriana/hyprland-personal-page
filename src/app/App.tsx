@@ -22,6 +22,12 @@ import { useKonamiCode } from '../shared/hooks/useKonamiCode';
 import { extractPaletteFromImage } from '../shared/utils/extractPalette';
 import { readStorage, writeStorage } from '../shared/utils/storage';
 import type { AppId, WindowInstance } from '../types/window';
+import {
+  HyprWindowSkeleton,
+  MobileShellSkeleton,
+  ModalOverlaySkeleton,
+  SimplePortfolioSkeleton,
+} from '../shared/components/Skeletons';
 import { TerminalIntroLoader } from './TerminalIntroLoader';
 
 const MobileShell = lazy(() =>
@@ -641,7 +647,7 @@ export function App() {
       )}
 
       {viewMode === 'simple' ? (
-        <Suspense fallback={null}>
+        <Suspense fallback={<SimplePortfolioSkeleton colorMode={colorMode} />}>
           <SimplePortfolioView
             theme={theme}
             wallpaperUrl={customWallpaperUrl}
@@ -653,7 +659,7 @@ export function App() {
           />
         </Suspense>
       ) : isMobile ? (
-        <Suspense fallback={null}>
+        <Suspense fallback={<MobileShellSkeleton />}>
           <MobileShell
             theme={theme}
             colorMode={colorMode}
@@ -755,7 +761,7 @@ export function App() {
             )
           }
         >
-          <Suspense fallback={null}>
+          <Suspense fallback={<HyprWindowSkeleton appId={win.appId} />}>
             {win.appId === 'terminal' && (
               <TerminalApp
                 theme={theme}
@@ -874,7 +880,7 @@ export function App() {
         </>
       )}
 
-      <Suspense fallback={null}>
+      <Suspense fallback={<ModalOverlaySkeleton />}>
         {musicModalOpen && (
           <MusicModal
             isOpen={musicModalOpen}
@@ -925,7 +931,7 @@ export function App() {
         />
       )}
 
-      <Suspense fallback={null}>
+      <Suspense fallback={<ModalOverlaySkeleton />}>
         {showWelcome && viewMode === 'desktop' && (
           <WelcomeGuideModal
             isOpen={showWelcome}
@@ -940,7 +946,7 @@ export function App() {
         )}
       </Suspense>
 
-      <Suspense fallback={null}>
+      <Suspense fallback={<ModalOverlaySkeleton />}>
         {launcherOpen && (
           <AppLauncher
             isOpen={launcherOpen}
@@ -953,7 +959,9 @@ export function App() {
             theme={theme}
           />
         )}
+      </Suspense>
 
+      <Suspense fallback={null}>
         {!isMobile && contextMenuPos && (
           <ContextMenu
             position={contextMenuPos}

@@ -30,6 +30,7 @@ import {
 import type { ThemePalette } from '../../data/themes';
 import { CategoryIcon, SocialIcon, ToolIcon } from '../../shared/components/BrandIcon';
 import { ProjectBanner } from '../../shared/components/ProjectBanner';
+import { SkeletonImage } from '../../shared/components/Skeletons';
 import type { AppId } from '../../types/window';
 import { CAPABILITY_GROUPS, EXPERIENCE_TIMELINE } from '../landing/data/landingData';
 
@@ -50,7 +51,7 @@ export const AboutApp: React.FC<{
         style={{ backgroundColor: 'var(--app-surface)', borderColor: 'var(--card-border)' }}
       >
         <div className="h-28 sm:h-36 relative overflow-hidden">
-          <img
+          <SkeletonImage
             src={profileBanner}
             alt="Profile banner"
             className="w-full h-full object-cover"
@@ -78,10 +79,11 @@ export const AboutApp: React.FC<{
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="flex items-end gap-4">
               <div className="relative shrink-0">
-                <img
+                <SkeletonImage
                   src={avatarImg}
                   alt={PROFILE.fullName}
-                  className="w-20 h-20 rounded-2xl border-[3px] object-cover shadow-xl"
+                  wrapperClassName="w-20 h-20 rounded-2xl border-[3px] overflow-hidden shadow-xl"
+                  className="w-full h-full object-cover"
                   style={{ borderColor: theme.swatches[3], backgroundColor: theme.swatches[0] }}
                 />
                 <span
