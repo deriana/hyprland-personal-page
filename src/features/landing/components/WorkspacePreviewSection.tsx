@@ -392,6 +392,10 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                           decoding="async"
                           className="w-full h-full object-cover"
                         />
+                        <div
+                          className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent"
+                          aria-hidden="true"
+                        />
                         <span
                           className="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-full text-[7px] font-extrabold tracking-wider"
                           style={{
@@ -423,7 +427,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                               style={{ borderColor: theme.swatches[0] }}
                             />
                           </div>
-                          <div className="min-w-0">
+                          <div className="min-w-0 pt-4">
                             <p className="text-[11px] font-extrabold truncate leading-tight">
                               {PROFILE.name}
                             </p>
