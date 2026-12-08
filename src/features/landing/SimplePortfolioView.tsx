@@ -295,6 +295,10 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
         <img
           src={activeWallpaper}
           alt=""
+          width={1920}
+          height={1080}
+          loading="eager"
+          decoding="async"
           referrerPolicy="no-referrer"
           className={`w-full h-full object-cover scale-105 blur-[6px] grayscale transition-opacity duration-300 ${
             isLight ? 'opacity-[0.38] contrast-110' : 'opacity-25'

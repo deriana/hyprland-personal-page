@@ -242,6 +242,10 @@ export const MobileShell: React.FC<MobileShellProps> = ({
             <img
               src={profileBanner}
               alt="Profile banner"
+              width={400}
+              height={144}
+              loading="eager"
+              decoding="async"
               className="w-full h-full object-cover object-center"
             />
             <div
@@ -257,6 +261,10 @@ export const MobileShell: React.FC<MobileShellProps> = ({
                 <img
                   src={avatarImg}
                   alt={PROFILE.fullName}
+                  width={56}
+                  height={56}
+                  loading="eager"
+                  decoding="async"
                   className="w-14 h-14 rounded-2xl border-2 object-cover shadow-md"
                   style={{ borderColor: theme.swatches[3] }}
                 />

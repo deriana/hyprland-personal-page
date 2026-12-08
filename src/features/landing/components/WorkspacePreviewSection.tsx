@@ -318,6 +318,10 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                         <img
                           src={profileBannerImg}
                           alt=""
+                          width={360}
+                          height={120}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover"
                         />
                         <span
@@ -336,6 +340,10 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                             <img
                               src={avatarImg}
                               alt={PROFILE.name}
+                              width={36}
+                              height={36}
+                              loading="lazy"
+                              decoding="async"
                               className="w-9 h-9 rounded-xl object-cover ring-2"
                               style={{ ['--tw-ring-color' as string]: theme.swatches[3] }}
                             />

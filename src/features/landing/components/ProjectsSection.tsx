@@ -194,7 +194,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                 onSelectProject(project);
               }
             }}
-            className="rounded-3xl flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:border-white/20 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4E4E7]"
+            className="min-w-0 rounded-3xl flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:border-white/20 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4E4E7]"
           >
             <div>
               <div className="aspect-video w-full overflow-hidden bg-[#121215] relative">
@@ -221,12 +221,12 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                 </div>
               </div>
 
-              <div className="p-5 sm:p-6 flex flex-col gap-3">
-                <div>
-                  <h3 className={`text-[19px] leading-[26px] font-semibold ${neutral.textHighlight}`}>
+              <div className="p-5 sm:p-6 flex flex-col gap-3 min-w-0">
+                <div className="min-w-0">
+                  <h3 className={`text-[19px] leading-[26px] font-semibold break-words ${neutral.textHighlight}`}>
                     {project.name}
                   </h3>
-                  <p className={`text-[13px] leading-[20px] mt-1 line-clamp-2 ${neutral.textSecondary}`}>
+                  <p className={`text-[13px] leading-[20px] mt-1 line-clamp-2 break-words ${neutral.textSecondary}`}>
                     {project.tagline}
                   </p>
                 </div>
