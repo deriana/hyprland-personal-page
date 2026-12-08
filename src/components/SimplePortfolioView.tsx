@@ -1,16 +1,20 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
+  ArrowUpRight,
   Briefcase,
   Calendar,
   Camera,
   Cloud,
+  CloudRain,
   Code2,
   Contrast,
+  Copy,
   ExternalLink,
   FileText,
   FolderOpen,
   Globe,
+  Heart,
   LayoutGrid,
   Mail,
   MapPin,
@@ -18,16 +22,21 @@ import {
   Music2,
   Palette,
   Power,
+  RefreshCw,
+  RotateCcw,
   Search,
   Server,
+  Shuffle,
   Smartphone,
   Sparkles,
+  Sun,
   Terminal,
   User,
   Volume2,
   X,
 } from 'lucide-react';
 import avatarImg from '../assets/avatar.jpg';
+import profileBannerImg from '../assets/profile-banner.jpg';
 import wallpaperImg from '../assets/wallpaper.jpg';
 import { PROFILE, PROJECTS, type ProjectItem } from '../data/portfolio';
 import type { ThemePalette } from '../data/themes';
@@ -914,28 +923,27 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                 </div>
 
                 {/* Mini 3-Column Desktop Widgets + Center Clock */}
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center flex-1">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-start flex-1">
                   {/* Left Column Widgets */}
-                  <div className="md:col-span-3 flex flex-col gap-2.5">
+                  <div className="md:col-span-3 flex flex-col gap-2 max-w-[235px] w-full">
                     {/* Mini Profile Widget */}
                     <div
                       className="rounded-2xl overflow-hidden backdrop-blur-xl shadow-lg"
                       style={{
-                        backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 84%, transparent)`,
+                        backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 86%, transparent)`,
                         color: theme.swatches[4],
                       }}
                     >
                       <div className="relative h-12 overflow-hidden">
                         <img
-                          src={activeWallpaper}
+                          src={profileBannerImg}
                           alt=""
-                          referrerPolicy="no-referrer"
-                          className="w-full h-full object-cover opacity-80"
+                          className="w-full h-full object-cover"
                         />
                         <span
-                          className="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-full text-[8px] font-bold"
+                          className="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-full text-[7px] font-extrabold tracking-wider"
                           style={{
-                            backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 80%, transparent)`,
+                            backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 82%, transparent)`,
                             color: theme.swatches[4],
                           }}
                         >
@@ -944,18 +952,24 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                       </div>
                       <div className="p-2.5 -mt-5 relative">
                         <div className="flex items-end gap-2">
-                          <img
-                            src={avatarImg}
-                            alt={PROFILE.name}
-                            className="w-9 h-9 rounded-xl object-cover ring-2"
-                            style={{ ['--tw-ring-color' as string]: theme.swatches[3] }}
-                          />
+                          <div className="relative shrink-0">
+                            <img
+                              src={avatarImg}
+                              alt={PROFILE.name}
+                              className="w-9 h-9 rounded-xl object-cover ring-2"
+                              style={{ ['--tw-ring-color' as string]: theme.swatches[3] }}
+                            />
+                            <span
+                              className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2"
+                              style={{ borderColor: theme.swatches[0] }}
+                            />
+                          </div>
                           <div className="min-w-0">
                             <p className="text-[11px] font-extrabold truncate leading-tight">
                               {PROFILE.name}
                             </p>
-                            <p className="text-[9px] opacity-70 truncate">
-                              @cachyos-x8664 · Bandung
+                            <p className="text-[8px] opacity-70 truncate">
+                              @cachyos-x8664 • Bandung
                             </p>
                           </div>
                         </div>
@@ -967,11 +981,11 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                           ].map((st) => (
                             <div
                               key={st.k}
-                              className="rounded-lg py-1 px-1"
+                              className="rounded-full py-1 px-1"
                               style={{ backgroundColor: 'rgba(255,255,255,0.06)' }}
                             >
-                              <div className="text-[7px] opacity-60">{st.k}</div>
-                              <div className="text-[9px] font-bold truncate">{st.v}</div>
+                              <div className="text-[6.5px] opacity-60">{st.k}</div>
+                              <div className="text-[8.5px] font-bold truncate">{st.v}</div>
                             </div>
                           ))}
                         </div>
@@ -985,7 +999,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                             <div
                               key={act.label}
                               title={act.label}
-                              className="group/tip relative h-5 rounded-lg flex items-center justify-center"
+                              className="group/tip relative h-5 rounded-xl flex items-center justify-center"
                               style={
                                 i === 3
                                   ? { backgroundColor: theme.swatches[3], color: theme.swatches[0] }
@@ -1013,24 +1027,42 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                     <div
                       className="hidden lg:block rounded-2xl p-2.5 backdrop-blur-xl shadow-lg"
                       style={{
-                        backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 84%, transparent)`,
+                        backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 86%, transparent)`,
                         color: theme.swatches[4],
                       }}
                     >
-                      <div className="flex items-center justify-between text-[10px] font-extrabold mb-1.5">
-                        <span>December 2026</span>
-                        <span className="opacity-60 text-[9px]">‹ ›</span>
+                      <div className="flex items-center justify-between mb-1.5">
+                        <div>
+                          <div className="text-[7px] opacity-55 leading-none">2026</div>
+                          <div className="text-[11px] font-extrabold leading-tight">December</div>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <span
+                            className="w-4 h-4 rounded-full flex items-center justify-center text-[9px] opacity-75"
+                            style={{ backgroundColor: 'rgba(255,255,255,0.08)' }}
+                          >
+                            ‹
+                          </span>
+                          <span
+                            className="w-4 h-4 rounded-full flex items-center justify-center text-[9px] opacity-75"
+                            style={{ backgroundColor: 'rgba(255,255,255,0.08)' }}
+                          >
+                            ›
+                          </span>
+                        </div>
                       </div>
-                      <div className="grid grid-cols-7 gap-0.5 text-center text-[8px] font-mono-code">
+                      <div className="grid grid-cols-7 gap-y-0.5 text-center text-[8px] font-mono-code">
                         {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => (
-                          <span key={i} className="opacity-50">
+                          <span key={i} className="opacity-50 pb-0.5">
                             {d}
                           </span>
                         ))}
-                        {Array.from({ length: 14 }, (_, i) => i + 1).map((day) => (
+                        <span />
+                        <span />
+                        {Array.from({ length: 31 }, (_, i) => i + 1).map((day) => (
                           <span
                             key={day}
-                            className="py-0.5 rounded-full"
+                            className="mx-auto w-4 h-4 flex items-center justify-center rounded-full"
                             style={
                               day === 8
                                 ? {
@@ -1051,27 +1083,49 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                     <div
                       className="rounded-2xl p-2.5 backdrop-blur-xl shadow-lg"
                       style={{
-                        backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 84%, transparent)`,
+                        backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 86%, transparent)`,
                         color: theme.swatches[4],
                       }}
                     >
-                      <div className="flex items-center justify-between text-[10px] font-bold mb-1.5">
+                      <div className="flex items-center justify-between text-[9px] font-bold mb-1.5">
                         <span className="inline-flex items-center gap-1">
-                          <Palette className="w-3 h-3" style={{ color: theme.swatches[3] }} />
+                          <Palette className="w-2.5 h-2.5" style={{ color: theme.swatches[3] }} />
                           <span>Palette</span>
                         </span>
-                        <span className="text-[8px] opacity-75 truncate max-w-[90px]">
+                        <span className="text-[7.5px] opacity-75 truncate max-w-[90px]">
                           ✓ {theme.name}
                         </span>
                       </div>
+
+                      {/* Segmented Tabs: Sync Wallpaper | Random */}
+                      <div
+                        className="grid grid-cols-2 rounded-full p-0.5 mb-2 text-[7.5px] font-bold text-center"
+                        style={{ backgroundColor: 'rgba(255,255,255,0.06)' }}
+                      >
+                        <span
+                          className="py-0.5 rounded-full"
+                          style={{ backgroundColor: 'rgba(255,255,255,0.1)' }}
+                        >
+                          Sync Wallpaper
+                        </span>
+                        <span className="py-0.5 opacity-65">Random</span>
+                      </div>
+
+                      {/* 5 Swatches + Hex labels */}
                       <div className="grid grid-cols-5 gap-1">
                         {theme.swatches.map((hex) => (
                           <div
                             key={hex}
                             title={`Theme Swatch: ${hex}`}
-                            className="group/tip relative h-5 rounded-md border border-white/15"
-                            style={{ backgroundColor: hex }}
+                            className="group/tip relative flex flex-col items-center gap-0.5"
                           >
+                            <div
+                              className="w-full h-5 rounded-md border border-white/15"
+                              style={{ backgroundColor: hex }}
+                            />
+                            <span className="text-[6px] font-mono-code opacity-65">
+                              {hex.replace('#', '')}
+                            </span>
                             <span
                               className="pointer-events-none opacity-0 group-hover/tip:opacity-100 transition-opacity duration-150 absolute left-1/2 -translate-x-1/2 bottom-full mb-1 px-1.5 py-0.5 rounded text-[8px] font-mono-code whitespace-nowrap z-30 border shadow-md"
                               style={{
@@ -1085,11 +1139,46 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                           </div>
                         ))}
                       </div>
+
+                      {/* Bottom Row: Shuffle + Heart, Copy, Undo */}
+                      <div className="flex items-center gap-1 mt-2">
+                        <div
+                          className="flex-1 py-1 rounded-full flex items-center justify-center gap-1 text-[8px] font-bold"
+                          style={{ backgroundColor: 'rgba(255,255,255,0.08)' }}
+                        >
+                          <Shuffle className="w-2.5 h-2.5" />
+                          <span>Shuffle</span>
+                        </div>
+                        {[
+                          { Icon: Heart, tip: 'Save Favorite' },
+                          { Icon: Copy, tip: 'Copy Hex Palette' },
+                          { Icon: RotateCcw, tip: 'Undo Theme' },
+                        ].map((b) => (
+                          <span
+                            key={b.tip}
+                            title={b.tip}
+                            className="group/tip relative w-5 h-5 rounded-full flex items-center justify-center"
+                            style={{ backgroundColor: 'rgba(255,255,255,0.08)' }}
+                          >
+                            <b.Icon className="w-2.5 h-2.5 opacity-80" />
+                            <span
+                              className="pointer-events-none opacity-0 group-hover/tip:opacity-100 transition-opacity duration-150 absolute left-1/2 -translate-x-1/2 bottom-full mb-1 px-1.5 py-0.5 rounded text-[8px] whitespace-nowrap z-30 border shadow-md"
+                              style={{
+                                backgroundColor: theme.swatches[0],
+                                color: theme.swatches[4],
+                                borderColor: `color-mix(in srgb, ${theme.swatches[3]} 35%, transparent)`,
+                              }}
+                            >
+                              {b.tip}
+                            </span>
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
 
-                  {/* Center Hero Clock */}
-                  <div className="md:col-span-6 flex flex-col items-center justify-center py-6 text-center">
+                  {/* Center Hero Clock (Dead Center) */}
+                  <div className="md:col-span-6 self-center flex flex-col items-center justify-center py-6 text-center">
                     <div
                       className="text-[52px] sm:text-[68px] font-black tracking-tight leading-none drop-shadow-[0_6px_24px_rgba(0,0,0,0.45)] tabular-nums"
                       style={{ color: theme.swatches[4] }}
@@ -1108,24 +1197,63 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                   </div>
 
                   {/* Right Column Widgets */}
-                  <div className="md:col-span-3 flex flex-col gap-2.5">
-                    {/* Mini Weather Widget */}
+                  <div className="md:col-span-3 md:ml-auto flex flex-col gap-2 max-w-[235px] w-full">
+                    {/* Mini Weather Widget (Colored top + dark 4-slot hourly strip) */}
                     <div
-                      className="rounded-2xl p-3 backdrop-blur-xl shadow-lg"
+                      className="rounded-2xl overflow-hidden backdrop-blur-xl shadow-lg"
                       style={{
-                        backgroundColor: `color-mix(in srgb, ${theme.swatches[3]} 88%, white)`,
-                        color: theme.swatches[0],
+                        backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 86%, transparent)`,
+                        color: theme.swatches[4],
                       }}
                     >
-                      <div className="flex items-start justify-between">
-                        <div>
-                          <div className="text-[8px] font-extrabold uppercase tracking-wider opacity-75">
-                            Cloudy
+                      <div
+                        className="p-2.5"
+                        style={{
+                          backgroundColor: `color-mix(in srgb, ${theme.swatches[3]} 88%, white)`,
+                          color: theme.swatches[0],
+                        }}
+                      >
+                        <div className="flex items-start justify-between">
+                          <div>
+                            <div className="text-[7.5px] font-extrabold uppercase tracking-wider opacity-75">
+                              Cloudy
+                            </div>
+                            <div className="text-[20px] font-black leading-tight">23°C</div>
                           </div>
-                          <div className="text-[22px] font-black leading-tight">24°C</div>
-                          <div className="text-[9px] font-bold opacity-80">Bandung</div>
+                          <div className="flex flex-col items-end gap-0.5">
+                            <span
+                              className="w-6 h-6 rounded-full flex items-center justify-center"
+                              style={{
+                                backgroundColor: theme.swatches[0],
+                                color: theme.swatches[3],
+                              }}
+                            >
+                              <Sun className="w-3.5 h-3.5" />
+                            </span>
+                            <span className="text-[7px] font-bold opacity-75">↑ 30° ↓ 20°</span>
+                          </div>
                         </div>
-                        <Cloud className="w-5 h-5 opacity-80" />
+                        <div className="flex items-center justify-between text-[8px] font-bold mt-1.5 pt-1 border-t border-black/10 opacity-80">
+                          <span className="inline-flex items-center gap-0.5">
+                            <MapPin className="w-2.5 h-2.5" /> Bandung
+                          </span>
+                          <RefreshCw className="w-2.5 h-2.5" />
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-4 gap-1 p-2 text-center text-[7.5px]">
+                        {[
+                          { t: '2 AM', temp: '21°', Icon: Cloud },
+                          { t: '5 AM', temp: '21°', Icon: Cloud },
+                          { t: '8 AM', temp: '25°', Icon: CloudRain },
+                          { t: '11 AM', temp: '27°', Icon: CloudRain },
+                        ].map((h) => (
+                          <div key={h.t} className="flex flex-col items-center gap-0.5 py-0.5">
+                            <span className="opacity-65">{h.t}</span>
+                            <h.Icon className="w-2.5 h-2.5 opacity-85" />
+                            <span className="font-bold">{h.temp}</span>
+                          </div>
+                        ))}
                       </div>
                     </div>
 
@@ -1133,36 +1261,54 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                     <div
                       className="rounded-2xl p-2.5 backdrop-blur-xl shadow-lg flex flex-col gap-1.5"
                       style={{
-                        backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 84%, transparent)`,
+                        backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 86%, transparent)`,
                         color: theme.swatches[4],
                       }}
                     >
-                      <div className="flex items-center justify-between text-[10px] font-extrabold px-0.5">
+                      <div className="flex items-center justify-between text-[9.5px] font-extrabold px-0.5">
                         <span>Socials &amp; Contact</span>
-                        <span className="text-[8px] opacity-65">Message</span>
+                        <span
+                          className="px-1.5 py-0.5 rounded-full text-[7px] font-bold"
+                          style={{ backgroundColor: 'rgba(255,255,255,0.08)' }}
+                        >
+                          Message
+                        </span>
                       </div>
                       {[
-                        { name: 'GitHub', handle: '@deriana' },
-                        { name: 'Instagram', handle: '@deryana.dev' },
-                        { name: 'LinkedIn', handle: 'in/deryana' },
+                        { name: 'GitHub', handle: '@deriana', Icon: Code2 },
+                        { name: 'Instagram', handle: '@deryana.dev', Icon: Camera },
+                        { name: 'LinkedIn', handle: '/in/deryana-ma-ruf...', Icon: Briefcase },
+                        { name: 'Hugging Face', handle: '@deriana', Icon: Sparkles },
                       ].map((s) => (
                         <div
                           key={s.name}
-                          className="px-2 py-1 rounded-lg flex items-center justify-between text-[9px]"
+                          className="px-2 py-1 rounded-xl flex items-center justify-between gap-2 text-[8.5px]"
                           style={{ backgroundColor: 'rgba(255,255,255,0.06)' }}
                         >
-                          <span className="font-bold">{s.name}</span>
-                          <span className="opacity-65 truncate">{s.handle}</span>
+                          <div className="flex items-center gap-1.5 min-w-0">
+                            <span
+                              className="w-4 h-4 rounded-full flex items-center justify-center shrink-0"
+                              style={{ backgroundColor: 'rgba(255,255,255,0.1)' }}
+                            >
+                              <s.Icon className="w-2.5 h-2.5" />
+                            </span>
+                            <div className="min-w-0 leading-tight">
+                              <div className="font-bold truncate">{s.name}</div>
+                              <div className="text-[7px] opacity-65 truncate">{s.handle}</div>
+                            </div>
+                          </div>
+                          <ArrowUpRight className="w-2.5 h-2.5 opacity-55 shrink-0" />
                         </div>
                       ))}
                       <div
-                        className="mt-0.5 py-1.5 px-2 rounded-full text-center text-[9px] font-extrabold truncate"
+                        className="mt-0.5 py-1.5 px-2 rounded-full inline-flex items-center justify-center gap-1 text-[8.5px] font-extrabold truncate"
                         style={{
                           backgroundColor: theme.swatches[3],
                           color: theme.swatches[0],
                         }}
                       >
-                        {PROFILE.email}
+                        <Mail className="w-2.5 h-2.5 shrink-0" />
+                        <span className="truncate">{PROFILE.email}</span>
                       </div>
                     </div>
                   </div>
@@ -1222,6 +1368,24 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                         </span>
                       </span>
                     ))}
+                    <span className="hidden sm:inline-block w-px h-3.5 bg-white/15" aria-hidden="true" />
+                    <span
+                      title="Shutdown / Back to Landing Page"
+                      className="group/tip relative hidden sm:inline-flex items-center gap-1 text-rose-300"
+                    >
+                      <Power className="w-3 h-3" />
+                      <span>Exit</span>
+                      <span
+                        className="pointer-events-none opacity-0 group-hover/tip:opacity-100 transition-opacity duration-150 absolute left-1/2 -translate-x-1/2 bottom-full mb-1.5 px-2 py-0.5 rounded-md text-[9px] whitespace-nowrap z-30 border shadow-md"
+                        style={{
+                          backgroundColor: theme.swatches[0],
+                          color: theme.swatches[4],
+                          borderColor: `color-mix(in srgb, ${theme.swatches[3]} 35%, transparent)`,
+                        }}
+                      >
+                        Return to Landing Page
+                      </span>
+                    </span>
                     <span className="sm:hidden text-[10px] opacity-85">Tap to Enter Hyprland OS</span>
                   </div>
                 </div>
