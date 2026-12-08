@@ -188,7 +188,7 @@ const STATUS_BADGE_COLORS: Record<string, string> = {
   Featured: '',
 };
 
-const PROFILE_PHOTO_URL = 'https://www.deryana.my.id/profile-opt.webp';
+const PROFILE_PHOTO_URL = '/profile-opt.webp';
 const PROJECTS_PER_PAGE = 4;
 
 const HELLO_SNIPPETS = [
@@ -235,6 +235,8 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [projectPage, setProjectPage] = useState<number>(1);
   const [profilePhotoSrc, setProfilePhotoSrc] = useState<string>(PROFILE_PHOTO_URL);
+  const [avatarFlipped, setAvatarFlipped] = useState(false);
+  const avatarClickTimerRef = useRef<number | null>(null);
   const [expandAnim, setExpandAnim] = useState<{
     top: number;
     left: number;
@@ -738,27 +740,62 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                     <div className="flex items-end justify-between gap-4">
                       <button
                         type="button"
-                        onClick={() =>
-                          setPreviewMedia({
-                            src: profilePhotoSrc,
-                            alt: PROFILE.fullName,
-                            title: PROFILE.fullName,
-                            subtitle: PROFILE.role,
-                          })
-                        }
-                        aria-label="Preview profile photo"
-                        className="group relative rounded-[20px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4E4E7]"
+                        onClick={() => {
+                          if (avatarClickTimerRef.current) {
+                            window.clearTimeout(avatarClickTimerRef.current);
+                          }
+                          avatarClickTimerRef.current = window.setTimeout(() => {
+                            avatarClickTimerRef.current = null;
+                            setPreviewMedia({
+                              src: avatarFlipped ? avatarImg : profilePhotoSrc,
+                              alt: PROFILE.fullName,
+                              title: PROFILE.fullName,
+                              subtitle: PROFILE.role,
+                            });
+                          }, 220);
+                        }}
+                        onDoubleClick={() => {
+                          if (avatarClickTimerRef.current) {
+                            window.clearTimeout(avatarClickTimerRef.current);
+                            avatarClickTimerRef.current = null;
+                          }
+                          setAvatarFlipped((prev) => !prev);
+                        }}
+                        title="Click to preview · Double-click to flip"
+                        aria-label="Preview profile photo or double-click to flip"
+                        style={{ perspective: '900px' }}
+                        className="group relative w-24 h-24 rounded-[20px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4E4E7]"
                       >
-                        <img
-                          src={profilePhotoSrc}
-                          alt={PROFILE.fullName}
-                          onError={() => {
-                            if (profilePhotoSrc !== avatarImg) setProfilePhotoSrc(avatarImg);
+                        <div
+                          className="relative w-full h-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                          style={{
+                            transformStyle: 'preserve-3d',
+                            transform: avatarFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
                           }}
-                          className={`w-24 h-24 rounded-[20px] object-cover ring-2 shadow-lg transition-transform duration-200 group-hover:scale-[1.03] ${
-                            isLight ? 'ring-[#18181B] bg-[#E4E4E7]' : 'ring-[#E4E4E7] bg-[#27272A]'
-                          }`}
-                        />
+                        >
+                          <img
+                            src={profilePhotoSrc}
+                            alt={PROFILE.fullName}
+                            onError={() => {
+                              if (profilePhotoSrc !== avatarImg) setProfilePhotoSrc(avatarImg);
+                            }}
+                            style={{ backfaceVisibility: 'hidden' }}
+                            className={`absolute inset-0 w-24 h-24 rounded-[20px] object-cover ring-2 shadow-lg ${
+                              isLight ? 'ring-[#18181B] bg-[#E4E4E7]' : 'ring-[#E4E4E7] bg-[#27272A]'
+                            }`}
+                          />
+                          <img
+                            src={avatarImg}
+                            alt={`${PROFILE.name} anime avatar`}
+                            style={{
+                              backfaceVisibility: 'hidden',
+                              transform: 'rotateY(180deg)',
+                            }}
+                            className={`absolute inset-0 w-24 h-24 rounded-[20px] object-cover ring-2 shadow-lg ${
+                              isLight ? 'ring-[#18181B] bg-[#E4E4E7]' : 'ring-[#E4E4E7] bg-[#27272A]'
+                            }`}
+                          />
+                        </div>
                       </button>
                       <span
                         className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#34D399]/30 font-mono-code text-[11px] text-[#34D399] ${
