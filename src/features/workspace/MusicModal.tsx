@@ -206,6 +206,14 @@ export const MusicModal: React.FC<MusicModalProps> = ({
                 <img
                   src={currentTrack.thumbnail}
                   alt={currentTrack.title}
+                  referrerPolicy="no-referrer"
+                  decoding="async"
+                  onError={(e) => {
+                    const fallback = `https://i.ytimg.com/vi/${currentTrack.videoId}/hqdefault.jpg`;
+                    if (e.currentTarget.src !== fallback) {
+                      e.currentTarget.src = fallback;
+                    }
+                  }}
                   className="w-10 h-10 rounded-lg object-cover shrink-0 border"
                   style={{ borderColor: theme.swatches[3] }}
                 />
@@ -362,13 +370,23 @@ export const MusicModal: React.FC<MusicModalProps> = ({
                 }}
               >
                 <div className="relative w-20 h-12 rounded-lg overflow-hidden shrink-0 bg-black/40">
-                  {item.thumbnail && (
-                    <img
-                      src={item.thumbnail}
-                      alt={item.title}
-                      className="w-full h-full object-cover"
-                    />
-                  )}
+                  <img
+                    src={
+                      item.thumbnail ||
+                      `https://i.ytimg.com/vi/${item.videoId}/hqdefault.jpg`
+                    }
+                    alt={item.title}
+                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                    decoding="async"
+                    onError={(e) => {
+                      const fallback = `https://i.ytimg.com/vi/${item.videoId}/hqdefault.jpg`;
+                      if (e.currentTarget.src !== fallback) {
+                        e.currentTarget.src = fallback;
+                      }
+                    }}
+                    className="w-full h-full object-cover"
+                  />
                   {item.duration && (
                     <span className="absolute bottom-1 right-1 px-1 py-0.5 rounded bg-black/80 text-[10px] font-mono-code text-white">
                       {item.duration}
