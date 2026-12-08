@@ -56,9 +56,6 @@ interface WorkspacePreviewSectionProps {
   currentTrack: MusicTrack | null;
   isPlaying: boolean;
   isMuted: boolean;
-  onTogglePlay: () => void;
-  onToggleMute: () => void;
-  onOpenMusicModal: () => void;
   onBootToOs: () => void;
 }
 
@@ -74,9 +71,6 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
   currentTrack,
   isPlaying,
   isMuted,
-  onTogglePlay,
-  onToggleMute,
-  onOpenMusicModal,
   onBootToOs,
 }) => {
   const [azukiAvatar] = useState<string>(() => pickRandomAzuki());
@@ -227,60 +221,21 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                         App Launcher
                       </span>
                     </div>
-                    <div
-                      title={
-                        currentTrack
-                          ? `${isPlaying ? 'Now Playing' : 'Paused'}: ${currentTrack.title} — ${currentTrack.author}`
-                          : 'Music Player — click to play or search'
-                      }
-                      className="group/tip relative hidden sm:flex items-center gap-1.5 max-w-[195px]"
-                    >
-                      <button
-                        type="button"
-                        onClick={currentTrack ? onTogglePlay : onOpenMusicModal}
-                        aria-label={isPlaying ? 'Pause music' : 'Play or search music'}
-                        className="p-0.5 rounded hover:bg-white/10 cursor-pointer shrink-0"
-                      >
-                        {isPlaying ? (
-                          <Pause className="w-2.5 h-2.5" style={{ color: hypr.iconAccent }} />
-                        ) : (
-                          <Play className="w-2.5 h-2.5" style={{ color: hypr.iconAccent }} />
-                        )}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={onOpenMusicModal}
-                        className="flex items-center gap-1 min-w-0 cursor-pointer hover:underline"
-                      >
-                        <Music2 className="w-3 h-3 shrink-0 opacity-75" />
-                        <span className="truncate">
-                          {currentTrack ? currentTrack.title : '優しい彗星'}
-                        </span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={currentTrack ? onToggleMute : onOpenMusicModal}
-                        aria-label={isMuted ? 'Unmute music' : 'Mute music'}
-                        className="p-0.5 rounded hover:bg-white/10 cursor-pointer shrink-0"
-                      >
-                        {isMuted ? (
-                          <VolumeX className="w-3 h-3 opacity-65" />
-                        ) : (
-                          <Volume2 className="w-3 h-3" style={{ color: hypr.iconAccent }} />
-                        )}
-                      </button>
-                      <span
-                        className="pointer-events-none opacity-0 group-hover/tip:opacity-100 transition-opacity duration-150 absolute left-1/2 -translate-x-1/2 top-full mt-1.5 px-2 py-0.5 rounded-md text-[9px] whitespace-nowrap z-30 border shadow-md"
-                        style={{
-                          backgroundColor: hypr.tooltipBg,
-                          color: hypr.text,
-                          borderColor: `color-mix(in srgb, ${theme.swatches[3]} 35%, transparent)`,
-                        }}
-                      >
-                        {currentTrack
-                          ? `${isPlaying ? 'Playing' : 'Paused'} · ${currentTrack.author}`
-                          : 'Music Player · Click to search'}
+                    <div className="hidden sm:flex items-center gap-1.5 max-w-[195px] pointer-events-none">
+                      {isPlaying ? (
+                        <Pause className="w-2.5 h-2.5 shrink-0" style={{ color: hypr.iconAccent }} />
+                      ) : (
+                        <Play className="w-2.5 h-2.5 shrink-0" style={{ color: hypr.iconAccent }} />
+                      )}
+                      <Music2 className="w-3 h-3 shrink-0 opacity-75" />
+                      <span className="truncate">
+                        {currentTrack ? currentTrack.title : 'Select Music'}
                       </span>
+                      {isMuted ? (
+                        <VolumeX className="w-3 h-3 shrink-0 opacity-65" />
+                      ) : (
+                        <Volume2 className="w-3 h-3 shrink-0" style={{ color: hypr.iconAccent }} />
+                      )}
                     </div>
                   </div>
 

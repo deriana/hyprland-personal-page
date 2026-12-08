@@ -376,9 +376,6 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
               currentTrack={currentTrack}
               isPlaying={isPlaying}
               isMuted={isMuted}
-              onTogglePlay={onTogglePlay}
-              onToggleMute={onToggleMute}
-              onOpenMusicModal={onOpenMusicModal}
               onBootToOs={triggerBootToOs}
             />
           </Suspense>
