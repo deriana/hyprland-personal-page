@@ -97,6 +97,18 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                 <p className={`text-[16px] leading-[26px] ${neutral.textSecondary}`}>
                   Explore the environment where I build, experiment, and engineer software.
                 </p>
+                <a
+                  href="https://github.com/blapples/sekaipop"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center gap-1.5 w-fit font-mono-code text-[11px] transition-opacity opacity-75 hover:opacity-100 ${neutral.textMuted}`}
+                >
+                  <span>Hyprland rice inspired by</span>
+                  <span className={`font-semibold underline underline-offset-2 ${neutral.textPrimary}`}>
+                    blapples/sekaipop
+                  </span>
+                  <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                </a>
               </div>
 
               <button

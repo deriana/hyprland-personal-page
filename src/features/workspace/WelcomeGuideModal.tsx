@@ -139,6 +139,19 @@ export const WelcomeGuideModal: React.FC<WelcomeGuideModalProps> = ({
           </button>
         </div>
 
+        <p className="text-[11px] text-center opacity-70">
+          Hyprland rice reference:{' '}
+          <a
+            href="https://github.com/blapples/sekaipop"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono-code font-semibold underline underline-offset-2 hover:opacity-100"
+            style={{ color: theme.swatches[3] }}
+          >
+            blapples/sekaipop
+          </a>
+        </p>
+
         <div className="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
           <button
             onClick={() => {

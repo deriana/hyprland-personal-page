@@ -212,6 +212,22 @@ export const AboutApp: React.FC<{
                 <span className="font-mono-code font-bold text-[11px]">{spec.v}</span>
               </div>
             ))}
+            <a
+              href="https://github.com/blapples/sekaipop"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-between px-2.5 py-1.5 rounded-xl transition hover:brightness-110"
+              style={{ backgroundColor: 'var(--card-muted)' }}
+            >
+              <span className="opacity-65 text-[11px] font-bold">Rice Ref</span>
+              <span
+                className="font-mono-code font-bold text-[11px] inline-flex items-center gap-1 underline underline-offset-2"
+                style={{ color: theme.swatches[3] }}
+              >
+                blapples/sekaipop
+                <ExternalLink className="w-2.5 h-2.5" />
+              </span>
+            </a>
           </div>
         </div>
       </div>
