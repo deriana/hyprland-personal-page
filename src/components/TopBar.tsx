@@ -6,7 +6,6 @@ import {
   Image as ImageIcon,
   Info,
   LayoutGrid,
-  LayoutList,
   Moon,
   Power,
   Music,
@@ -341,16 +340,22 @@ export const TopBar: React.FC<TopBarProps> = ({
 
       {/* Rendered outside the backdrop-blur-md island so its own backdrop-blur-2xl blurs the desktop behind it */}
       {showNotif && (
-        <div
-          className="pointer-events-auto absolute right-0 top-10 w-80 rounded-2xl p-3.5 z-50 text-xs hypr-window-enter backdrop-blur-2xl saturate-150 shadow-[0_18px_48px_rgba(0,0,0,0.45)]"
-          style={{
-            backgroundColor:
-              colorMode === 'light'
-                ? 'rgba(252, 252, 253, 0.88)'
-                : `color-mix(in srgb, ${theme.swatches[0]} 78%, transparent)`,
-            color: colorMode === 'light' ? theme.swatches[0] : theme.swatches[4],
-          }}
-        >
+        <>
+          <div
+            className="fixed inset-0 z-40 pointer-events-auto"
+            onClick={() => setShowNotif(false)}
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-auto absolute right-0 top-10 w-80 rounded-2xl p-3.5 z-50 text-xs hypr-window-enter backdrop-blur-2xl saturate-150 shadow-[0_18px_48px_rgba(0,0,0,0.45)]"
+            style={{
+              backgroundColor:
+                colorMode === 'light'
+                  ? 'rgba(252, 252, 253, 0.88)'
+                  : `color-mix(in srgb, ${theme.swatches[0]} 78%, transparent)`,
+              color: colorMode === 'light' ? theme.swatches[0] : theme.swatches[4],
+            }}
+          >
             <div className="flex items-center justify-between mb-2.5 pb-2 border-b border-white/10">
               <div className="flex items-center gap-2">
                 <span
@@ -403,10 +408,19 @@ export const TopBar: React.FC<TopBarProps> = ({
                     item.action();
                     setShowNotif(false);
                   }}
-                  className="flex items-center gap-2 px-2.5 py-2 rounded-xl text-left font-bold transition hover:brightness-110 active:scale-95 cursor-pointer"
+                  className={`group flex items-center gap-2 px-2.5 py-2 rounded-xl text-left font-bold transition-all duration-150 border border-transparent hover:-translate-y-0.5 hover:shadow-md active:scale-95 cursor-pointer ${
+                    colorMode === 'light'
+                      ? 'hover:bg-black/10 hover:border-black/10'
+                      : 'hover:bg-white/15 hover:border-white/15'
+                  }`}
                   style={{ backgroundColor: 'var(--card-muted)' }}
                 >
-                  <span style={{ color: theme.swatches[3] }}>{item.icon}</span>
+                  <span
+                    className="transition-transform duration-150 group-hover:scale-110"
+                    style={{ color: iconAccent }}
+                  >
+                    {item.icon}
+                  </span>
                   <span className="truncate">{item.label}</span>
                 </button>
               ))}
@@ -418,7 +432,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                 className="p-2.5 rounded-xl flex items-start gap-2"
                 style={{ backgroundColor: 'var(--card-muted)' }}
               >
-                <LayoutGrid className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: theme.swatches[3] }} />
+                <LayoutGrid className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: iconAccent }} />
                 <div>
                   <p className="font-bold">App Launcher</p>
                   <p className="opacity-70 text-[11px] mt-0.5">
@@ -434,7 +448,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                 className="p-2.5 rounded-xl flex items-start gap-2"
                 style={{ backgroundColor: 'var(--card-muted)' }}
               >
-                <Sparkles className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: theme.swatches[3] }} />
+                <Sparkles className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: iconAccent }} />
                 <div>
                   <p className="font-bold">Personalize Rice</p>
                   <p className="opacity-70 text-[11px] mt-0.5">
@@ -446,29 +460,18 @@ export const TopBar: React.FC<TopBarProps> = ({
 
             <button
               onClick={() => {
-                onSwitchSimpleMode();
-                setShowNotif(false);
-              }}
-              className="mt-2.5 w-full flex items-center justify-center gap-1.5 py-2 rounded-xl text-[11px] font-extrabold transition hover:brightness-110 cursor-pointer"
-              style={{ backgroundColor: theme.swatches[3], color: theme.swatches[0] }}
-            >
-              <LayoutList className="w-3.5 h-3.5" />
-              <span>Switch to Simple Mode</span>
-            </button>
-
-            <button
-              onClick={() => {
                 onResetSession();
                 setShowNotif(false);
               }}
-              className="mt-1.5 w-full flex items-center justify-center gap-1.5 py-2 rounded-xl text-[11px] font-bold text-rose-400 hover:bg-rose-500/15 transition cursor-pointer"
+              className="mt-2.5 w-full flex items-center justify-center gap-1.5 py-2 rounded-xl text-[11px] font-bold text-rose-400 hover:bg-rose-500/15 transition cursor-pointer"
               style={{ backgroundColor: 'var(--card-muted)' }}
             >
               <RotateCcw className="w-3 h-3" />
               <span>Reset Session to Default</span>
             </button>
           </div>
-        )}
+        </>
+      )}
     </header>
   );
 };
