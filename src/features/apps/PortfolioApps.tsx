@@ -32,7 +32,11 @@ import { CategoryIcon, SocialIcon, ToolIcon } from '../../shared/components/Bran
 import { ProjectBanner } from '../../shared/components/ProjectBanner';
 import { SkeletonImage } from '../../shared/components/Skeletons';
 import type { AppId } from '../../types/window';
-import { CAPABILITY_GROUPS, EXPERIENCE_TIMELINE } from '../landing/data/landingData';
+import {
+  CAPABILITY_GROUPS,
+  CERTIFICATIONS,
+  EXPERIENCE_TIMELINE,
+} from '../landing/data/landingData';
 
 /* ---------------- ABOUT APP ---------------- */
 export const AboutApp: React.FC<{
@@ -809,6 +813,33 @@ export const ResumeApp: React.FC<{ theme: ThemePalette }> = ({ theme }) => {
                     ))}
                   </div>
                 )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Certifications & Achievements */}
+      <div
+        className="rounded-2xl border p-4 space-y-2.5"
+        style={{ backgroundColor: 'var(--app-surface)', borderColor: 'var(--card-border)' }}
+      >
+        <h2 className="text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5">
+          Certifications &amp; Achievements
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          {CERTIFICATIONS.map((cert) => (
+            <div
+              key={cert.credentialId}
+              className="p-3 rounded-xl border space-y-1"
+              style={{ backgroundColor: 'var(--card-muted)', borderColor: 'var(--card-border)' }}
+            >
+              <div className="text-xs font-extrabold leading-snug">{cert.title}</div>
+              <div className="text-[11px] opacity-75">
+                {cert.issuer} &bull; {cert.period}
+              </div>
+              <div className="font-mono-code text-[10px] opacity-65">
+                ID: {cert.credentialId}
               </div>
             </div>
           ))}

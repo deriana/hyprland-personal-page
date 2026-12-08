@@ -1,8 +1,14 @@
 import React from 'react';
 import { Code2, Download, ExternalLink, X } from 'lucide-react';
-import { EXPERIENCES, PROFILE, SKILL_GROUPS, type ProjectItem } from '../../../data/portfolio';
+import { PROFILE, PROJECTS, type ProjectItem } from '../../../data/portfolio';
 import { ProjectBanner } from '../../../shared/components/ProjectBanner';
-import type { NeutralTokens, PreviewMediaState } from '../data/landingData';
+import {
+  CAPABILITY_GROUPS,
+  CERTIFICATIONS,
+  EXPERIENCE_TIMELINE,
+  type NeutralTokens,
+  type PreviewMediaState,
+} from '../data/landingData';
 
 interface ProjectDetailModalProps {
   project: ProjectItem | null;
@@ -225,37 +231,33 @@ interface CvModalProps {
 export const CvModal: React.FC<CvModalProps> = ({ open, isLight, neutral, onClose }) => {
   if (!open) return null;
 
+  const workExperiences = EXPERIENCE_TIMELINE.filter((e) => e.org !== 'Lab');
+  const topProjects = PROJECTS.slice(0, 4);
+
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="cv-modal-title"
-      className={`fixed inset-0 z-50 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 ${
+      className={`fixed inset-0 z-50 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 print:static print:p-0 print:bg-white ${
         isLight ? 'bg-black/35' : 'bg-black/75'
       }`}
       onClick={onClose}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="glass-surface rounded-3xl w-full max-w-2xl max-h-[88vh] overflow-y-auto neutral-scroll p-6 sm:p-8 flex flex-col gap-6 shadow-2xl"
+        className="w-full max-w-3xl max-h-[90vh] overflow-y-auto neutral-scroll rounded-2xl shadow-2xl bg-white text-zinc-900 print:max-h-none print:shadow-none print:rounded-none"
       >
-        <div className={`flex flex-wrap items-start justify-between gap-4 pb-5 border-b ${neutral.borderSubtle}`}>
-          <div>
-            <span className={`font-mono-code text-[11px] uppercase tracking-wider ${neutral.textMuted}`}>
-              Curriculum Vitae
-            </span>
-            <h3 id="cv-modal-title" className={`font-display text-2xl font-bold mt-1 ${neutral.textHighlight}`}>
-              {PROFILE.fullName}
-            </h3>
-            <p className={`text-[13px] mt-0.5 ${neutral.textSecondary}`}>
-              {PROFILE.role} • {PROFILE.location}
-            </p>
-          </div>
+        {/* Modal Action Bar (hidden when printing) */}
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 px-6 py-3 bg-zinc-100/95 backdrop-blur border-b border-zinc-200 print:hidden">
+          <span className="font-mono-code text-[11px] uppercase tracking-wider text-zinc-600">
+            ATS Curriculum Vitae Preview
+          </span>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => window.print()}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-[12px] font-semibold cursor-pointer transition-colors ${neutral.primaryBtn}`}
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-[12px] font-semibold bg-zinc-900 text-white hover:bg-zinc-800 transition-colors cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Print / Save PDF</span>
@@ -264,58 +266,116 @@ export const CvModal: React.FC<CvModalProps> = ({ open, isLight, neutral, onClos
               type="button"
               onClick={onClose}
               aria-label="Close CV modal"
-              className={`w-9 h-9 rounded-full flex items-center justify-center border cursor-pointer ${neutral.elevated}`}
+              className={`w-8 h-8 rounded-full flex items-center justify-center border border-zinc-300 bg-white text-zinc-700 hover:bg-zinc-200 cursor-pointer ${neutral.textPrimary}`}
             >
               <X className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
         </div>
 
-        <div className="flex flex-col gap-3">
-          <span className={`font-mono-code text-[11px] uppercase tracking-wider ${neutral.textMuted}`}>
-            Experience
-          </span>
-          <div className="flex flex-col gap-3">
-            {EXPERIENCES.map((exp) => (
-              <div key={`${exp.company}-${exp.period}`} className={`rounded-2xl p-4 border ${neutral.borderSubtle}`}>
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h4 className={`text-[15px] font-semibold ${neutral.textHighlight}`}>{exp.role}</h4>
-                  <span className={`font-mono-code text-[11px] ${neutral.textMuted}`}>{exp.period}</span>
-                </div>
-                <p className={`text-[12px] font-mono-code mt-0.5 ${neutral.textSecondary}`}>
-                  {exp.company} • {exp.location}
-                </p>
-                <p className={`text-[13px] leading-[20px] mt-2 ${neutral.textSecondary}`}>
-                  {exp.summary}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
+        {/* ATS Single-Column CV Sheet */}
+        <div className="p-6 sm:p-10 space-y-6 text-[12.5px] leading-relaxed">
+          {/* Centered Header */}
+          <header className="text-center space-y-1.5">
+            <h3 id="cv-modal-title" className="text-2xl font-bold tracking-tight text-zinc-950">
+              Deryana Ma&apos;ruf
+            </h3>
+            <p className="text-[12px] text-zinc-600">
+              {PROFILE.location} | {PROFILE.email} | {PROFILE.github} | {PROFILE.linkedin}
+            </p>
+            <p className="text-[12px] text-zinc-700 max-w-2xl mx-auto pt-1">
+              Backend, DevOps &amp; AI Systems Engineer specializing in high-throughput Go &amp;
+              Java microservices, Laravel full-stack systems, Kubernetes/Docker infrastructure, and
+              local LLM pipelines. Focused on clean, observable, and production-grade engineering.
+            </p>
+          </header>
 
-        <div className="flex flex-col gap-3">
-          <span className={`font-mono-code text-[11px] uppercase tracking-wider ${neutral.textMuted}`}>
-            Technical Skills
-          </span>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {SKILL_GROUPS.map((group) => (
-              <div key={group.category} className={`rounded-2xl p-4 border ${neutral.borderSubtle}`}>
-                <h4 className={`text-[13px] font-semibold mb-2 ${neutral.textHighlight}`}>
-                  {group.category}
-                </h4>
-                <div className="flex flex-wrap gap-1.5">
-                  {group.items.map((item) => (
-                    <span
-                      key={item.name}
-                      className={`px-2.5 py-0.5 rounded-full text-[11px] font-mono-code border ${neutral.elevated}`}
-                    >
-                      {item.name}
+          {/* Experience */}
+          <section className="space-y-3">
+            <h4 className="text-[14px] font-bold text-zinc-900 border-b border-zinc-300 pb-1">
+              Experience
+            </h4>
+            <div className="space-y-3.5">
+              {workExperiences.map((exp) => (
+                <div key={`${exp.org}-${exp.period}`} className="space-y-1">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <p className="font-bold text-zinc-950">
+                      {exp.role} &bull; <span className="font-normal text-zinc-700">{exp.org}</span>
+                    </p>
+                    <span className="text-[11px] text-zinc-600">
+                      {exp.period} | {exp.badge}
                     </span>
-                  ))}
+                  </div>
+                  <p className="text-zinc-700">{exp.summary}</p>
+                  {exp.bullets.length > 0 && (
+                    <ul className="list-disc pl-5 space-y-0.5 text-zinc-700">
+                      {exp.bullets.map((b) => (
+                        <li key={b}>{b}</li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Selected Engineering Projects */}
+          <section className="space-y-2.5">
+            <h4 className="text-[14px] font-bold text-zinc-900 border-b border-zinc-300 pb-1">
+              Selected Engineering Projects
+            </h4>
+            <ul className="list-disc pl-5 space-y-1.5 text-zinc-700">
+              {topProjects.map((proj) => (
+                <li key={proj.id}>
+                  <span className="font-semibold text-zinc-950">{proj.name}</span> ({proj.year})
+                  &mdash; {proj.tagline}.{' '}
+                  <span className="text-zinc-600">
+                    Stack: {proj.stack.slice(0, 5).join(', ')}.
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* Certifications & Achievements */}
+          <section className="space-y-2.5">
+            <h4 className="text-[14px] font-bold text-zinc-900 border-b border-zinc-300 pb-1">
+              Certifications &amp; Achievements
+            </h4>
+            <ul className="list-disc pl-5 space-y-1 text-zinc-700">
+              {CERTIFICATIONS.map((cert) => (
+                <li key={cert.credentialId}>
+                  <span className="font-semibold text-zinc-950">{cert.title}</span> &mdash;{' '}
+                  {cert.issuer} ({cert.period}) | Credential ID:{' '}
+                  <span className="font-mono-code text-[11px]">{cert.credentialId}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* 3-Column Bottom Grid: Technical Skills & Languages */}
+          <section className="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-1">
+            {CAPABILITY_GROUPS.map((group) => (
+              <div key={group.title} className="space-y-1.5">
+                <h4 className="text-[13px] font-bold text-zinc-900 border-b border-zinc-300 pb-1">
+                  {group.title}
+                </h4>
+                <ul className="list-disc pl-4 space-y-0.5 text-[11.5px] text-zinc-700">
+                  {group.skills.map((skill) => (
+                    <li key={skill.name}>{skill.name}</li>
+                  ))}
+                </ul>
               </div>
             ))}
-          </div>
+          </section>
+
+          <section className="pt-1 border-t border-zinc-200 flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-zinc-600">
+            <span>
+              <strong className="text-zinc-900">Languages:</strong> Indonesian (Native), English
+              (Professional Working)
+            </span>
+            <span className="font-mono-code text-[11px]">deryana.dev</span>
+          </section>
         </div>
       </div>
     </div>

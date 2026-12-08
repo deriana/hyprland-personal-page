@@ -123,6 +123,46 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
   },
 ];
 
+export interface CertificationItem {
+  title: string;
+  issuer: string;
+  period: string;
+  credentialId: string;
+}
+
+export const CERTIFICATIONS: CertificationItem[] = [
+  {
+    title: 'Provincial Finalist, Lomba Kompetensi Siswa (LKS) Web Technologies',
+    issuer: 'West Java',
+    period: 'Jul 2025',
+    credentialId: 'C35C5D1633',
+  },
+  {
+    title: 'Cloud Practitioner Essentials (AWS Cloud)',
+    issuer: 'Dicoding Indonesia',
+    period: 'Dec 2024 — Dec 2027',
+    credentialId: 'KEXLYKE5WZG2',
+  },
+  {
+    title: 'Back-End Development with JavaScript',
+    issuer: 'Dicoding Indonesia',
+    period: 'Dec 2024 — Dec 2027',
+    credentialId: 'L4PQ50Q9VZO1',
+  },
+  {
+    title: 'Artificial Intelligence Fundamentals',
+    issuer: 'Dicoding Indonesia',
+    period: 'Dec 2024 — Dec 2027',
+    credentialId: '1RXY28449XVM',
+  },
+  {
+    title: 'ASEAN Data Science Explorers (ASEAN DSE)',
+    issuer: 'SAP & ASEAN Foundation',
+    period: 'May 2024',
+    credentialId: '3753/SERT/24-DSI-04/V/2024',
+  },
+];
+
 export const EXPERIENCE_TIMELINE = [
   {
     period: '2026 — 2027',
