@@ -38,7 +38,6 @@ import {
   VolumeX,
 } from 'lucide-react';
 import avatarImg from '../../../assets/avatar.webp';
-import profileBannerImg from '../../../assets/profile-banner.webp';
 import { PROFILE } from '../../../data/portfolio';
 import type { ThemePalette } from '../../../data/themes';
 import { SocialIcon } from '../../../shared/components/BrandIcon';
@@ -384,12 +383,13 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                     >
                       <div className="relative h-10 overflow-hidden">
                         <img
-                          src={profileBannerImg}
+                          src={activeWallpaper}
                           alt=""
                           width={360}
                           height={120}
                           loading="lazy"
                           decoding="async"
+                          referrerPolicy="no-referrer"
                           className="w-full h-full object-cover"
                         />
                         <div
@@ -964,8 +964,9 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                 >
                   <div className="h-24 relative overflow-hidden">
                     <img
-                      src={profileBannerImg}
+                      src={activeWallpaper}
                       alt="Profile banner"
+                      referrerPolicy="no-referrer"
                       className="w-full h-full object-cover object-center"
                     />
                     <div

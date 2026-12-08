@@ -648,6 +648,7 @@ export function App() {
         <Suspense fallback={<MobileShellSkeleton />}>
           <MobileShell
             theme={theme}
+            wallpaperUrl={customWallpaperUrl}
             colorMode={colorMode}
             onToggleColorMode={() => setColorMode((m) => (m === 'dark' ? 'light' : 'dark'))}
             onSelectTheme={handleSelectTheme}
@@ -696,6 +697,7 @@ export function App() {
           {showWidgets && (
             <DesktopWidgets
               theme={theme}
+              wallpaperUrl={customWallpaperUrl}
               onSelectTheme={handleSelectTheme}
               onUndoTheme={handleUndoTheme}
               canUndoTheme={themeHistory.length > 1}
@@ -760,7 +762,7 @@ export function App() {
               <FileManagerApp theme={theme} onOpenApp={openApp} />
             )}
             {win.appId === 'about' && (
-              <AboutApp theme={theme} onOpenApp={openApp} />
+              <AboutApp theme={theme} wallpaperUrl={customWallpaperUrl} onOpenApp={openApp} />
             )}
             {win.appId === 'projects' && (
               <ProjectsApp theme={theme} isMaximized={win.isMaximized} />

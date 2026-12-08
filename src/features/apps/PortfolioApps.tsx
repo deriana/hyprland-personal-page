@@ -42,8 +42,9 @@ import {
 /* ---------------- ABOUT APP ---------------- */
 export const AboutApp: React.FC<{
   theme: ThemePalette;
+  wallpaperUrl?: string | null;
   onOpenApp: (appId: AppId) => void;
-}> = ({ theme, onOpenApp }) => {
+}> = ({ theme, wallpaperUrl, onOpenApp }) => {
   const [azukiAvatar] = useState<string>(() => pickRandomAzuki());
   return (
     <div
@@ -58,12 +59,13 @@ export const AboutApp: React.FC<{
       >
         <div className="h-28 sm:h-36 relative overflow-hidden">
           <SkeletonImage
-            src={profileBanner}
+            src={wallpaperUrl || profileBanner}
             alt="Profile banner"
             width={960}
             height={288}
             loading="eager"
             decoding="async"
+            referrerPolicy="no-referrer"
             className="w-full h-full object-cover"
           />
           <div

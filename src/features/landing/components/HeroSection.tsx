@@ -1,7 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { ArrowRight, Download, Gamepad2, Globe, MapPin, RefreshCw, Terminal } from 'lucide-react';
 import avatarImg from '../../../assets/avatar.webp';
-import profileBannerImg from '../../../assets/profile-banner.webp';
 import { PROFILE } from '../../../data/portfolio';
 import { SocialIcon } from '../../../shared/components/BrandIcon';
 import { SkeletonImage } from '../../../shared/components/Skeletons';
@@ -16,6 +15,7 @@ import {
 
 interface HeroSectionProps {
   helloText: string;
+  activeWallpaper: string;
   isLight: boolean;
   neutral: NeutralTokens;
   onNavClick: (id: NavSectionId) => void;
@@ -25,6 +25,7 @@ interface HeroSectionProps {
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   helloText,
+  activeWallpaper,
   isLight,
   neutral,
   onNavClick,
@@ -116,7 +117,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               type="button"
               onClick={() =>
                 onPreviewMedia({
-                  src: profileBannerImg,
+                  src: activeWallpaper,
                   alt: 'Profile header banner',
                   title: 'Workspace Banner',
                   subtitle: 'tty1 // hyprland',
@@ -126,12 +127,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               className="group relative h-36 sm:h-40 w-full overflow-hidden block text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4E4E7]"
             >
               <SkeletonImage
-                src={profileBannerImg}
+                src={activeWallpaper}
                 alt="Profile header banner"
                 width={800}
                 height={320}
                 loading="eager"
                 decoding="async"
+                referrerPolicy="no-referrer"
                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
               />
               <div

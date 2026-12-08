@@ -47,6 +47,7 @@ import { MobileProjectsGallery } from './MobileProjectsGallery';
 
 interface MobileShellProps {
   theme: ThemePalette;
+  wallpaperUrl?: string | null;
   colorMode: 'light' | 'dark';
   onToggleColorMode: () => void;
   onSelectTheme: (theme: ThemePalette) => void;
@@ -88,6 +89,7 @@ const APP_TITLES: Record<AppId, string> = {
 
 export const MobileShell: React.FC<MobileShellProps> = ({
   theme,
+  wallpaperUrl,
   colorMode,
   onToggleColorMode,
   onSelectTheme,
@@ -267,12 +269,13 @@ export const MobileShell: React.FC<MobileShellProps> = ({
         >
           <div className="h-36 relative overflow-hidden">
             <img
-              src={profileBanner}
+              src={wallpaperUrl || profileBanner}
               alt="Profile banner"
               width={400}
               height={144}
               loading="eager"
               decoding="async"
+              referrerPolicy="no-referrer"
               className="w-full h-full object-cover object-center"
             />
             <div
@@ -603,7 +606,7 @@ export const MobileShell: React.FC<MobileShellProps> = ({
           {/* App Content */}
           <div className="flex-1 min-h-0 overflow-hidden">
             {activeApp === 'about' && (
-              <AboutApp theme={theme} onOpenApp={onOpenApp} />
+              <AboutApp theme={theme} wallpaperUrl={wallpaperUrl} onOpenApp={onOpenApp} />
             )}
             {activeApp === 'projects' && (
               <MobileProjectsGallery theme={theme} />

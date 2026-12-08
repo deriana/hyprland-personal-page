@@ -34,6 +34,7 @@ import type { AppId } from '../../types/window';
 
 interface DesktopWidgetsProps {
   theme: ThemePalette;
+  wallpaperUrl?: string | null;
   onSelectTheme: (theme: ThemePalette) => void;
   onUndoTheme: () => void;
   canUndoTheme: boolean;
@@ -51,6 +52,7 @@ function WeatherIcon({ code, className }: { code: number; className?: string }) 
 
 export const DesktopWidgets: React.FC<DesktopWidgetsProps> = ({
   theme,
+  wallpaperUrl,
   onSelectTheme,
   onUndoTheme,
   canUndoTheme,
@@ -210,8 +212,9 @@ export const DesktopWidgets: React.FC<DesktopWidgetsProps> = ({
         <div className="rice-card overflow-hidden shrink-0">
           <div className="h-20 relative overflow-hidden">
             <img
-              src={profileBanner}
+              src={wallpaperUrl || profileBanner}
               alt="Profile banner"
+              referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
             />
             <div
