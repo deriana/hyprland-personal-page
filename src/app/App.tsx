@@ -80,7 +80,7 @@ const APP_META: Record<
 };
 
 const STORAGE_KEYS = {
-  theme: 'hypr_theme',
+  theme: 'hypr_theme_v2',
   colorMode: 'hypr_color_mode',
   wallpaperUrl: 'hypr_wallpaper_url',
   showWidgets: 'hypr_show_widgets',
@@ -100,7 +100,7 @@ function getModeFromPath(): 'desktop' | 'simple' {
 
 export function App() {
   const [themeHistory, setThemeHistory] = useState<ThemePalette[]>(() => [
-    readStorage<ThemePalette>(STORAGE_KEYS.theme, THEME_PALETTES[3]),
+    readStorage<ThemePalette>(STORAGE_KEYS.theme, THEME_PALETTES[4]),
   ]);
   const theme = themeHistory[themeHistory.length - 1];
 
