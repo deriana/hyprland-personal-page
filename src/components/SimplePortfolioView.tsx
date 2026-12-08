@@ -839,7 +839,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
               {/* Miniature Desktop Shell */}
               <div className="relative z-10 p-3 sm:p-4 flex flex-col justify-between gap-3 min-h-[540px] lg:min-h-[580px]">
                 {/* Mini TopBar */}
-                <div className="flex items-center justify-between gap-2 text-[10px] font-semibold">
+                <div className="relative flex items-center justify-between gap-2 text-[10px] font-semibold">
                   {/* Left: Apps + Music */}
                   <div className="flex items-center gap-1.5">
                     <div
@@ -890,7 +890,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                   {/* Center: Clock */}
                   <div
                     title="System Clock & Calendar"
-                    className="group/tip relative px-3 py-1 rounded-full flex items-center gap-1.5 backdrop-blur-md tabular-nums"
+                    className="group/tip relative md:absolute md:left-1/2 md:-translate-x-1/2 px-3 py-1 rounded-full flex items-center gap-1.5 backdrop-blur-md tabular-nums"
                     style={{
                       backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 84%, transparent)`,
                       color: theme.swatches[4],
@@ -1206,7 +1206,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                   </div>
 
                   {/* Center Hero Clock (Dead Center) */}
-                  <div className="md:col-span-6 self-center flex flex-col items-center justify-center py-6 text-center">
+                  <div className="md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 flex flex-col items-center justify-center py-6 md:py-0 text-center pointer-events-none">
                     <div
                       className="text-[52px] sm:text-[68px] font-black tracking-tight leading-none drop-shadow-[0_6px_24px_rgba(0,0,0,0.45)] tabular-nums"
                       style={{ color: theme.swatches[4] }}
@@ -1225,7 +1225,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                   </div>
 
                   {/* Right Column Widgets */}
-                  <div className="md:col-span-3 md:ml-auto flex flex-col gap-2 max-w-[235px] w-full">
+                  <div className="md:col-start-10 md:col-span-3 md:ml-auto flex flex-col gap-2 max-w-[235px] w-full">
                     {/* Mini Weather Widget (Colored top + dark 4-slot hourly strip) */}
                     <div
                       className="rounded-[10px] overflow-hidden backdrop-blur-xl shadow-lg"
