@@ -1,0 +1,254 @@
+import React, { useEffect, useState } from 'react';
+import { Image as ImageIcon, Loader2, RotateCcw, Search, Shuffle, X } from 'lucide-react';
+import type { ThemePalette } from '../../data/themes';
+
+interface BoruPost {
+  id: string;
+  previewUrl: string;
+  fileUrl: string;
+  tags: string;
+  width: number;
+  height: number;
+}
+
+interface WallpaperModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  theme: ThemePalette;
+  onSelectWallpaper: (imageUrl: string, label?: string) => Promise<void> | void;
+  onResetWallpaper: () => void;
+  hasCustomWallpaper: boolean;
+}
+
+export const WallpaperModal: React.FC<WallpaperModalProps> = ({
+  isOpen,
+  onClose,
+  theme,
+  onSelectWallpaper,
+  onResetWallpaper,
+  hasCustomWallpaper,
+}) => {
+  const [query, setQuery] = useState('');
+  const [results, setResults] = useState<BoruPost[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [applyingId, setApplyingId] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const searchWallpapers = async (searchText: string) => {
+    const trimmed = searchText.trim();
+    const qParam = trimmed || 'random';
+
+    if (/^https?:\/\/.+\.(jpe?g|png|webp)(\?.*)?$/i.test(trimmed)) {
+      setApplyingId('direct-url');
+      try {
+        await onSelectWallpaper(
+          `/api/image-proxy?url=${encodeURIComponent(trimmed)}`,
+          'Custom URL'
+        );
+        onClose();
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'Failed to load image URL');
+      } finally {
+        setApplyingId(null);
+      }
+      return;
+    }
+
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await fetch(`/api/booru-search?q=${encodeURIComponent(qParam)}`);
+      const data = await res.json();
+      if (!res.ok || data.error) {
+        throw new Error(data.error || 'Failed to search wallpapers');
+      }
+      setResults(data.results || []);
+      if (!data.results || data.results.length === 0) {
+        setError('No results found. Try another tag or click Shuffle for random.');
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to reach Safebooru');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (isOpen && results.length === 0 && !loading) {
+      searchWallpapers('random');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen]);
+
+  if (!isOpen) return null;
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    searchWallpapers(query);
+  };
+
+  const handlePick = async (post: BoruPost) => {
+    setApplyingId(post.id);
+    setError(null);
+    try {
+      const proxiedUrl = `/api/image-proxy?url=${encodeURIComponent(post.fileUrl)}`;
+      const shortTag = post.tags.split(' ').slice(0, 2).join(' ') || 'Booru Rice';
+      await onSelectWallpaper(proxiedUrl, shortTag);
+      onClose();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to apply wallpaper');
+    } finally {
+      setApplyingId(null);
+    }
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/55 backdrop-blur-sm"
+      onClick={onClose}
+    >
+      <div
+        className="w-full max-w-2xl rounded-2xl border-[2px] shadow-2xl overflow-hidden flex flex-col max-h-[84vh]"
+        style={{
+          backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 92%, transparent)`,
+          borderColor: theme.swatches[3],
+          color: theme.swatches[4],
+        }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Header */}
+        <div
+          className="flex items-center justify-between px-4 py-3 border-b"
+          style={{ borderColor: `color-mix(in srgb, ${theme.swatches[3]} 25%, transparent)` }}
+        >
+          <div className="flex items-center gap-2">
+            <ImageIcon className="w-4 h-4" style={{ color: theme.swatches[3] }} />
+            <span className="font-bold text-sm">Wallpaper Picker (Safebooru)</span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            {hasCustomWallpaper && (
+              <button
+                onClick={() => {
+                  onResetWallpaper();
+                  onClose();
+                }}
+                className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold hover:bg-white/10 transition cursor-pointer"
+                title="Reset to default wallpaper"
+              >
+                <RotateCcw className="w-3 h-3" />
+                <span>Default</span>
+              </button>
+            )}
+            <button
+              onClick={onClose}
+              className="p-1 rounded-full hover:bg-white/10 transition cursor-pointer"
+              title="Close"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Search Input */}
+        <div className="p-4 pb-2">
+          <form onSubmit={handleSubmit} className="flex items-center gap-2">
+            <div
+              className="flex-1 flex items-center gap-2 px-3 py-2 rounded-xl border"
+              style={{
+                backgroundColor: `color-mix(in srgb, ${theme.swatches[1]} 70%, transparent)`,
+                borderColor: `color-mix(in srgb, ${theme.swatches[3]} 35%, transparent)`,
+              }}
+            >
+              <Search className="w-4 h-4 opacity-70 shrink-0" />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search Safebooru tags (e.g. forest, night_sky) or paste an image URL..."
+                className="w-full bg-transparent outline-none text-xs placeholder:opacity-55"
+                autoFocus
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={loading}
+              className="px-4 py-2 rounded-xl text-xs font-bold transition hover:brightness-110 disabled:opacity-60 cursor-pointer flex items-center gap-1.5"
+              style={{
+                backgroundColor: theme.swatches[3],
+                color: theme.swatches[0],
+              }}
+            >
+              {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : 'Search'}
+            </button>
+            <button
+              type="button"
+              disabled={loading}
+              onClick={() => {
+                setQuery('');
+                searchWallpapers('random');
+              }}
+              title="Shuffle Random Safebooru"
+              className="px-3 py-2 rounded-xl text-xs font-bold border transition hover:bg-white/10 disabled:opacity-60 cursor-pointer flex items-center gap-1.5"
+              style={{
+                borderColor: `color-mix(in srgb, ${theme.swatches[3]} 40%, transparent)`,
+              }}
+            >
+              <Shuffle className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Shuffle</span>
+            </button>
+          </form>
+        </div>
+
+        {/* Results Grid */}
+        <div className="p-4 pt-2 overflow-y-auto flex-1">
+          {error && (
+            <div className="mb-3 p-3 rounded-xl text-xs bg-red-500/15 border border-red-400/30 text-red-200">
+              {error}
+            </div>
+          )}
+
+          {loading ? (
+            <div className="flex items-center justify-center py-12 gap-2 text-xs opacity-75">
+              <Loader2 className="w-4 h-4 animate-spin" />
+              <span>Fetching random wallpapers from Safebooru...</span>
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              {results.map((post) => {
+                const isApplying = applyingId === post.id;
+                return (
+                  <button
+                    key={post.id}
+                    onClick={() => handlePick(post)}
+                    disabled={Boolean(applyingId)}
+                    className="group relative aspect-video rounded-xl overflow-hidden border bg-black/40 cursor-pointer transition hover:scale-[1.02]"
+                    style={{
+                      borderColor: `color-mix(in srgb, ${theme.swatches[3]} 30%, transparent)`,
+                    }}
+                  >
+                    <img
+                      src={`/api/image-proxy?url=${encodeURIComponent(post.previewUrl)}`}
+                      alt={post.tags}
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition flex items-end p-2">
+                      <span className="opacity-0 group-hover:opacity-100 transition text-[10px] font-semibold text-white truncate w-full text-left">
+                        {post.width && post.height ? `${post.width}×${post.height}` : 'Set Wallpaper'}
+                      </span>
+                    </div>
+                    {isApplying && (
+                      <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
+                        <Loader2 className="w-5 h-5 animate-spin text-white" />
+                      </div>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
