@@ -655,6 +655,12 @@ export function App() {
             colorMode={colorMode}
             isMobile={isMobile}
             focusHyprlandOnMount={focusHyprlandOnExit}
+            currentTrack={currentTrack}
+            isPlaying={isPlaying}
+            isMuted={isMuted}
+            onTogglePlay={handleTogglePlay}
+            onToggleMute={handleToggleMute}
+            onOpenMusicModal={() => setMusicModalOpen(true)}
             onToggleColorMode={() => setColorMode((m) => (m === 'dark' ? 'light' : 'dark'))}
             onSwitchToDesktop={handleEnterOs}
           />

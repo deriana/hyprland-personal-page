@@ -1,9 +1,11 @@
 import React, { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Disc3, Pause, Play, Search, Volume2, VolumeX } from 'lucide-react';
 import wallpaperImg from '../../assets/wallpaper.webp';
 import type { ProjectItem } from '../../data/portfolio';
 import type { ThemePalette } from '../../data/themes';
 import { ModalOverlaySkeleton } from '../../shared/components/Skeletons';
 import { readStorage } from '../../shared/utils/storage';
+import type { MusicTrack } from '../workspace/MusicModal';
 import { CapabilitiesSection } from './components/CapabilitiesSection';
 import { ContactFooter } from './components/ContactFooter';
 import { HeroSection } from './components/HeroSection';
@@ -39,6 +41,12 @@ interface SimplePortfolioViewProps {
   colorMode: 'light' | 'dark';
   isMobile?: boolean;
   focusHyprlandOnMount?: boolean;
+  currentTrack: MusicTrack | null;
+  isPlaying: boolean;
+  isMuted: boolean;
+  onTogglePlay: () => void;
+  onToggleMute: () => void;
+  onOpenMusicModal: () => void;
   onToggleColorMode: () => void;
   onSwitchToDesktop: () => void;
 }
@@ -49,6 +57,12 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
   colorMode,
   isMobile = false,
   focusHyprlandOnMount = false,
+  currentTrack,
+  isPlaying,
+  isMuted,
+  onTogglePlay,
+  onToggleMute,
+  onOpenMusicModal,
   onToggleColorMode,
   onSwitchToDesktop,
 }) => {
@@ -320,12 +334,15 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
           isLight={isLight}
           isMobile={isMobile}
           mobileMenuOpen={mobileMenuOpen}
+          isPlaying={isPlaying}
+          hasTrack={Boolean(currentTrack)}
           neutral={neutral}
           onToggleMobileMenu={() => setMobileMenuOpen((prev) => !prev)}
           onCloseMobileMenu={() => setMobileMenuOpen(false)}
           onNavClick={handleNavClick}
           onLogoTap={handleLogoTap}
           onToggleColorMode={onToggleColorMode}
+          onOpenMusicModal={onOpenMusicModal}
           onBootToOs={triggerBootToOs}
         />
 
@@ -356,6 +373,12 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
               neutral={neutral}
               hypr={hypr}
               previewRef={previewFrameRef}
+              currentTrack={currentTrack}
+              isPlaying={isPlaying}
+              isMuted={isMuted}
+              onTogglePlay={onTogglePlay}
+              onToggleMute={onToggleMute}
+              onOpenMusicModal={onOpenMusicModal}
               onBootToOs={triggerBootToOs}
             />
           </Suspense>
@@ -396,6 +419,87 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
             onClose={() => setCvModalOpen(false)}
           />
         </Suspense>
+      )}
+
+      {currentTrack && (
+        <div
+          className={`fixed bottom-4 right-4 z-40 max-w-[calc(100vw-2rem)] sm:max-w-xs rounded-full border pl-2 pr-2.5 py-1.5 shadow-2xl backdrop-blur-2xl flex items-center gap-2.5 ${
+            isLight
+              ? 'bg-white/90 border-black/10 text-[#18181B]'
+              : 'bg-[#121216]/90 border-white/15 text-[#F4F4F5]'
+          }`}
+        >
+          <button
+            type="button"
+            onClick={onOpenMusicModal}
+            title="Open Music Player & Search"
+            className="flex items-center gap-2 min-w-0 flex-1 text-left cursor-pointer group"
+          >
+            <div className="relative w-8 h-8 rounded-full overflow-hidden shrink-0 border border-white/15 bg-black/30 flex items-center justify-center">
+              {currentTrack.thumbnail ? (
+                <img
+                  src={currentTrack.thumbnail}
+                  alt={currentTrack.title}
+                  referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    const fallback = `https://i.ytimg.com/vi/${currentTrack.videoId}/hqdefault.jpg`;
+                    if (e.currentTarget.src !== fallback) e.currentTarget.src = fallback;
+                  }}
+                  className={`w-full h-full object-cover ${isPlaying ? 'animate-spin' : ''}`}
+                  style={{ animationDuration: '8s' }}
+                />
+              ) : (
+                <Disc3 className={`w-4 h-4 ${isPlaying ? 'animate-spin' : ''}`} />
+              )}
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="text-[11.5px] font-semibold truncate group-hover:underline">
+                {currentTrack.title}
+              </p>
+              <p className={`text-[10px] truncate ${neutral.textMuted}`}>
+                {isPlaying ? 'Playing' : 'Paused'} &middot; {currentTrack.author}
+              </p>
+            </div>
+          </button>
+
+          <div className="flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              onClick={onTogglePlay}
+              aria-label={isPlaying ? 'Pause music' : 'Play music'}
+              title={isPlaying ? 'Pause' : 'Play'}
+              className={`w-8 h-8 rounded-full flex items-center justify-center transition cursor-pointer ${neutral.primaryBtn}`}
+            >
+              {isPlaying ? (
+                <Pause className="w-3.5 h-3.5" aria-hidden="true" />
+              ) : (
+                <Play className="w-3.5 h-3.5 ml-0.5" aria-hidden="true" />
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={onToggleMute}
+              aria-label={isMuted ? 'Unmute music' : 'Mute music'}
+              title={isMuted ? 'Unmute' : 'Mute'}
+              className={`w-8 h-8 rounded-full border flex items-center justify-center transition cursor-pointer ${neutral.elevated}`}
+            >
+              {isMuted ? (
+                <VolumeX className="w-3.5 h-3.5" aria-hidden="true" />
+              ) : (
+                <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={onOpenMusicModal}
+              aria-label="Search music"
+              title="Search music"
+              className={`w-8 h-8 rounded-full border flex items-center justify-center transition cursor-pointer ${neutral.elevated}`}
+            >
+              <Search className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
       )}
 
       {logoAchievement && (

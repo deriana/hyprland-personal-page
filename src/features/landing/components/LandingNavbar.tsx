@@ -1,5 +1,5 @@
 import React from 'react';
-import { Contrast, Menu, Smartphone, Terminal, X } from 'lucide-react';
+import { Contrast, Disc3, Menu, Smartphone, Terminal, X } from 'lucide-react';
 import { BrandLogo } from '../../../shared/components/BrandLogo';
 import { NAV_ITEMS, type NavSectionId, type NeutralTokens } from '../data/landingData';
 
@@ -8,12 +8,15 @@ interface LandingNavbarProps {
   isLight: boolean;
   isMobile: boolean;
   mobileMenuOpen: boolean;
+  isPlaying: boolean;
+  hasTrack: boolean;
   neutral: NeutralTokens;
   onToggleMobileMenu: () => void;
   onCloseMobileMenu: () => void;
   onNavClick: (id: NavSectionId) => void;
   onLogoTap: () => void;
   onToggleColorMode: () => void;
+  onOpenMusicModal: () => void;
   onBootToOs: () => void;
 }
 
@@ -22,12 +25,15 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
   isLight,
   isMobile,
   mobileMenuOpen,
+  isPlaying,
+  hasTrack,
   neutral,
   onToggleMobileMenu,
   onCloseMobileMenu,
   onNavClick,
   onLogoTap,
   onToggleColorMode,
+  onOpenMusicModal,
   onBootToOs,
 }) => (
   <header className="sticky top-4 z-40 px-4 sm:px-6">
@@ -74,6 +80,28 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
 
       {/* Right Actions */}
       <div className="flex items-center gap-2.5">
+        <button
+          type="button"
+          onClick={onOpenMusicModal}
+          aria-label="Open music player and search"
+          title={isPlaying ? 'Music playing — click to control or search' : 'Music Player'}
+          className={`relative inline-flex items-center justify-center w-9 h-9 rounded-full border transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4E4E7] ${neutral.elevated}`}
+        >
+          <Disc3
+            className={`w-4 h-4 ${isPlaying ? 'animate-spin' : ''}`}
+            style={{ animationDuration: '4s' }}
+            aria-hidden="true"
+          />
+          {hasTrack && (
+            <span
+              aria-hidden="true"
+              className={`absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border-2 ${
+                isLight ? 'border-[#F5F5F7]' : 'border-[#0B0B0D]'
+              } ${isPlaying ? 'bg-emerald-500 animate-pulse' : 'bg-zinc-400'}`}
+            />
+          )}
+        </button>
+
         <button
           type="button"
           onClick={onToggleColorMode}
