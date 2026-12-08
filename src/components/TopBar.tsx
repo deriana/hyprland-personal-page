@@ -8,6 +8,7 @@ import {
   LayoutGrid,
   LayoutList,
   Moon,
+  Power,
   Music,
   Pause,
   Play,
@@ -252,10 +253,11 @@ export const TopBar: React.FC<TopBarProps> = ({
           </button>
           <button
             onClick={onSwitchSimpleMode}
-            title="Switch to Simple Portfolio Mode"
-            className="p-1 rounded-full hover:bg-white/10 transition cursor-pointer"
+            title="Shutdown / Back to Landing Page"
+            aria-label="Shutdown and return to landing page"
+            className="p-1 rounded-full hover:bg-rose-500/20 text-rose-300 hover:text-rose-200 transition cursor-pointer"
           >
-            <LayoutList className="w-3.5 h-3.5" style={{ color: theme.swatches[3] }} />
+            <Power className="w-3.5 h-3.5" />
           </button>
           <button
             onClick={onToggleColorMode}

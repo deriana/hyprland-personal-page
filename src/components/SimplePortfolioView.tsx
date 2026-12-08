@@ -743,6 +743,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
               <button
                 type="button"
                 onClick={triggerBootToOs}
+                title="Boot into interactive Hyprland OS fullscreen"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-[14px] font-semibold transition-all duration-200 hover:brightness-110 active:scale-95 cursor-pointer shrink-0"
                 style={{
                   backgroundColor: theme.swatches[3],
@@ -805,7 +806,8 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                   {/* Left: Apps + Music */}
                   <div className="flex items-center gap-1.5">
                     <div
-                      className="px-2.5 py-1 rounded-full flex items-center gap-1.5 backdrop-blur-md"
+                      title="Open App Launcher (Ctrl+K)"
+                      className="group/tip relative px-2.5 py-1 rounded-full flex items-center gap-1.5 backdrop-blur-md"
                       style={{
                         backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 82%, transparent)`,
                         color: theme.swatches[4],
@@ -813,9 +815,20 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                     >
                       <LayoutGrid className="w-3 h-3" style={{ color: theme.swatches[3] }} />
                       <span>Apps</span>
+                      <span
+                        className="pointer-events-none opacity-0 group-hover/tip:opacity-100 transition-opacity duration-150 absolute left-0 top-full mt-1.5 px-2 py-0.5 rounded-md text-[9px] whitespace-nowrap z-30 border shadow-md"
+                        style={{
+                          backgroundColor: theme.swatches[0],
+                          color: theme.swatches[4],
+                          borderColor: `color-mix(in srgb, ${theme.swatches[3]} 35%, transparent)`,
+                        }}
+                      >
+                        App Launcher
+                      </span>
                     </div>
                     <div
-                      className="hidden sm:flex px-2.5 py-1 rounded-full items-center gap-1.5 backdrop-blur-md max-w-[170px]"
+                      title={`Now Playing: ${theme.trackTitle} — ${theme.trackArtist}`}
+                      className="group/tip relative hidden sm:flex px-2.5 py-1 rounded-full items-center gap-1.5 backdrop-blur-md max-w-[170px]"
                       style={{
                         backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 82%, transparent)`,
                         color: theme.swatches[4],
@@ -824,12 +837,23 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                       <Music2 className="w-3 h-3 shrink-0" style={{ color: theme.swatches[3] }} />
                       <span className="truncate">{theme.trackTitle}</span>
                       <Volume2 className="w-3 h-3 shrink-0 opacity-70" />
+                      <span
+                        className="pointer-events-none opacity-0 group-hover/tip:opacity-100 transition-opacity duration-150 absolute left-1/2 -translate-x-1/2 top-full mt-1.5 px-2 py-0.5 rounded-md text-[9px] whitespace-nowrap z-30 border shadow-md"
+                        style={{
+                          backgroundColor: theme.swatches[0],
+                          color: theme.swatches[4],
+                          borderColor: `color-mix(in srgb, ${theme.swatches[3]} 35%, transparent)`,
+                        }}
+                      >
+                        Music Player · {theme.trackArtist}
+                      </span>
                     </div>
                   </div>
 
                   {/* Center: Clock */}
                   <div
-                    className="px-3 py-1 rounded-full flex items-center gap-1.5 backdrop-blur-md tabular-nums"
+                    title="System Clock & Calendar"
+                    className="group/tip relative px-3 py-1 rounded-full flex items-center gap-1.5 backdrop-blur-md tabular-nums"
                     style={{
                       backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 84%, transparent)`,
                       color: theme.swatches[4],
@@ -838,6 +862,16 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                     <span className="font-bold">{clockText}</span>
                     <Calendar className="w-3 h-3 opacity-70 hidden sm:inline" />
                     <span className="opacity-75 hidden sm:inline">Tue, Dec 8</span>
+                    <span
+                      className="pointer-events-none opacity-0 group-hover/tip:opacity-100 transition-opacity duration-150 absolute left-1/2 -translate-x-1/2 top-full mt-1.5 px-2 py-0.5 rounded-md text-[9px] whitespace-nowrap z-30 border shadow-md"
+                      style={{
+                        backgroundColor: theme.swatches[0],
+                        color: theme.swatches[4],
+                        borderColor: `color-mix(in srgb, ${theme.swatches[3]} 35%, transparent)`,
+                      }}
+                    >
+                      System Clock &amp; Date
+                    </span>
                   </div>
 
                   {/* Right: Quick Icons */}
@@ -848,11 +882,34 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                       color: theme.swatches[4],
                     }}
                   >
-                    <Terminal className="w-3 h-3 opacity-80" />
-                    <FolderOpen className="w-3 h-3 opacity-80 hidden sm:inline" />
-                    <Search className="w-3 h-3 opacity-80 hidden sm:inline" />
-                    <Palette className="w-3 h-3" style={{ color: theme.swatches[3] }} />
-                    <Power className="w-3 h-3 opacity-80" />
+                    {[
+                      { icon: Terminal, tip: 'Kitty Terminal', cls: 'opacity-80' },
+                      { icon: FolderOpen, tip: 'Thunar File Manager', cls: 'opacity-80 hidden sm:inline-flex' },
+                      { icon: Search, tip: 'Quick Search', cls: 'opacity-80 hidden sm:inline-flex' },
+                      { icon: Palette, tip: `Theme: ${theme.name}`, cls: '', accent: true },
+                      { icon: Power, tip: 'Boot / Exit Hyprland OS', cls: 'opacity-80' },
+                    ].map((item) => (
+                      <span
+                        key={item.tip}
+                        title={item.tip}
+                        className={`group/tip relative inline-flex items-center justify-center ${item.cls}`}
+                      >
+                        <item.icon
+                          className="w-3 h-3"
+                          style={item.accent ? { color: theme.swatches[3] } : undefined}
+                        />
+                        <span
+                          className="pointer-events-none opacity-0 group-hover/tip:opacity-100 transition-opacity duration-150 absolute right-0 top-full mt-1.5 px-2 py-0.5 rounded-md text-[9px] whitespace-nowrap z-30 border shadow-md"
+                          style={{
+                            backgroundColor: theme.swatches[0],
+                            color: theme.swatches[4],
+                            borderColor: `color-mix(in srgb, ${theme.swatches[3]} 35%, transparent)`,
+                          }}
+                        >
+                          {item.tip}
+                        </span>
+                      </span>
+                    ))}
                   </div>
                 </div>
 
@@ -919,17 +976,33 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                           ))}
                         </div>
                         <div className="grid grid-cols-4 gap-1 mt-1.5">
-                          {[Terminal, FolderOpen, Briefcase, User].map((Icon, i) => (
+                          {[
+                            { Icon: Terminal, label: 'Open Terminal' },
+                            { Icon: FolderOpen, label: 'Open Files' },
+                            { Icon: Briefcase, label: 'Open Projects' },
+                            { Icon: User, label: 'About Profile' },
+                          ].map((act, i) => (
                             <div
-                              key={i}
-                              className="h-5 rounded-lg flex items-center justify-center"
+                              key={act.label}
+                              title={act.label}
+                              className="group/tip relative h-5 rounded-lg flex items-center justify-center"
                               style={
                                 i === 3
                                   ? { backgroundColor: theme.swatches[3], color: theme.swatches[0] }
                                   : { backgroundColor: 'rgba(255,255,255,0.07)' }
                               }
                             >
-                              <Icon className="w-2.5 h-2.5" />
+                              <act.Icon className="w-2.5 h-2.5" />
+                              <span
+                                className="pointer-events-none opacity-0 group-hover/tip:opacity-100 transition-opacity duration-150 absolute left-1/2 -translate-x-1/2 bottom-full mb-1 px-2 py-0.5 rounded-md text-[8px] whitespace-nowrap z-30 border shadow-md"
+                                style={{
+                                  backgroundColor: theme.swatches[0],
+                                  color: theme.swatches[4],
+                                  borderColor: `color-mix(in srgb, ${theme.swatches[3]} 35%, transparent)`,
+                                }}
+                              >
+                                {act.label}
+                              </span>
                             </div>
                           ))}
                         </div>
@@ -995,9 +1068,21 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                         {theme.swatches.map((hex) => (
                           <div
                             key={hex}
-                            className="h-5 rounded-md border border-white/15"
+                            title={`Theme Swatch: ${hex}`}
+                            className="group/tip relative h-5 rounded-md border border-white/15"
                             style={{ backgroundColor: hex }}
-                          />
+                          >
+                            <span
+                              className="pointer-events-none opacity-0 group-hover/tip:opacity-100 transition-opacity duration-150 absolute left-1/2 -translate-x-1/2 bottom-full mb-1 px-1.5 py-0.5 rounded text-[8px] font-mono-code whitespace-nowrap z-30 border shadow-md"
+                              style={{
+                                backgroundColor: theme.swatches[0],
+                                color: theme.swatches[4],
+                                borderColor: `color-mix(in srgb, ${theme.swatches[3]} 35%, transparent)`,
+                              }}
+                            >
+                              {hex}
+                            </span>
+                          </div>
                         ))}
                       </div>
                     </div>
@@ -1094,25 +1179,47 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                     }}
                   >
                     <span
-                      className="w-5 h-5 rounded-lg flex items-center justify-center"
+                      title="Open App Launcher"
+                      className="group/tip relative w-5 h-5 rounded-lg flex items-center justify-center"
                       style={{ backgroundColor: theme.swatches[3], color: theme.swatches[0] }}
                     >
                       <LayoutGrid className="w-3 h-3" />
+                      <span
+                        className="pointer-events-none opacity-0 group-hover/tip:opacity-100 transition-opacity duration-150 absolute left-1/2 -translate-x-1/2 bottom-full mb-1.5 px-2 py-0.5 rounded-md text-[9px] whitespace-nowrap z-30 border shadow-md"
+                        style={{
+                          backgroundColor: theme.swatches[0],
+                          color: theme.swatches[4],
+                          borderColor: `color-mix(in srgb, ${theme.swatches[3]} 35%, transparent)`,
+                        }}
+                      >
+                        App Launcher
+                      </span>
                     </span>
                     {[
-                      { icon: Terminal, label: 'Terminal' },
-                      { icon: FolderOpen, label: 'Files' },
-                      { icon: User, label: 'About' },
-                      { icon: Briefcase, label: 'Projects' },
-                      { icon: FileText, label: 'Resume' },
-                      { icon: Mail, label: 'Contact' },
+                      { icon: Terminal, label: 'Terminal', tip: 'Launch Kitty Terminal' },
+                      { icon: FolderOpen, label: 'Files', tip: 'Open Thunar Files' },
+                      { icon: User, label: 'About', tip: 'About Deryana' },
+                      { icon: Briefcase, label: 'Projects', tip: 'Projects Showcase' },
+                      { icon: FileText, label: 'Resume', tip: 'Curriculum Vitae' },
+                      { icon: Mail, label: 'Contact', tip: 'Get in Touch' },
                     ].map((d) => (
                       <span
                         key={d.label}
-                        className="inline-flex items-center gap-1 opacity-85 hidden sm:inline-flex"
+                        title={d.tip}
+                        className="group/tip relative inline-flex items-center gap-1 opacity-85 hidden sm:inline-flex"
                       >
                         <d.icon className="w-3 h-3" />
                         <span>{d.label}</span>
+                        <span
+                          className="pointer-events-none opacity-0 group-hover/tip:opacity-100 transition-opacity duration-150 absolute left-1/2 -translate-x-1/2 bottom-full mb-1.5 px-2 py-0.5 rounded-md text-[9px] whitespace-nowrap z-30 border shadow-md"
+                          style={{
+                            backgroundColor: theme.swatches[0],
+                            color: theme.swatches[4],
+                            borderColor: `color-mix(in srgb, ${theme.swatches[3]} 35%, transparent)`,
+                          }}
+                        >
+                          {d.tip}
+                        </span>
                       </span>
                     ))}
                     <span className="sm:hidden text-[10px] opacity-85">Tap to Enter Hyprland OS</span>
@@ -1229,44 +1336,6 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                 </article>
               ))}
             </div>
-
-            {/* Portfolio Pagination */}
-            {totalProjectPages > 1 && (
-              <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
-                <button
-                  type="button"
-                  disabled={projectPage === 1}
-                  onClick={() => handleProjectPageChange(projectPage - 1)}
-                  className={`px-4 py-2 rounded-full text-[12px] font-medium border transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${neutral.elevated}`}
-                >
-                  Prev
-                </button>
-                {Array.from({ length: totalProjectPages }, (_, idx) => idx + 1).map((pageNum) => {
-                  const isCurrent = pageNum === projectPage;
-                  return (
-                    <button
-                      key={pageNum}
-                      type="button"
-                      onClick={() => handleProjectPageChange(pageNum)}
-                      aria-current={isCurrent ? 'page' : undefined}
-                      className={`w-9 h-9 rounded-full font-mono-code text-[12px] font-semibold border transition-colors cursor-pointer ${
-                        isCurrent ? neutral.primaryBtn : neutral.elevated
-                      }`}
-                    >
-                      {pageNum}
-                    </button>
-                  );
-                })}
-                <button
-                  type="button"
-                  disabled={projectPage === totalProjectPages}
-                  onClick={() => handleProjectPageChange(projectPage + 1)}
-                  className={`px-4 py-2 rounded-full text-[12px] font-medium border transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${neutral.elevated}`}
-                >
-                  Next
-                </button>
-              </div>
-            )}
           </section>
 
           {/* 5. SELECTED WORK — PORTFOLIO */}

@@ -228,9 +228,8 @@ export const DesktopWidgets: React.FC<DesktopWidgetsProps> = ({
   };
 
   const hours24 = now.getHours();
-  const hours12 = String(hours24 % 12 || 12).padStart(2, '0');
+  const hours24Str = String(hours24).padStart(2, '0');
   const minutes = String(now.getMinutes()).padStart(2, '0');
-  const ampm = hours24 >= 12 ? 'PM' : 'AM';
   const greeting =
     hours24 >= 5 && hours24 < 12
       ? 'GOOD MORNING'
@@ -274,32 +273,18 @@ export const DesktopWidgets: React.FC<DesktopWidgetsProps> = ({
     <>
       {/* CENTERED HERO CLOCK */}
       <div className="hidden md:flex flex-col items-center fixed left-1/2 top-16 -translate-x-1/2 z-[5] pointer-events-none select-none text-center">
-        <div className="relative inline-flex items-baseline justify-center">
-          <span
-            className="text-6xl lg:text-7xl font-black tracking-tight leading-none tabular-nums"
-            style={{
-              color: theme.swatches[4],
-              textShadow: `0 10px 32px ${theme.swatches[0]}, 0 2px 10px rgba(0,0,0,0.45)`,
-            }}
-          >
-            {hours12}
-            <span className="opacity-75 mx-0.5">:</span>
-            {minutes}
-          </span>
-          <span
-            className="absolute -right-11 bottom-1.5 text-[11px] font-extrabold tracking-wider px-2 py-0.5 rounded-full backdrop-blur-md"
-            style={{
-              backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 72%, transparent)`,
-              color: theme.swatches[3],
-            }}
-          >
-            {ampm}
-          </span>
+        <div
+          className="text-6xl lg:text-[76px] font-black tracking-tight leading-none tabular-nums drop-shadow-[0_6px_24px_rgba(0,0,0,0.45)]"
+          style={{
+            color: theme.swatches[4],
+          }}
+        >
+          {hours24Str}:{minutes}
         </div>
         <div
-          className="mt-2 px-3.5 py-1 rounded-full text-[11px] font-bold tracking-wider backdrop-blur-md"
+          className="mt-2.5 px-4 py-1 rounded-full text-[11px] font-bold tracking-wide backdrop-blur-md"
           style={{
-            backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 65%, transparent)`,
+            backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 78%, transparent)`,
             color: theme.swatches[4],
           }}
         >

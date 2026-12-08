@@ -5,6 +5,7 @@ import {
   FolderOpen,
   LayoutGrid,
   Mail,
+  Power,
   Terminal,
   User,
 } from 'lucide-react';
@@ -812,6 +813,19 @@ export function App() {
               </button>
             );
           })}
+
+          {/* Shutdown / Back to Landing Page */}
+          <div className="w-px h-5 bg-white/15 mx-0.5" aria-hidden="true" />
+          <button
+            type="button"
+            onClick={handleSwitchSimpleMode}
+            title="Shutdown / Back to Landing Page"
+            aria-label="Shutdown and return to landing page"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-150 hover:bg-rose-500/20 text-rose-300 hover:text-rose-200 cursor-pointer"
+          >
+            <Power className="w-4 h-4" />
+            <span className="hidden lg:inline">Exit</span>
+          </button>
         </div>
       </div>
 
