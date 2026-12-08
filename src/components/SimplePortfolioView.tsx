@@ -567,16 +567,6 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               {/* Left Column */}
               <div className="lg:col-span-7 flex flex-col items-start gap-6">
-                <span
-                  className={`inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full font-mono-code text-[11px] font-medium tracking-[0.4px] border ${neutral.elevated}`}
-                >
-                  <span
-                    className={`w-2 h-2 rounded-full ${isLight ? 'bg-[#18181B]' : 'bg-[#A1A1AA]'}`}
-                    aria-hidden="true"
-                  />
-                  <span>AVAILABLE FOR ENGINEERING OPPORTUNITIES</span>
-                </span>
-
                 <div className="flex flex-col gap-3">
                   <span
                     className={`inline-flex items-center gap-1 min-h-[20px] font-mono-code text-[13px] font-medium tracking-wide ${neutral.accentText}`}
@@ -709,12 +699,11 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                         />
                       </button>
                       <span
-                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border font-mono-code text-[11px] ${neutral.elevated}`}
+                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#34D399]/30 font-mono-code text-[11px] text-[#34D399] ${
+                          isLight ? 'bg-white/90' : 'bg-[#27272A]'
+                        }`}
                       >
-                        <span
-                          className={`w-1.5 h-1.5 rounded-full ${isLight ? 'bg-[#18181B]' : 'bg-[#A1A1AA]'}`}
-                          aria-hidden="true"
-                        />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#34D399]" aria-hidden="true" />
                         <span>Available</span>
                       </span>
                     </div>
