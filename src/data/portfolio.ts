@@ -146,7 +146,7 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Open Source',
     stack: ['Qwen 2.5 3B', 'Fine-Tuning', 'Text Generation', 'HuggingFace'],
     summary:
-      'A Qwen 2.5 3B language model fine-tuned on curated Nekopara dialogue pairs to generate authentic character-driven conversational responses. Note: Built strictly for non-commercial experimental learning and AI research — not for sale; all original character IP belongs to NEKO WORKs.',
+      'A Qwen 2.5 3B language model fine-tuned on curated Nekopara dialogue pairs to generate authentic character-driven conversational responses. Built out of genuine appreciation as a fan of the Nekopara series — turning a personal favorite into a hands-on LLM fine-tuning lab. Note: Strictly for non-commercial experimental learning and AI research (not for sale); all original character IP belongs to NEKO WORKs.',
     highlights: [
       'Supervised Fine-Tuning on Curated Dialogue & Chat Pairs',
       'Supports Low-Latency Multi-Turn Character Roleplay',
@@ -411,7 +411,7 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Open Source',
     stack: ['Python', 'GPT-SoVITS', 'Librosa', 'SoundFile', 'Dataset Pipeline'],
     summary:
-      'An automated Python pipeline to extract, clean, filter, and package 14,418 dialogue audio clips across 7 Nekopara game titles into a training-ready dataset for GPT-SoVITS voice cloning. Note: Non-commercial experimental & educational research only (not for sale); original game IP belongs to NEKO WORKs.',
+      'An automated Python pipeline to extract, clean, filter, and package 14,418 dialogue audio clips across 7 Nekopara game titles into a training-ready dataset for GPT-SoVITS voice cloning. Inspired by being a fan of the series and wanting to explore real-world audio & NLP data engineering with familiar characters. Note: Non-commercial experimental & educational research only (not for sale); original game IP belongs to NEKO WORKs.',
     highlights: [
       'Extracted & Curated 14,418 Audio Clips Across 7 Game Titles',
       'Audio Normalization, Speaker Detection & JP/EN Transcript Alignment',
@@ -478,7 +478,7 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Open Source',
     stack: ['GPT-SoVITS', 'Voice Cloning', 'TTS', 'PyTorch', 'HuggingFace'],
     summary:
-      'A GPT-SoVITS neural Text-to-Speech model trained on clean game audio extracted via nekopara-datasets-builder for natural character voice synthesis. Note: Non-commercial experimental & educational research only (not for sale); original character IP belongs to NEKO WORKs.',
+      'A GPT-SoVITS neural Text-to-Speech model trained on clean game audio extracted via nekopara-datasets-builder for natural character voice synthesis. Created as a passion-driven experiment as a fan of the Nekopara series to learn neural speech synthesis hands-on. Note: Non-commercial experimental & educational research only (not for sale); original character IP belongs to NEKO WORKs.',
     highlights: [
       'Trained on Clean Game Engine Voice Extractions',
       'Supports Low-Latency Zero-Shot & Few-Shot Voice Synthesis',
@@ -500,7 +500,7 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Open Source',
     stack: ['Dataset', 'Speech Audio', 'Japanese', 'English', 'HuggingFace'],
     summary:
-      'A public speech dataset containing thousands of Japanese character voice clips paired with aligned Japanese transcripts and English translations for TTS and ASR research. Note: Non-commercial experimental & educational research only (not for sale); original game IP belongs to NEKO WORKs.',
+      'A public speech dataset containing thousands of Japanese character voice clips paired with aligned Japanese transcripts and English translations for TTS and ASR research. Born from being a fan of the Nekopara series and wanting a meaningful, structured corpus to practice bilingual speech alignment. Note: Non-commercial experimental & educational research only (not for sale); original game IP belongs to NEKO WORKs.',
     highlights: [
       'Clean WAV Audio Clips Paired with Japanese & English Transcripts',
       'Ready for GPT-SoVITS, VITS & Whisper Fine-Tuning',
@@ -522,7 +522,7 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Open Source',
     stack: ['Dataset', 'Instruction Tuning', 'JSONL', 'LLM', 'HuggingFace'],
     summary:
-      'A structured conversational dataset formatted for training compact language models such as Qwen 2.5 3B to capture consistent dialogue style and character persona. Note: Non-commercial experimental & educational research only (not for sale); original IP belongs to NEKO WORKs.',
+      'A structured conversational dataset formatted for training compact language models such as Qwen 2.5 3B to capture consistent dialogue style and character persona. Built out of love for the Nekopara series as a practical way to study SFT/LoRA instruction-tuning pipelines. Note: Non-commercial experimental & educational research only (not for sale); original IP belongs to NEKO WORKs.',
     highlights: [
       'Ready-to-Train Format for Supervised Fine-Tuning (SFT) & LoRA',
       'Primary Training Corpus Behind nekopara-qwen2.5-3b',
