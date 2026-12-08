@@ -220,6 +220,17 @@ export const EXPERIENCE_TIMELINE = [
 ];
 
 export const PROFILE_PHOTO_URL = '/profile-opt.webp';
+export const PROFILE_PHOTOS = [
+  '/profile-opt.webp',
+  '/profile/profile-2.webp',
+  '/profile/profile-3.webp',
+] as const;
+
+export function pickRandomProfilePhoto(exclude?: string): string {
+  const pool = exclude ? PROFILE_PHOTOS.filter((src) => src !== exclude) : PROFILE_PHOTOS;
+  return pool[Math.floor(Math.random() * pool.length)] || PROFILE_PHOTO_URL;
+}
+
 export const AZUKI_AVATARS = [
   '/azuki/azuki-1.webp',
   '/azuki/azuki-2.webp',

@@ -7,7 +7,7 @@ import { SkeletonImage } from '../../../shared/components/Skeletons';
 import { SpotlightCard } from '../../../shared/components/SpotlightCard';
 import {
   pickRandomAzuki,
-  PROFILE_PHOTO_URL,
+  pickRandomProfilePhoto,
   type NavSectionId,
   type NeutralTokens,
   type PreviewMediaState,
@@ -32,7 +32,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onPreviewMedia,
   onOpenCvModal,
 }) => {
-  const [profilePhotoSrc, setProfilePhotoSrc] = useState<string>(PROFILE_PHOTO_URL);
+  const [profilePhotoSrc, setProfilePhotoSrc] = useState<string>(() => pickRandomProfilePhoto());
   const [azukiSrc, setAzukiSrc] = useState<string>(() => pickRandomAzuki());
   const [avatarFlipped, setAvatarFlipped] = useState(false);
   const avatarClickTimerRef = useRef<number | null>(null);
@@ -181,6 +181,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       const next = !prev;
                       if (next) {
                         setAzukiSrc((curr) => pickRandomAzuki(curr));
+                      } else {
+                        setProfilePhotoSrc((curr) => pickRandomProfilePhoto(curr));
                       }
                       return next;
                     });
