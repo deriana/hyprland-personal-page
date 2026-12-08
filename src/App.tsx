@@ -197,9 +197,42 @@ export function App() {
     return getDefaultWindows();
   });
   const [showIntroLoader, setShowIntroLoader] = useState(true);
+  const [konamiActive, setKonamiActive] = useState(false);
   const [topZ, setTopZ] = useState(() =>
     windows.reduce((max, w) => Math.max(max, w.zIndex), 30)
   );
+
+  // Global Konami Code Easter Egg (↑ ↑ ↓ ↓ ← → ← → B A)
+  useEffect(() => {
+    const seq = [
+      'ArrowUp',
+      'ArrowUp',
+      'ArrowDown',
+      'ArrowDown',
+      'ArrowLeft',
+      'ArrowRight',
+      'ArrowLeft',
+      'ArrowRight',
+      'b',
+      'a',
+    ];
+    let idx = 0;
+    const onKeyDown = (e: KeyboardEvent) => {
+      const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      if (key === seq[idx]) {
+        idx += 1;
+        if (idx === seq.length) {
+          idx = 0;
+          setKonamiActive(true);
+          window.setTimeout(() => setKonamiActive(false), 3200);
+        }
+      } else {
+        idx = key === seq[0] ? 1 : 0;
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   // Sync CSS custom properties & persist active theme + color mode
   useEffect(() => {
@@ -993,6 +1026,32 @@ export function App() {
         >
           {flashMsg}
         </div>
+      )}
+
+      {/* Konami Code Rice Overdrive Achievement + Scanline Overlay */}
+      {konamiActive && (
+        <>
+          <div
+            aria-hidden="true"
+            className="fixed inset-0 z-[190] pointer-events-none opacity-25"
+            style={{
+              backgroundImage:
+                'repeating-linear-gradient(0deg, rgba(0,0,0,0.45) 0px, rgba(0,0,0,0.45) 1px, transparent 1px, transparent 3px)',
+            }}
+          />
+          <div
+            role="status"
+            className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[195] rounded-2xl px-6 py-4 border shadow-2xl backdrop-blur-2xl text-center hypr-window-enter bg-[#09090B]/95 text-[#FAFAFA] border-white/20"
+          >
+            <p className="font-mono-code text-[10px] uppercase tracking-widest text-emerald-400">
+              Achievement Unlocked
+            </p>
+            <p className="font-display text-lg font-extrabold mt-1">Hyprland Rice Overdrive</p>
+            <p className="font-mono-code text-[11px] text-white/65 mt-1">
+              $ sudo pacman -Syu --rice-overdrive
+            </p>
+          </div>
+        </>
       )}
 
       {/* Smooth Shutdown / Collapse Transition Overlay back to Landing Page */}

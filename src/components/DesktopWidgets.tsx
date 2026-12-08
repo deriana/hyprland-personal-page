@@ -78,6 +78,9 @@ export const DesktopWidgets: React.FC<DesktopWidgetsProps> = ({
   const [paletteTab, setPaletteTab] = useState<'Wallpaper' | 'Random'>('Wallpaper');
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
   const [liked, setLiked] = useState(false);
+  const [unixMode, setUnixMode] = useState(false);
+  const clockClickCountRef = React.useRef(0);
+  const clockClickTimerRef = React.useRef<number | null>(null);
   const [now, setNow] = useState(() => new Date());
   const [sessionStart] = useState<number>(() => {
     try {
@@ -231,13 +234,15 @@ export const DesktopWidgets: React.FC<DesktopWidgetsProps> = ({
   const hours24Str = String(hours24).padStart(2, '0');
   const minutes = String(now.getMinutes()).padStart(2, '0');
   const greeting =
-    hours24 >= 5 && hours24 < 12
-      ? 'GOOD MORNING'
-      : hours24 >= 12 && hours24 < 17
-        ? 'GOOD AFTERNOON'
-        : hours24 >= 17 && hours24 < 21
-          ? 'GOOD EVENING'
-          : 'GOOD NIGHT';
+    hours24 < 5
+      ? 'MIDNIGHT DEPLOY'
+      : hours24 >= 5 && hours24 < 12
+        ? 'GOOD MORNING'
+        : hours24 >= 12 && hours24 < 17
+          ? 'GOOD AFTERNOON'
+          : hours24 >= 17 && hours24 < 21
+            ? 'GOOD EVENING'
+            : 'GOOD NIGHT';
   const fullDateStr = now.toLocaleDateString('en-US', {
     weekday: 'long',
     month: 'short',
@@ -273,14 +278,31 @@ export const DesktopWidgets: React.FC<DesktopWidgetsProps> = ({
     <>
       {/* CENTERED HERO CLOCK */}
       <div className="hidden md:flex flex-col items-center fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[5] pointer-events-none select-none text-center">
-        <div
-          className="text-6xl lg:text-[76px] font-black tracking-tight leading-none tabular-nums drop-shadow-[0_6px_24px_rgba(0,0,0,0.45)]"
+        <button
+          type="button"
+          onClick={() => {
+            clockClickCountRef.current += 1;
+            if (clockClickTimerRef.current) window.clearTimeout(clockClickTimerRef.current);
+            if (clockClickCountRef.current >= 3) {
+              clockClickCountRef.current = 0;
+              setUnixMode(true);
+              window.setTimeout(() => setUnixMode(false), 5000);
+              return;
+            }
+            clockClickTimerRef.current = window.setTimeout(() => {
+              clockClickCountRef.current = 0;
+            }, 650);
+          }}
+          title="Triple-click for Unix Epoch"
+          className={`pointer-events-auto cursor-pointer font-black tracking-tight leading-none tabular-nums drop-shadow-[0_6px_24px_rgba(0,0,0,0.45)] transition-transform active:scale-95 ${
+            unixMode ? 'text-4xl lg:text-5xl font-mono-code' : 'text-6xl lg:text-[76px]'
+          }`}
           style={{
             color: theme.swatches[4],
           }}
         >
-          {hours24Str}:{minutes}
-        </div>
+          {unixMode ? Math.floor(now.getTime() / 1000) : `${hours24Str}:${minutes}`}
+        </button>
         <div
           className="mt-2.5 px-4 py-1 rounded-full text-[11px] font-bold tracking-wide backdrop-blur-md"
           style={{
@@ -288,7 +310,7 @@ export const DesktopWidgets: React.FC<DesktopWidgetsProps> = ({
             color: theme.swatches[4],
           }}
         >
-          {fullDateStr} • {greeting}
+          {unixMode ? 'UNIX EPOCH (SECONDS)' : `${fullDateStr} • ${hours24 < 5 ? 'MIDNIGHT DEPLOY • STILL SHIPPING?' : greeting}`}
         </div>
       </div>
 

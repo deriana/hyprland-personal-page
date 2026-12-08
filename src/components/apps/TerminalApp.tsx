@@ -134,7 +134,55 @@ export const TerminalApp: React.FC<TerminalAppProps> = ({
         break;
       case 'fastfetch':
       case 'neofetch':
-        push(FASTFETCH_ART, 'accent');
+        if (arg.toLowerCase().includes('--waifu')) {
+          push(
+            [
+              '  /\\_/\\   Waifu Mode: ACTIVE',
+              ' ( o.o )  Host   : ' + PROFILE.host,
+              '  > ^ <   Secret : Double-click the profile avatar on the landing page!',
+            ].join('\n'),
+            'accent'
+          );
+        } else {
+          push(FASTFETCH_ART, 'accent');
+        }
+        break;
+      case 'anime':
+        push(
+          [
+            '  /\\_/\\   Nekopara / Hyprland Rice',
+            ' ( ^.^ )  Double-click the avatar on the landing page to flip!',
+          ].join('\n'),
+          'accent'
+        );
+        break;
+      case 'coffee':
+      case 'caffeine':
+        push(
+          `☕ Espresso shots today : ∞\n⚡ Deploy readiness     : 100%\n🕒 Uptime               : ${PROFILE.uptime} (sleep is optional)`,
+          'accent'
+        );
+        break;
+      case 'sudo':
+        if (arg.toLowerCase().includes('rm -rf')) {
+          push(`Nice try. Only ${PROFILE.name} has root access on ${PROFILE.host}.`, 'error');
+        } else {
+          push(`[sudo] password for ${PROFILE.name.toLowerCase()}: permission denied (nice try 👀)`, 'error');
+        }
+        break;
+      case 'secrets':
+      case 'easter':
+        push(
+          [
+            'Hidden Easter Eggs on deryana.dev:',
+            '  1. Double-click the Hero profile avatar (3D flip)',
+            '  2. Click the deryana.dev navbar logo 5×',
+            '  3. Triple-click the desktop hero clock (Unix epoch)',
+            '  4. Enter Konami Code: ↑ ↑ ↓ ↓ ← → ← → B A',
+            '  5. Midnight greeting active between 00:00 – 04:59',
+          ].join('\n'),
+          'accent'
+        );
         break;
       case 'whoami':
       case 'about':
@@ -180,11 +228,11 @@ export const TerminalApp: React.FC<TerminalAppProps> = ({
         if (!node || !node.children) {
           push('ls: cannot access directory', 'error');
         } else {
-          push(
-            node.children
-              .map((c) => (c.type === 'dir' ? `${c.name}/` : c.name))
-              .join('   ')
-          );
+          const items = node.children.map((c) => (c.type === 'dir' ? `${c.name}/` : c.name));
+          if (cwdParts.length === 0 && arg.includes('-a')) {
+            items.unshift('.secret');
+          }
+          push(items.join('   '));
         }
         break;
       }
@@ -208,6 +256,18 @@ export const TerminalApp: React.FC<TerminalAppProps> = ({
       case 'cat': {
         if (!arg) {
           push('usage: cat <filename>', 'error');
+        } else if (arg === '.secret') {
+          push(
+            [
+              '// .secret — curious minds find cool things',
+              '• Double-click profile avatar on landing page -> 3D flip',
+              '• Click deryana.dev navbar logo 5x -> Achievement',
+              '• Triple-click desktop clock -> Unix Epoch mode',
+              '• Try Konami Code: ↑ ↑ ↓ ↓ ← → ← → B A',
+              '• Try: anime | coffee | sudo rm -rf /',
+            ].join('\n'),
+            'accent'
+          );
         } else {
           const node = resolvePath(cwdParts);
           const file = node?.children?.find((c) => c.name === arg && c.type === 'file');

@@ -33,7 +33,7 @@ export const PROFILE = {
   name: 'Deryana',
   fullName: 'Deryana Maruf',
   handle: '@deriana',
-  host: 'cachyos-x8664',
+  host: 'cachyos-1337',
   role: 'Backend Developer & DevOps Engineer',
   location: 'Bandung, Indonesia',
   timezone: 'WIB (UTC+7)',

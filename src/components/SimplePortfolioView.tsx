@@ -239,6 +239,9 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
   const [profilePhotoSrc, setProfilePhotoSrc] = useState<string>(PROFILE_PHOTO_URL);
   const [avatarFlipped, setAvatarFlipped] = useState(false);
   const avatarClickTimerRef = useRef<number | null>(null);
+  const [logoAchievement, setLogoAchievement] = useState(false);
+  const logoClickCountRef = useRef(0);
+  const logoClickTimerRef = useRef<number | null>(null);
   const [expandAnim, setExpandAnim] = useState<{
     top: number;
     left: number;
@@ -496,6 +499,17 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
               onClick={(e) => {
                 e.preventDefault();
                 handleNavClick('home');
+                logoClickCountRef.current += 1;
+                if (logoClickTimerRef.current) window.clearTimeout(logoClickTimerRef.current);
+                if (logoClickCountRef.current >= 5) {
+                  logoClickCountRef.current = 0;
+                  setLogoAchievement(true);
+                  window.setTimeout(() => setLogoAchievement(false), 3200);
+                } else {
+                  logoClickTimerRef.current = window.setTimeout(() => {
+                    logoClickCountRef.current = 0;
+                  }, 2000);
+                }
               }}
               className="inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4E4E7] rounded-full px-1"
             >
@@ -1165,7 +1179,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                               {PROFILE.name}
                             </p>
                             <p className="text-[8px] opacity-70 truncate">
-                              @cachyos-x8664 • Bandung
+                              @cachyos-1337 • Bandung
                             </p>
                           </div>
                         </div>
@@ -2400,6 +2414,9 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                   </a>
                 ))}
               </div>
+              <p className={`font-mono-code text-[10px] opacity-40 pt-4 ${neutral.textMuted}`}>
+                {'//'} psst: ls -la in terminal · 5× logo · 2× avatar · 3× clock · ↑↑↓↓←→←→BA
+              </p>
             </div>
           </footer>
         </main>
@@ -2687,6 +2704,26 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
               </div>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* 5x Logo Tap Center Achievement Banner */}
+      {logoAchievement && (
+        <div
+          role="status"
+          className={`fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[180] rounded-2xl px-6 py-4 border shadow-2xl backdrop-blur-2xl text-center hypr-window-enter ${
+            isLight
+              ? 'bg-white/95 text-[#18181B] border-black/15'
+              : 'bg-[#09090B]/95 text-[#FAFAFA] border-white/20'
+          }`}
+        >
+          <p className="font-mono-code text-[10px] uppercase tracking-widest text-emerald-500">
+            Achievement Unlocked (5/5)
+          </p>
+          <p className="font-display text-lg font-extrabold mt-1">Curious Explorer</p>
+          <p className={`font-mono-code text-[11px] mt-1 ${neutral.textMuted}`}>
+            Try <span className="font-semibold">cat .secret</span> inside Workspace Terminal
+          </p>
         </div>
       )}
 
