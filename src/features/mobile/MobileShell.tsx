@@ -49,7 +49,7 @@ interface MobileShellProps {
   theme: ThemePalette;
   wallpaperUrl?: string | null;
   colorMode: 'light' | 'dark';
-  onToggleColorMode: () => void;
+  onToggleColorMode: (e?: React.MouseEvent<HTMLElement>) => void;
   onSelectTheme: (theme: ThemePalette) => void;
   onSyncWallpaperPalette: () => void;
   currentTrack: MusicTrack | null;

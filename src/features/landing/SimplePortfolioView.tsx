@@ -47,7 +47,7 @@ interface SimplePortfolioViewProps {
   onTogglePlay: () => void;
   onToggleMute: () => void;
   onOpenMusicModal: () => void;
-  onToggleColorMode: () => void;
+  onToggleColorMode: (e?: React.MouseEvent<HTMLElement>) => void;
   onSwitchToDesktop: () => void;
 }
 

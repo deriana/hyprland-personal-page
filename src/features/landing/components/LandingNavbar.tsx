@@ -15,7 +15,7 @@ interface LandingNavbarProps {
   onCloseMobileMenu: () => void;
   onNavClick: (id: NavSectionId) => void;
   onLogoTap: () => void;
-  onToggleColorMode: () => void;
+  onToggleColorMode: (e?: React.MouseEvent<HTMLElement>) => void;
   onOpenMusicModal: () => void;
   onBootToOs: () => void;
 }

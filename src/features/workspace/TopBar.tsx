@@ -31,7 +31,7 @@ interface TopBarProps {
   onOpenLauncher: () => void;
   theme: ThemePalette;
   colorMode: 'light' | 'dark';
-  onToggleColorMode: () => void;
+  onToggleColorMode: (e?: React.MouseEvent<HTMLElement>) => void;
   isPlaying: boolean;
   onTogglePlay: () => void;
   volume: number;
