@@ -690,8 +690,14 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                         },
                         {
                           name: 'Hugging Face',
-                          handle: '@deriana',
-                          icon: <span className="text-[10px] leading-none">ðŸ¤—</span>,
+                          handle: '@deryana',
+                          icon: (
+                            <svg viewBox="0 0 24 24" className="w-2.5 h-2.5 fill-none stroke-current" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                              <circle cx="12" cy="11" r="8.5" />
+                              <path d="M9 9.5v.5M15 9.5v.5" strokeWidth="2.2" />
+                              <path d="M9.2 13.3c.7 1 1.7 1.5 2.8 1.5s2.1-.5 2.8-1.5" />
+                            </svg>
+                          ),
                         },
                       ].map((s) => (
                         <div
