@@ -837,7 +837,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
               </div>
 
               {/* Miniature Desktop Shell */}
-              <div className="relative z-10 p-3 sm:p-4 flex flex-col justify-between gap-3 min-h-[540px] lg:min-h-[580px]">
+              <div className="relative z-10 p-3 sm:p-4 flex flex-col justify-between gap-3 min-h-[580px] lg:min-h-[740px]">
                 {/* Mini TopBar */}
                 <div className="relative flex items-center justify-between gap-2 text-[10px] font-semibold">
                   {/* Left: Apps + Music */}
@@ -953,10 +953,10 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                 {/* Mini 3-Column Desktop Widgets + Center Clock */}
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-start flex-1">
                   {/* Left Column Widgets */}
-                  <div className="md:col-span-3 flex flex-col gap-2 max-w-[268px] w-full">
+                  <div className="md:col-span-3 flex flex-col gap-2 md:w-[210px] w-full">
                     {/* Mini Profile Widget */}
                     <div
-                      className="rounded-[10px] overflow-hidden backdrop-blur-xl shadow-lg"
+                      className="md:aspect-square rounded-[10px] overflow-hidden backdrop-blur-xl shadow-lg flex flex-col justify-between"
                       style={{
                         backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 86%, transparent)`,
                         color: theme.swatches[4],
@@ -1053,7 +1053,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
 
                     {/* Mini Calendar Widget */}
                     <div
-                      className="hidden lg:block rounded-[10px] p-2 backdrop-blur-xl shadow-lg"
+                      className="hidden lg:flex lg:aspect-square rounded-[10px] p-2.5 backdrop-blur-xl shadow-lg flex-col justify-between"
                       style={{
                         backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 86%, transparent)`,
                         color: theme.swatches[4],
@@ -1109,7 +1109,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
 
                     {/* Mini Palette Widget */}
                     <div
-                      className="rounded-[10px] p-2 backdrop-blur-xl shadow-lg"
+                      className="md:aspect-square rounded-[10px] p-2.5 backdrop-blur-xl shadow-lg flex flex-col justify-between"
                       style={{
                         backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 86%, transparent)`,
                         color: theme.swatches[4],
@@ -1225,10 +1225,10 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                   </div>
 
                   {/* Right Column Widgets */}
-                  <div className="md:col-start-10 md:col-span-3 md:ml-auto flex flex-col gap-2 max-w-[268px] w-full">
+                  <div className="md:col-start-10 md:col-span-3 md:ml-auto flex flex-col gap-2 md:w-[210px] w-full">
                     {/* Mini Weather Widget (Colored top + dark 4-slot hourly strip) */}
                     <div
-                      className="rounded-[10px] overflow-hidden backdrop-blur-xl shadow-lg"
+                      className="md:aspect-square rounded-[10px] overflow-hidden backdrop-blur-xl shadow-lg flex flex-col justify-between"
                       style={{
                         backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 86%, transparent)`,
                         color: theme.swatches[4],
@@ -1287,7 +1287,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
 
                     {/* Mini Socials & Contact Widget */}
                     <div
-                      className="rounded-[10px] p-2 backdrop-blur-xl shadow-lg flex flex-col gap-1"
+                      className="md:aspect-square rounded-[10px] p-2.5 backdrop-blur-xl shadow-lg flex flex-col justify-between gap-1"
                       style={{
                         backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 86%, transparent)`,
                         color: theme.swatches[4],
