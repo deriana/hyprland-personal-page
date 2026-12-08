@@ -1681,13 +1681,6 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                         className="w-full h-full object-cover"
                         loading="lazy"
                       />
-                      <div
-                        className={`absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t ${
-                          isLight
-                            ? 'from-white/85 to-transparent'
-                            : 'from-[#18181B]/85 to-transparent'
-                        }`}
-                      />
                       <div className="absolute top-3 left-3">
                         <span
                           className={`px-2.5 py-1 rounded-full glass-elevated font-mono-code text-[11px] ${neutral.textHighlight}`}
