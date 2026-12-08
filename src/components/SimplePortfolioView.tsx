@@ -1016,9 +1016,9 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                 </div>
 
                 {/* Mini 3-Column Desktop Widgets + Center Clock */}
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-start flex-1">
+                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 flex-1">
                   {/* Left Column Widgets */}
-                  <div className="md:col-span-3 flex flex-col gap-2 md:w-[215px] w-full">
+                  <div className="flex flex-col gap-2 md:w-[200px] lg:w-[215px] shrink-0 w-full">
                     {/* Mini Profile Widget */}
                     <div
                       className="rounded-[10px] overflow-hidden backdrop-blur-xl shadow-lg"
@@ -1290,7 +1290,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                   </div>
 
                   {/* Right Column Widgets */}
-                  <div className="md:col-start-10 md:col-span-3 md:ml-auto flex flex-col gap-2 md:w-[215px] w-full">
+                  <div className="flex flex-col gap-2 md:w-[200px] lg:w-[215px] shrink-0 w-full">
                     {/* Mini Weather Widget (Colored top + 4 rounded hourly cards inside dark frame) */}
                     <div
                       className="rounded-[10px] p-2 backdrop-blur-xl shadow-lg flex flex-col gap-1.5"
