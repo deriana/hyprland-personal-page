@@ -44,49 +44,77 @@ export const SPECIALIZATIONS: SpecializationItem[] = [
   },
   {
     index: '04',
-    title: 'Linux & Systems Tooling',
-    desc: 'Automating workflows, Wayland desktop environments, and reproducible infrastructure on Linux.',
+    title: 'Linux, DevOps & K8s Tooling',
+    desc: 'Designing isolated K3s topologies with HAProxy DMZ routing, SealedSecrets GitOps, and CachyOS/Hyprland tooling.',
     iconKey: 'terminal',
-    stack: ['CachyOS', 'Arch Linux', 'Hyprland', 'HAProxy', 'GitOps'],
+    stack: ['Kubernetes (K3s)', 'HAProxy DMZ', 'SealedSecrets', 'CachyOS', 'Hyprland'],
     illustration: 'terminal',
   },
 ];
 
-export const CAPABILITY_GROUPS = [
+export type ToolIconKey =
+  | 'laravel'
+  | 'go'
+  | 'java'
+  | 'node'
+  | 'react'
+  | 'ts'
+  | 'vue'
+  | 'tailwind'
+  | 'linux'
+  | 'docker'
+  | 'postgres'
+  | 'git'
+  | 'python'
+  | 'llm'
+  | 'ollama'
+  | 'webrtc';
+
+export interface CapabilityGroup {
+  title: string;
+  categoryKey: 'backend' | 'frontend' | 'systems' | 'ai';
+  skills: { name: string; icon: ToolIconKey }[];
+}
+
+export const CAPABILITY_GROUPS: CapabilityGroup[] = [
   {
     title: 'Backend Development',
+    categoryKey: 'backend',
     skills: [
-      { name: 'PHP / Laravel', level: 'Mastery' },
-      { name: 'Golang & gRPC', level: 'Primary' },
-      { name: 'Java / Spring Boot', level: 'Proficient' },
-      { name: 'Node.js & REST API', level: 'Primary' },
+      { name: 'PHP / Laravel', icon: 'laravel' },
+      { name: 'Golang & gRPC', icon: 'go' },
+      { name: 'Java / Spring Boot', icon: 'java' },
+      { name: 'Node.js & REST', icon: 'node' },
     ],
   },
   {
     title: 'Frontend & Mobile',
+    categoryKey: 'frontend',
     skills: [
-      { name: 'React / Next.js', level: 'Primary' },
-      { name: 'TypeScript', level: 'Proficient' },
-      { name: 'Vue.js', level: 'Familiar' },
-      { name: 'Tailwind CSS', level: 'Primary' },
+      { name: 'React / Next.js', icon: 'react' },
+      { name: 'TypeScript', icon: 'ts' },
+      { name: 'Vue.js', icon: 'vue' },
+      { name: 'Tailwind CSS', icon: 'tailwind' },
     ],
   },
   {
     title: 'Systems & Infrastructure',
+    categoryKey: 'systems',
     skills: [
-      { name: 'Linux (CachyOS)', level: 'Primary' },
-      { name: 'Docker & Kubernetes', level: 'Proficient' },
-      { name: 'PostgreSQL / Redis', level: 'Primary' },
-      { name: 'Git & CI/CD', level: 'Primary' },
+      { name: 'Linux (CachyOS)', icon: 'linux' },
+      { name: 'Docker & K8s', icon: 'docker' },
+      { name: 'PostgreSQL / Redis', icon: 'postgres' },
+      { name: 'Git & CI/CD', icon: 'git' },
     ],
   },
   {
     title: 'AI & Experimentation',
+    categoryKey: 'ai',
     skills: [
-      { name: 'Python / FastAPI', level: 'Proficient' },
-      { name: 'LLM Fine-Tuning', level: 'Familiar' },
-      { name: 'Ollama & Qwen 2.5B', level: 'Exploring' },
-      { name: 'WebRTC & Kokoro TTS', level: 'Exploring' },
+      { name: 'Python / FastAPI', icon: 'python' },
+      { name: 'LLM Fine-Tuning', icon: 'llm' },
+      { name: 'Ollama & Qwen', icon: 'ollama' },
+      { name: 'WebRTC & TTS', icon: 'webrtc' },
     ],
   },
 ];
@@ -95,6 +123,7 @@ export const EXPERIENCE_TIMELINE = [
   {
     period: '2026 — 2027',
     badge: 'Upcoming',
+    active: true,
     role: 'Backend & Microservices Engineer',
     org: 'Asqi',
     summary:
@@ -103,10 +132,12 @@ export const EXPERIENCE_TIMELINE = [
       'High-Throughput gRPC & REST inter-service communication',
       'Distributed caching & concurrency control dengan Redis cluster',
     ],
+    stack: ['Go', 'Java', 'gRPC', 'Redis', 'Docker', 'Kubernetes'],
   },
   {
     period: '2026 (3 Months)',
     badge: 'Internship',
+    active: false,
     role: 'Backend Developer Intern',
     org: 'Asqi',
     summary:
@@ -115,10 +146,12 @@ export const EXPERIENCE_TIMELINE = [
       'Perancangan kontrak schema gRPC Protobuf & Redis cache layer',
       'Standardisasi environment pengembangan lokal dengan Docker',
     ],
+    stack: ['Go', 'Java', 'Protobuf', 'Redis', 'Docker'],
   },
   {
     period: '2025 (6 Months)',
     badge: 'Apprenticeship',
+    active: false,
     role: 'Backend Developer (Laravel Full)',
     org: 'Mobilus Interactive',
     summary:
@@ -127,15 +160,18 @@ export const EXPERIENCE_TIMELINE = [
       'Full Laravel architecture & Eloquent ORM optimization',
       'Kolaborasi tim menggunakan alur Git branching di Linux',
     ],
+    stack: ['PHP', 'Laravel', 'MySQL', 'REST API', 'Git'],
   },
   {
     period: 'Ongoing',
     badge: 'Independent R&D',
+    active: true,
     role: 'Personal Projects & Systems Experiments',
-    org: '',
+    org: 'Lab',
     summary:
       'Continuous independent exploration across CachyOS/Hyprland rice configurations, Dockerized backend services, and local LLM orchestration with Ollama.',
     bullets: [],
+    stack: ['CachyOS', 'Hyprland', 'Docker', 'Ollama', 'Qwen 2.5'],
   },
 ];
 
