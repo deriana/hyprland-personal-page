@@ -36,6 +36,7 @@ import {
   type ProjectItem,
 } from '../../data/portfolio';
 import type { ThemePalette } from '../../data/themes';
+import { ProjectBanner } from '../../shared/components/ProjectBanner';
 import type { AppId } from '../../types/window';
 
 const SKILL_ICON_MAP: Record<string, React.ReactNode> = {
@@ -320,9 +321,10 @@ export const ProjectsApp: React.FC<{
         >
           {/* Detail Banner Image */}
           <div className="h-44 sm:h-56 relative overflow-hidden">
-            <img
-              src={selectedProject.banner}
-              alt={selectedProject.name}
+            <ProjectBanner
+              banner={selectedProject.banner}
+              name={selectedProject.name}
+              category={selectedProject.category}
               className="w-full h-full object-cover"
             />
             <div
@@ -581,9 +583,10 @@ export const ProjectsApp: React.FC<{
               {/* Project Banner Image + Overlay */}
               <div>
                 <div className="h-36 relative overflow-hidden">
-                  <img
-                    src={project.banner}
-                    alt={project.name}
+                  <ProjectBanner
+                    banner={project.banner}
+                    name={project.name}
+                    category={project.category}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div

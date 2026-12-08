@@ -10,6 +10,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '../../data/portfolio';
+import { ProjectBanner } from '../../shared/components/ProjectBanner';
 import type { ThemePalette } from '../../data/themes';
 
 interface MobileProjectsGalleryProps {
@@ -88,9 +89,10 @@ export const MobileProjectsGallery: React.FC<MobileProjectsGalleryProps> = ({ th
         {/* Scrollable Photo + Info Sheet */}
         <div className="flex-1 overflow-y-auto hypr-scroll">
           <div className="relative aspect-[16/10] w-full overflow-hidden bg-black/30">
-            <img
-              src={selectedProject.banner}
-              alt={selectedProject.name}
+            <ProjectBanner
+              banner={selectedProject.banner}
+              name={selectedProject.name}
+              category={selectedProject.category}
               className="w-full h-full object-cover"
             />
             <div
@@ -308,11 +310,13 @@ export const MobileProjectsGallery: React.FC<MobileProjectsGalleryProps> = ({ th
                 className="group relative aspect-[4/4.2] rounded-2xl overflow-hidden border text-left active:scale-[0.97] transition shadow-sm"
                 style={{ borderColor: 'var(--card-border)' }}
               >
-                <img
-                  src={project.banner}
-                  alt={project.name}
+                <ProjectBanner
+                  banner={project.banner}
+                  name={project.name}
+                  category={project.category}
                   className="w-full h-full object-cover"
                   loading="lazy"
+                  compact
                 />
                 <div
                   className="absolute inset-0"
@@ -353,9 +357,10 @@ export const MobileProjectsGallery: React.FC<MobileProjectsGalleryProps> = ({ th
                 }}
               >
                 <div className="relative h-36 overflow-hidden">
-                  <img
-                    src={project.banner}
-                    alt={project.name}
+                  <ProjectBanner
+                    banner={project.banner}
+                    name={project.name}
+                    category={project.category}
                     className="w-full h-full object-cover"
                     loading="lazy"
                   />

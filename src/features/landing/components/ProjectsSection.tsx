@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '../../../data/portfolio';
+import { ProjectBanner } from '../../../shared/components/ProjectBanner';
 import { PROJECTS_PER_PAGE, type NeutralTokens } from '../data/landingData';
 
 interface ProjectsSectionProps {
@@ -63,9 +64,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
           >
             <div>
               <div className="aspect-video w-full overflow-hidden bg-[#121215] relative">
-                <img
-                  src={project.banner}
-                  alt={project.name}
+                <ProjectBanner
+                  banner={project.banner}
+                  name={project.name}
+                  category={project.category}
                   className="w-full h-full object-cover"
                   loading="lazy"
                 />

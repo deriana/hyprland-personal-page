@@ -1,6 +1,7 @@
 import React from 'react';
 import { Code2, Download, ExternalLink, X } from 'lucide-react';
 import { EXPERIENCES, PROFILE, SKILL_GROUPS, type ProjectItem } from '../../../data/portfolio';
+import { ProjectBanner } from '../../../shared/components/ProjectBanner';
 import type { NeutralTokens, PreviewMediaState } from '../data/landingData';
 
 interface ProjectDetailModalProps {
@@ -31,7 +32,12 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="relative aspect-video w-full overflow-hidden bg-[#121215]">
-          <img src={project.banner} alt={project.name} className="w-full h-full object-cover" />
+          <ProjectBanner
+            banner={project.banner}
+            name={project.name}
+            category={project.category}
+            className="w-full h-full object-cover"
+          />
           <div
             className={`absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t ${
               isLight ? 'from-white/85 to-transparent' : 'from-[#18181B]/85 to-transparent'
