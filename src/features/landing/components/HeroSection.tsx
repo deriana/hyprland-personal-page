@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { ArrowRight, Download, Globe, MapPin, RefreshCw, Terminal } from 'lucide-react';
 import avatarImg from '../../../assets/avatar.jpg';
 import { PROFILE } from '../../../data/portfolio';
+import { SpotlightCard } from '../../../shared/components/SpotlightCard';
 import {
   PROFILE_PHOTO_URL,
   type NavSectionId,
@@ -98,15 +99,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <span>Based in Indonesia</span>
             </span>
             <span aria-hidden="true">/</span>
-            <span>Backend-focused engineering</span>
+            <span>Backend &amp; AI engineering</span>
             <span aria-hidden="true">/</span>
-            <span>Linux enthusiast</span>
+            <span>Linux &amp; DevOps enthusiast</span>
           </div>
         </div>
 
         {/* Right Column — Identity Bento Card */}
         <div className="lg:col-span-5">
-          <article className="glass-surface rounded-3xl overflow-hidden">
+          <SpotlightCard isLight={isLight} className="rounded-3xl">
             {/* Top Banner (Interactive) */}
             <button
               type="button"
@@ -272,7 +273,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </button>
               </div>
             </div>
-          </article>
+          </SpotlightCard>
         </div>
       </div>
     </section>

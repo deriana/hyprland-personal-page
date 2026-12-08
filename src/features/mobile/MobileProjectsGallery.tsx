@@ -9,7 +9,13 @@ import {
   Rows3,
   Sparkles,
 } from 'lucide-react';
-import { PROJECTS, type ProjectItem } from '../../data/portfolio';
+import {
+  PROJECT_FILTER_CATEGORIES,
+  PROJECTS,
+  matchesProjectCategory,
+  type ProjectFilterCategory,
+  type ProjectItem,
+} from '../../data/portfolio';
 import { ProjectBanner } from '../../shared/components/ProjectBanner';
 import type { ThemePalette } from '../../data/themes';
 
@@ -17,16 +23,15 @@ interface MobileProjectsGalleryProps {
   theme: ThemePalette;
 }
 
-const CATEGORIES = ['All', 'Web & UI', 'Systems & CLI', 'Backend & Cloud'] as const;
+const CATEGORIES = PROJECT_FILTER_CATEGORIES;
 
 export const MobileProjectsGallery: React.FC<MobileProjectsGalleryProps> = ({ theme }) => {
-  const [category, setCategory] = useState<(typeof CATEGORIES)[number]>('All');
+  const [category, setCategory] = useState<ProjectFilterCategory>('All');
   const [layout, setLayout] = useState<'grid' | 'feed'>('grid');
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const filtered = useMemo(() => {
-    if (category === 'All') return PROJECTS;
-    return PROJECTS.filter((p) => p.category === category);
+    return PROJECTS.filter((p) => matchesProjectCategory(p, category));
   }, [category]);
 
   const selectedIndex = selectedId

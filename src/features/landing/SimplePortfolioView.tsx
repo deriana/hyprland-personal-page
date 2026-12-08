@@ -329,9 +329,10 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
             onBootToOs={triggerBootToOs}
           />
 
-          <SpecializationsSection neutral={neutral} />
+          <SpecializationsSection isLight={isLight} neutral={neutral} />
 
           <ProjectsSection
+            isLight={isLight}
             neutral={neutral}
             projectPage={projectPage}
             onPageChange={handleProjectPageChange}

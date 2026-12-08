@@ -12,34 +12,42 @@ export interface SpecializationItem {
   index: string;
   title: string;
   desc: string;
-  iconKey: 'globe' | 'server' | 'terminal';
+  iconKey: 'globe' | 'server' | 'terminal' | 'cpu';
   stack: string[];
-  illustration: 'browser' | 'nodes' | 'terminal';
+  illustration: 'browser' | 'nodes' | 'terminal' | 'ai';
 }
 
 export const SPECIALIZATIONS: SpecializationItem[] = [
   {
     index: '01',
-    title: 'Web & UI Engineering',
-    desc: 'Building maintainable, performant, and intuitive digital experiences.',
-    iconKey: 'globe',
-    stack: ['React', 'TypeScript', 'Laravel', 'REST APIs', 'Tailwind CSS'],
-    illustration: 'browser',
-  },
-  {
-    index: '02',
     title: 'Backend & Cloud Systems',
-    desc: 'Designing reliable APIs, data systems, and scalable application infrastructure.',
+    desc: 'Designing high-throughput APIs, distributed microservices, and resilient Kubernetes infrastructure.',
     iconKey: 'server',
-    stack: ['PHP / Laravel', 'Go', 'Python', 'MySQL / PostgreSQL', 'Docker'],
+    stack: ['Go / gRPC', 'Java / Spring', 'Laravel', 'PostgreSQL / Redis', 'Docker / K8s'],
     illustration: 'nodes',
   },
   {
+    index: '02',
+    title: 'AI, LLM & Speech Datasets',
+    desc: 'Fine-tuning local LLMs, building voice-cloning pipelines, and curating open-source speech datasets.',
+    iconKey: 'cpu',
+    stack: ['Python / PyTorch', 'Qwen 2.5', 'GPT-SoVITS', 'Ollama', 'HuggingFace'],
+    illustration: 'ai',
+  },
+  {
     index: '03',
+    title: 'Web, Desktop & Mobile UI',
+    desc: 'Building fast, responsive interfaces across web apps, Tauri desktop companions, and mobile.',
+    iconKey: 'globe',
+    stack: ['React / Next.js', 'TypeScript', 'Tauri / Rust', 'Flutter', 'Tailwind CSS'],
+    illustration: 'browser',
+  },
+  {
+    index: '04',
     title: 'Linux & Systems Tooling',
-    desc: 'Exploring Linux environments, automation, developer workflows, and system-level tooling.',
+    desc: 'Automating workflows, Wayland desktop environments, and reproducible infrastructure on Linux.',
     iconKey: 'terminal',
-    stack: ['CachyOS', 'Arch Linux', 'Hyprland', 'Fish Shell', 'Git'],
+    stack: ['CachyOS', 'Arch Linux', 'Hyprland', 'HAProxy', 'GitOps'],
     illustration: 'terminal',
   },
 ];

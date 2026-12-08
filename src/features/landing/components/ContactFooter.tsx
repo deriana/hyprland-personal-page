@@ -1,6 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Check, Copy, Mail } from 'lucide-react';
 import { PROFILE } from '../../../data/portfolio';
+import { SpotlightCard } from '../../../shared/components/SpotlightCard';
 import type { NeutralTokens } from '../data/landingData';
 
 interface ContactFooterProps {
@@ -95,8 +96,6 @@ function getBandungTime(): string {
 }
 
 export const ContactFooter: React.FC<ContactFooterProps> = ({ isLight, neutral }) => {
-  const cardRef = useRef<HTMLDivElement | null>(null);
-  const [spotlight, setSpotlight] = useState({ x: 50, y: 50, active: false });
   const [btnOffset, setBtnOffset] = useState({ x: 0, y: 0 });
   const [copied, setCopied] = useState(false);
   const [bandungTime, setBandungTime] = useState(() => getBandungTime());
@@ -107,16 +106,6 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ isLight, neutral }
     }, 30_000);
     return () => window.clearInterval(timer);
   }, []);
-
-  const handleCardMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = cardRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    setSpotlight({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-      active: true,
-    });
-  };
 
   const handleCopyEmail = async () => {
     try {
@@ -140,24 +129,10 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ isLight, neutral }
       id="contact"
       className="scroll-mt-24 max-w-[1200px] mx-auto px-6 pt-16 pb-20 lg:pt-24 lg:pb-24"
     >
-      <div
-        ref={cardRef}
-        onMouseMove={handleCardMouseMove}
-        onMouseLeave={() => setSpotlight((s) => ({ ...s, active: false }))}
-        className="relative overflow-hidden glass-surface rounded-3xl p-8 sm:p-14 flex flex-col items-center text-center gap-5"
+      <SpotlightCard
+        isLight={isLight}
+        className="rounded-3xl p-8 sm:p-14 flex flex-col items-center text-center gap-5"
       >
-        {/* Subtle cursor-following radial spotlight */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-          style={{
-            opacity: spotlight.active ? 1 : 0,
-            background: isLight
-              ? `radial-gradient(360px circle at ${spotlight.x}px ${spotlight.y}px, rgba(0, 0, 0, 0.05), transparent 70%)`
-              : `radial-gradient(360px circle at ${spotlight.x}px ${spotlight.y}px, rgba(255, 255, 255, 0.08), transparent 70%)`,
-          }}
-        />
-
         <div className="relative z-10 flex flex-col items-center gap-5 w-full">
           {/* Live Bandung Time & Availability Pill */}
           <div
@@ -245,7 +220,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ isLight, neutral }
             {'//'} psst: ls -la in terminal · 5× logo · 2× avatar · 3× clock · ↑↑↓↓←→←→BA
           </p>
         </div>
-      </div>
+      </SpotlightCard>
     </footer>
   );
 };

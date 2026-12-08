@@ -31,8 +31,11 @@ import profileBanner from '../../assets/profile-banner.jpg';
 import {
   EXPERIENCES,
   PROFILE,
+  PROJECT_FILTER_CATEGORIES,
   PROJECTS,
   SKILL_GROUPS,
+  matchesProjectCategory,
+  type ProjectFilterCategory,
   type ProjectItem,
 } from '../../data/portfolio';
 import type { ThemePalette } from '../../data/themes';
@@ -271,17 +274,17 @@ export const ProjectsApp: React.FC<{
   theme: ThemePalette;
   isMaximized?: boolean;
 }> = ({ theme, isMaximized = false }) => {
-  const [filter, setFilter] = useState<string>('All');
+  const [filter, setFilter] = useState<ProjectFilterCategory>('All');
   const [statusFilter, setStatusFilter] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
-  const categories = ['All', 'Web & UI', 'Backend & Cloud', 'Systems & CLI'];
-  const statuses = ['All', 'Featured', 'Production', 'Open Source'];
+  const categories = PROJECT_FILTER_CATEGORIES;
+  const statuses = ['All', 'Featured', 'Production', 'Open Source', 'Milestone'];
 
   const q = searchQuery.trim().toLowerCase();
   const filtered = PROJECTS.filter((p) => {
-    const matchCategory = filter === 'All' || p.category === filter;
+    const matchCategory = matchesProjectCategory(p, filter);
     const matchStatus = statusFilter === 'All' || p.status === statusFilter;
     const matchSearch =
       !q ||

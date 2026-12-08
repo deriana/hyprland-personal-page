@@ -1,18 +1,24 @@
 import React from 'react';
-import { Globe, Server, Terminal } from 'lucide-react';
+import { Cpu, Globe, Server, Terminal } from 'lucide-react';
+import { SpotlightCard } from '../../../shared/components/SpotlightCard';
 import { SPECIALIZATIONS, type NeutralTokens, type SpecializationItem } from '../data/landingData';
 
 interface SpecializationsSectionProps {
+  isLight: boolean;
   neutral: NeutralTokens;
 }
 
 function SpecIcon({ iconKey }: { iconKey: SpecializationItem['iconKey'] }) {
   if (iconKey === 'globe') return <Globe className="w-5 h-5" />;
   if (iconKey === 'server') return <Server className="w-5 h-5" />;
+  if (iconKey === 'cpu') return <Cpu className="w-5 h-5" />;
   return <Terminal className="w-5 h-5" />;
 }
 
-export const SpecializationsSection: React.FC<SpecializationsSectionProps> = ({ neutral }) => (
+export const SpecializationsSection: React.FC<SpecializationsSectionProps> = ({
+  isLight,
+  neutral,
+}) => (
   <section id="services" className="scroll-mt-24 max-w-[1200px] mx-auto px-6 py-16 lg:py-24">
     <div className="flex flex-col gap-3 mb-12 max-w-2xl">
       <span
@@ -26,15 +32,16 @@ export const SpecializationsSection: React.FC<SpecializationsSectionProps> = ({ 
         What I Work With
       </h2>
       <p className={`text-[16px] leading-[26px] ${neutral.textSecondary}`}>
-        Engineering across application layers, infrastructure, and developer tooling.
+        Engineering across backend systems, AI pipelines, application layers, and Linux tooling.
       </p>
     </div>
 
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
       {SPECIALIZATIONS.map((spec) => (
-        <article
+        <SpotlightCard
           key={spec.index}
-          className="glass-surface rounded-3xl p-6 flex flex-col justify-between gap-6 hover:-translate-y-1 transition-all duration-200"
+          isLight={isLight}
+          className="rounded-3xl p-6 flex flex-col justify-between gap-6 hover:-translate-y-1 transition-all duration-200"
         >
           <div className="flex flex-col gap-4">
             <div className="flex items-center justify-between">
@@ -92,6 +99,25 @@ export const SpecializationsSection: React.FC<SpecializationsSectionProps> = ({ 
               </div>
             )}
 
+            {spec.illustration === 'ai' && (
+              <div
+                className={`rounded-[16px] border p-3 flex items-center justify-between gap-2 ${neutral.surfaceSecondary} ${neutral.borderSubtle}`}
+                aria-hidden="true"
+              >
+                <div className={`px-2 py-1 rounded font-mono-code text-[11px] ${neutral.elevated}`}>
+                  Dataset
+                </div>
+                <div className="flex-1 h-px bg-[#71717A]/40" />
+                <div className={`px-2 py-1 rounded font-mono-code text-[11px] ${neutral.elevated}`}>
+                  LoRA
+                </div>
+                <div className="flex-1 h-px bg-[#71717A]/40" />
+                <div className={`px-2 py-1 rounded font-mono-code text-[11px] ${neutral.elevated}`}>
+                  TTS / LLM
+                </div>
+              </div>
+            )}
+
             {spec.illustration === 'terminal' && (
               <div
                 className={`rounded-[16px] border p-3 font-mono-code text-[11px] flex flex-col gap-1 ${neutral.surfaceSecondary} ${neutral.borderSubtle} ${neutral.textMuted}`}
@@ -115,7 +141,7 @@ export const SpecializationsSection: React.FC<SpecializationsSectionProps> = ({ 
               ))}
             </div>
           </div>
-        </article>
+        </SpotlightCard>
       ))}
     </div>
   </section>

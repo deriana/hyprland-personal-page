@@ -1,10 +1,18 @@
-import React from 'react';
-import { ArrowRight } from 'lucide-react';
-import { PROJECTS, type ProjectItem } from '../../../data/portfolio';
+import React, { useMemo, useState } from 'react';
+import { ArrowRight, Search, X } from 'lucide-react';
+import {
+  PROJECT_FILTER_CATEGORIES,
+  PROJECTS,
+  matchesProjectCategory,
+  type ProjectFilterCategory,
+  type ProjectItem,
+} from '../../../data/portfolio';
 import { ProjectBanner } from '../../../shared/components/ProjectBanner';
+import { SpotlightCard } from '../../../shared/components/SpotlightCard';
 import { PROJECTS_PER_PAGE, type NeutralTokens } from '../data/landingData';
 
 interface ProjectsSectionProps {
+  isLight: boolean;
   neutral: NeutralTokens;
   projectPage: number;
   onPageChange: (page: number) => void;
@@ -12,20 +20,63 @@ interface ProjectsSectionProps {
 }
 
 export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
+  isLight,
   neutral,
   projectPage,
   onPageChange,
   onSelectProject,
 }) => {
-  const totalProjectPages = Math.ceil(PROJECTS.length / PROJECTS_PER_PAGE);
-  const paginatedProjects = PROJECTS.slice(
-    (projectPage - 1) * PROJECTS_PER_PAGE,
-    projectPage * PROJECTS_PER_PAGE
+  const [selectedCategory, setSelectedCategory] = useState<ProjectFilterCategory>('All');
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const categoryCounts = useMemo(() => {
+    const counts = {} as Record<ProjectFilterCategory, number>;
+    for (const cat of PROJECT_FILTER_CATEGORIES) {
+      counts[cat] = PROJECTS.filter((p) => matchesProjectCategory(p, cat)).length;
+    }
+    return counts;
+  }, []);
+
+  const filteredProjects = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return PROJECTS.filter((project) => {
+      if (!matchesProjectCategory(project, selectedCategory)) return false;
+      if (!q) return true;
+      return (
+        project.name.toLowerCase().includes(q) ||
+        project.tagline.toLowerCase().includes(q) ||
+        project.category.toLowerCase().includes(q) ||
+        project.stack.some((tech) => tech.toLowerCase().includes(q))
+      );
+    });
+  }, [selectedCategory, searchQuery]);
+
+  const totalProjectPages = Math.max(1, Math.ceil(filteredProjects.length / PROJECTS_PER_PAGE));
+  const safePage = Math.min(projectPage, totalProjectPages);
+  const paginatedProjects = filteredProjects.slice(
+    (safePage - 1) * PROJECTS_PER_PAGE,
+    safePage * PROJECTS_PER_PAGE
   );
+
+  const handleCategoryChange = (cat: ProjectFilterCategory) => {
+    setSelectedCategory(cat);
+    onPageChange(1);
+  };
+
+  const handleSearchChange = (value: string) => {
+    setSearchQuery(value);
+    onPageChange(1);
+  };
+
+  const handleResetFilters = () => {
+    setSelectedCategory('All');
+    setSearchQuery('');
+    onPageChange(1);
+  };
 
   return (
     <section id="portfolio" className="scroll-mt-24 max-w-[1200px] mx-auto px-6 py-16 lg:py-24">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div className="flex flex-col gap-3 max-w-2xl">
           <span
             className={`font-mono-code text-[11px] font-medium uppercase tracking-wider ${neutral.accentText}`}
@@ -41,16 +92,99 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             Experiments, products, and systems built through practical engineering.
           </p>
         </div>
-        <span className={`font-mono-code text-[12px] shrink-0 ${neutral.textMuted}`}>
-          Showing {(projectPage - 1) * PROJECTS_PER_PAGE + 1}–
-          {Math.min(projectPage * PROJECTS_PER_PAGE, PROJECTS.length)} of {PROJECTS.length}
+        <span className={`font-mono-code text-[12px] shrink-0 tabular-nums ${neutral.textMuted}`}>
+          {filteredProjects.length === 0
+            ? '0 matching projects'
+            : `Showing ${(safePage - 1) * PROJECTS_PER_PAGE + 1}–${Math.min(
+                safePage * PROJECTS_PER_PAGE,
+                filteredProjects.length
+              )} of ${filteredProjects.length}`}
         </span>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+      {/* Category Filter Pills & Search */}
+      <div className="glass-surface rounded-2xl p-3 sm:p-4 mb-8 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div
+          className="flex flex-wrap items-center gap-1.5"
+          role="tablist"
+          aria-label="Filter projects by category"
+        >
+          {PROJECT_FILTER_CATEGORIES.map((cat) => {
+            const isActive = selectedCategory === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => handleCategoryChange(cat)}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-medium border transition-all duration-150 cursor-pointer ${
+                  isActive
+                    ? neutral.primaryBtn
+                    : `${neutral.elevated} hover:border-white/25`
+                }`}
+              >
+                <span>{cat}</span>
+                <span
+                  className={`font-mono-code text-[10px] tabular-nums px-1.5 py-0.5 rounded-full ${
+                    isActive ? 'bg-black/15 text-current' : 'bg-white/5 opacity-75'
+                  }`}
+                >
+                  {categoryCounts[cat]}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="relative w-full lg:w-64 shrink-0">
+          <Search
+            className={`w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none ${neutral.textMuted}`}
+            aria-hidden="true"
+          />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => handleSearchChange(e.target.value)}
+            placeholder="Filter by tech, name..."
+            aria-label="Search projects"
+            className={`w-full pl-9 pr-8 py-2 rounded-full text-[12px] border outline-none transition-colors ${neutral.elevated} focus:border-white/30`}
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => handleSearchChange('')}
+              aria-label="Clear search"
+              className={`absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 rounded-full hover:bg-white/10 cursor-pointer ${neutral.textMuted}`}
+            >
+              <X className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          )}
+        </div>
+      </div>
+
+      {paginatedProjects.length === 0 ? (
+        <div className="glass-surface rounded-3xl p-12 text-center flex flex-col items-center gap-3">
+          <p className={`text-[15px] font-medium ${neutral.textHighlight}`}>
+            No projects match your current filter.
+          </p>
+          <p className={`text-[13px] ${neutral.textSecondary}`}>
+            Try clearing the search query or switching back to All categories.
+          </p>
+          <button
+            type="button"
+            onClick={handleResetFilters}
+            className={`mt-2 px-4 py-2 rounded-full text-[12px] font-semibold border transition-colors cursor-pointer ${neutral.primaryBtn}`}
+          >
+            Reset Filters
+          </button>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
         {paginatedProjects.map((project) => (
-          <article
+          <SpotlightCard
             key={project.id}
+            isLight={isLight}
             role="button"
             tabIndex={0}
             onClick={() => onSelectProject(project)}
@@ -60,7 +194,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                 onSelectProject(project);
               }
             }}
-            className="glass-surface rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:border-white/20 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4E4E7]"
+            className="rounded-3xl flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:border-white/20 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4E4E7]"
           >
             <div>
               <div className="aspect-video w-full overflow-hidden bg-[#121215] relative">
@@ -126,22 +260,23 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </span>
             </footer>
-          </article>
+          </SpotlightCard>
         ))}
-      </div>
+        </div>
+      )}
 
       {totalProjectPages > 1 && (
         <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
           <button
             type="button"
-            disabled={projectPage === 1}
-            onClick={() => onPageChange(projectPage - 1)}
+            disabled={safePage === 1}
+            onClick={() => onPageChange(safePage - 1)}
             className={`px-4 py-2 rounded-full text-[12px] font-medium border transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${neutral.elevated}`}
           >
             Prev
           </button>
           {Array.from({ length: totalProjectPages }, (_, idx) => idx + 1).map((pageNum) => {
-            const isCurrent = pageNum === projectPage;
+            const isCurrent = pageNum === safePage;
             return (
               <button
                 key={pageNum}
@@ -158,8 +293,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
           })}
           <button
             type="button"
-            disabled={projectPage === totalProjectPages}
-            onClick={() => onPageChange(projectPage + 1)}
+            disabled={safePage === totalProjectPages}
+            onClick={() => onPageChange(safePage + 1)}
             className={`px-4 py-2 rounded-full text-[12px] font-medium border transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${neutral.elevated}`}
           >
             Next
