@@ -15,6 +15,8 @@ import {
   FolderOpen,
   Globe,
   Heart,
+  Image as ImageIcon,
+  Info,
   LayoutGrid,
   Mail,
   MapPin,
@@ -844,14 +846,22 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                   <div className="flex items-center gap-1.5">
                     <div
                       title="Open App Launcher (Ctrl+K)"
-                      className="group/tip relative px-2.5 py-1 rounded-full flex items-center gap-1.5 backdrop-blur-md"
+                      className="group/tip relative p-0.5 rounded-full flex items-center backdrop-blur-md"
                       style={{
                         backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 82%, transparent)`,
                         color: theme.swatches[4],
                       }}
                     >
-                      <LayoutGrid className="w-3 h-3" style={{ color: theme.swatches[3] }} />
-                      <span>Apps</span>
+                      <span
+                        className="px-2.5 py-0.5 rounded-full flex items-center gap-1.5"
+                        style={{
+                          backgroundColor: `color-mix(in srgb, ${theme.swatches[3]} 18%, rgba(255,255,255,0.06))`,
+                          boxShadow: `0 0 12px color-mix(in srgb, ${theme.swatches[3]} 28%, transparent)`,
+                        }}
+                      >
+                        <LayoutGrid className="w-3 h-3" style={{ color: theme.swatches[3] }} />
+                        <span>Apps</span>
+                      </span>
                       <span
                         className="pointer-events-none opacity-0 group-hover/tip:opacity-100 transition-opacity duration-150 absolute left-0 top-full mt-1.5 px-2 py-0.5 rounded-md text-[9px] whitespace-nowrap z-30 border shadow-md"
                         style={{
@@ -913,23 +923,25 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
 
                   {/* Right: Quick Icons */}
                   <div
-                    className="px-2.5 py-1 rounded-full flex items-center gap-2 backdrop-blur-md"
+                    className="px-2 py-1 rounded-full flex items-center gap-1.5 backdrop-blur-md"
                     style={{
                       backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 82%, transparent)`,
                       color: theme.swatches[4],
                     }}
                   >
                     {[
-                      { icon: Terminal, tip: 'Kitty Terminal', cls: 'opacity-80' },
-                      { icon: FolderOpen, tip: 'Thunar File Manager', cls: 'opacity-80 hidden sm:inline-flex' },
-                      { icon: Search, tip: 'Quick Search', cls: 'opacity-80 hidden sm:inline-flex' },
-                      { icon: Palette, tip: `Theme: ${theme.name}`, cls: '', accent: true },
-                      { icon: Power, tip: 'Boot / Exit Hyprland OS', cls: 'opacity-80' },
+                      { icon: Terminal, tip: 'Kitty Terminal', cls: '', accent: true },
+                      { icon: FolderOpen, tip: 'Thunar File Manager', cls: 'hidden sm:inline-flex', accent: true },
+                      { icon: Search, tip: 'Quick Search', cls: 'hidden sm:inline-flex', accent: false },
+                      { icon: Sparkles, tip: 'Toggle Widgets', cls: 'hidden sm:inline-flex', accent: true },
+                      { icon: ImageIcon, tip: 'Change Wallpaper', cls: 'hidden sm:inline-flex', accent: true },
+                      { icon: Power, tip: 'Exit Hyprland OS', cls: '', accent: true },
+                      { icon: Sun, tip: 'Toggle Light / Dark', cls: 'hidden sm:inline-flex', accent: true },
                     ].map((item) => (
                       <span
                         key={item.tip}
                         title={item.tip}
-                        className={`group/tip relative inline-flex items-center justify-center ${item.cls}`}
+                        className={`group/tip relative inline-flex items-center justify-center p-0.5 ${item.cls}`}
                       >
                         <item.icon
                           className="w-3 h-3"
@@ -947,6 +959,26 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                         </span>
                       </span>
                     ))}
+                    <span
+                      title="System Info & Guide"
+                      className="group/tip relative inline-flex items-center justify-center w-4 h-4 rounded-full"
+                      style={{
+                        backgroundColor: theme.swatches[3],
+                        color: theme.swatches[0],
+                      }}
+                    >
+                      <Info className="w-2.5 h-2.5" />
+                      <span
+                        className="pointer-events-none opacity-0 group-hover/tip:opacity-100 transition-opacity duration-150 absolute right-0 top-full mt-1.5 px-2 py-0.5 rounded-md text-[9px] whitespace-nowrap z-30 border shadow-md"
+                        style={{
+                          backgroundColor: theme.swatches[0],
+                          color: theme.swatches[4],
+                          borderColor: `color-mix(in srgb, ${theme.swatches[3]} 35%, transparent)`,
+                        }}
+                      >
+                        System Info &amp; Guide
+                      </span>
+                    </span>
                   </div>
                 </div>
 
