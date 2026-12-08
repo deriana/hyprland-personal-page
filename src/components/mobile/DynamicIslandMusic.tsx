@@ -101,7 +101,7 @@ export const DynamicIslandMusic: React.FC<DynamicIslandMusicProps> = ({
   return (
     <>
       {/* Grid spacer inside status bar so left/right items stay aligned */}
-      <div className="justify-self-center w-[170px] h-8" aria-hidden="true" />
+      <div className="justify-self-center w-[136px] sm:w-[160px] h-8" aria-hidden="true" />
 
       {/* Backdrop when expanded */}
       <div
@@ -119,13 +119,13 @@ export const DynamicIslandMusic: React.FC<DynamicIslandMusicProps> = ({
         className={`fixed top-3 left-1/2 -translate-x-1/2 z-[95] bg-black text-white ring-1 ring-white/15 shadow-2xl overflow-hidden transition-[width,padding,border-radius] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
           expanded
             ? 'w-[calc(100vw-24px)] max-w-md rounded-[30px] p-4'
-            : 'w-[176px] rounded-[20px] px-3 py-1.5 cursor-pointer active:scale-95'
+            : 'w-max max-w-[160px] rounded-[20px] px-2.5 py-1.5 cursor-pointer active:scale-95'
         }`}
         style={{ textShadow: 'none' }}
       >
         {!expanded ? (
           /* Compact Pill Content */
-          <div className="flex items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2 text-xs">
             <div className="flex items-center gap-2 min-w-0">
               {thumbUrl ? (
                 <img
