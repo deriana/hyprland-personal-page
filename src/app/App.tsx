@@ -63,9 +63,6 @@ const ContactApp = lazy(() =>
 const SimplePortfolioView = lazy(() =>
   import('../features/landing/SimplePortfolioView').then((m) => ({ default: m.SimplePortfolioView }))
 );
-const WelcomeGuideModal = lazy(() =>
-  import('../features/workspace/WelcomeGuideModal').then((m) => ({ default: m.WelcomeGuideModal }))
-);
 
 const APP_META: Record<
   AppId,
@@ -89,7 +86,6 @@ const STORAGE_KEYS = {
   track: 'hypr_music_track',
   workspace: 'hypr_workspace',
   windows: 'hypr_windows',
-  welcomeSeen: 'hypr_welcome_seen',
 } as const;
 
 function getModeFromPath(): 'desktop' | 'simple' {
@@ -143,13 +139,6 @@ export function App() {
   const [viewMode, setViewMode] = useState<'desktop' | 'simple'>(() => getModeFromPath());
   const [exitAnim, setExitAnim] = useState<{ active: boolean } | null>(null);
   const [focusHyprlandOnExit, setFocusHyprlandOnExit] = useState(false);
-  const [showWelcome, setShowWelcome] = useState<boolean>(() => {
-    try {
-      return !localStorage.getItem(STORAGE_KEYS.welcomeSeen);
-    } catch {
-      return false;
-    }
-  });
 
   useEffect(() => {
     const onResize = () => setIsMobile(window.innerWidth < 768);
@@ -481,15 +470,6 @@ export function App() {
     }, 430);
   }, []);
 
-  const handleDismissWelcome = useCallback(() => {
-    setShowWelcome(false);
-    try {
-      localStorage.setItem(STORAGE_KEYS.welcomeSeen, '1');
-    } catch {
-      // ignore
-    }
-  }, []);
-
   const handleResetSession = useCallback(() => {
     try {
       Object.values(STORAGE_KEYS).forEach((k) => localStorage.removeItem(k));
@@ -498,12 +478,11 @@ export function App() {
         window.history.pushState({}, '', '/');
       }
       setViewMode('simple');
-      setShowWelcome(true);
       localStorage.removeItem('hypr_custom_uptime');
     } catch {
       // ignore
     }
-    setThemeHistory([THEME_PALETTES[3]]);
+    setThemeHistory([THEME_PALETTES[4]]);
     setColorMode('dark');
     setCustomWallpaperUrl(null);
     setCurrentTrack(null);
@@ -937,21 +916,6 @@ export function App() {
           className="fixed -left-[9999px] -top-[9999px] w-1 h-1 opacity-0 pointer-events-none"
         />
       )}
-
-      <Suspense fallback={<ModalOverlaySkeleton />}>
-        {showWelcome && viewMode === 'desktop' && (
-          <WelcomeGuideModal
-            isOpen={showWelcome}
-            theme={theme}
-            onDismiss={handleDismissWelcome}
-            onOpenApp={(appId) => {
-              if (isMobile) setMobileActiveApp(appId);
-              else openApp(appId);
-            }}
-            onSwitchSimpleMode={handleSwitchSimpleMode}
-          />
-        )}
-      </Suspense>
 
       <Suspense fallback={<ModalOverlaySkeleton />}>
         {launcherOpen && (
