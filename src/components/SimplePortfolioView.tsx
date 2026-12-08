@@ -177,9 +177,9 @@ const EXPERIENCE_TIMELINE = [
 ];
 
 const STATUS_BADGE_COLORS: Record<string, string> = {
-  Production: 'text-[#34D399]',
-  'Open Source': 'text-[#93C5FD]',
-  Featured: 'text-[#FBBF24]',
+  Production: '',
+  'Open Source': '',
+  Featured: '',
 };
 
 const PROFILE_PHOTO_URL = 'https://www.deryana.my.id/profile-opt.webp';
@@ -452,9 +452,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
             >
               <span
                 className={`w-2.5 h-2.5 rounded-full ${
-                  isLight
-                    ? 'bg-[#18181B] shadow-[0_0_10px_rgba(24,24,27,0.3)]'
-                    : 'bg-[#E4E4E7] shadow-[0_0_12px_rgba(228,228,231,0.45)]'
+                  isLight ? 'bg-[#18181B]' : 'bg-[#E4E4E7]'
                 }`}
                 aria-hidden="true"
               />
@@ -500,7 +498,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
               <button
                 type="button"
                 onClick={triggerBootToOs}
-                className={`hidden sm:inline-flex items-center justify-center gap-2 h-10 px-4 rounded-full text-[12px] font-semibold shadow-[0_0_20px_rgba(228,228,231,0.12)] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4E4E7] ${neutral.primaryBtn}`}
+                className={`hidden sm:inline-flex items-center justify-center gap-2 h-10 px-4 rounded-full text-[12px] font-semibold transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4E4E7] ${neutral.primaryBtn}`}
               >
                 {isMobile ? (
                   <Smartphone className="w-4 h-4" aria-hidden="true" />
@@ -570,10 +568,10 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
               {/* Left Column */}
               <div className="lg:col-span-7 flex flex-col items-start gap-6">
                 <span
-                  className={`inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full font-mono-code text-[11px] font-medium tracking-[0.4px] border border-[#34D399]/30 ${neutral.elevated}`}
+                  className={`inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full font-mono-code text-[11px] font-medium tracking-[0.4px] border ${neutral.elevated}`}
                 >
                   <span
-                    className="w-2 h-2 rounded-full bg-[#34D399] shadow-[0_0_10px_rgba(52,211,153,0.85)]"
+                    className={`w-2 h-2 rounded-full ${isLight ? 'bg-[#18181B]' : 'bg-[#A1A1AA]'}`}
                     aria-hidden="true"
                   />
                   <span>AVAILABLE FOR ENGINEERING OPPORTUNITIES</span>
@@ -612,7 +610,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                       e.preventDefault();
                       handleNavClick('contact');
                     }}
-                    className={`inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-[14px] font-semibold shadow-[0_0_24px_rgba(228,228,231,0.12)] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4E4E7] ${neutral.primaryBtn}`}
+                    className={`inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-[14px] font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4E4E7] ${neutral.primaryBtn}`}
                   >
                     <span>Contact Me</span>
                     <ArrowRight className="w-[18px] h-[18px]" aria-hidden="true" />
@@ -711,11 +709,12 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                         />
                       </button>
                       <span
-                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#34D399]/30 font-mono-code text-[11px] text-[#34D399] ${
-                          isLight ? 'bg-white/90' : 'bg-[#27272A]'
-                        }`}
+                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border font-mono-code text-[11px] ${neutral.elevated}`}
                       >
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#34D399]" aria-hidden="true" />
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full ${isLight ? 'bg-[#18181B]' : 'bg-[#A1A1AA]'}`}
+                          aria-hidden="true"
+                        />
                         <span>Available</span>
                       </span>
                     </div>
@@ -1579,7 +1578,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                         <div>
                           <span className={neutral.textHighlight}>❯</span> systemctl status docker
                         </div>
-                        <div className="text-[#34D399]">● active (running)</div>
+                        <div className={neutral.textSecondary}>● active (running)</div>
                       </div>
                     )}
 
@@ -1776,26 +1775,19 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                         {group.title}
                       </h3>
                       <ul className="flex flex-col gap-2.5">
-                        {group.skills.map((skill) => {
-                          const isExploring = skill.level === 'Exploring';
-                          return (
+                        {group.skills.map((skill) => (
                             <li
                               key={skill.name}
                               className="flex items-center justify-between gap-2 text-[13px]"
                             >
                               <span className={neutral.textSecondary}>{skill.name}</span>
                               <span
-                                className={`px-2.5 py-0.5 rounded-full font-mono-code text-[10px] font-medium shrink-0 border ${
-                                  isExploring
-                                    ? 'bg-[#93C5FD]/10 text-[#93C5FD] border-[#93C5FD]/30'
-                                    : neutral.elevated
-                                }`}
+                                className={`px-2.5 py-0.5 rounded-full font-mono-code text-[10px] font-medium shrink-0 border ${neutral.elevated}`}
                               >
                                 {skill.level}
                               </span>
                             </li>
-                          );
-                        })}
+                        ))}
                       </ul>
                     </div>
                   ))}
@@ -1908,7 +1900,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
 
               <a
                 href={`mailto:${PROFILE.email}`}
-                className={`inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-[13px] font-semibold transition-colors duration-200 shadow-[0_0_20px_rgba(228,228,231,0.12)] ${neutral.primaryBtn}`}
+                className={`inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-[13px] font-semibold transition-colors duration-200 ${neutral.primaryBtn}`}
               >
                 <Mail className="w-4 h-4" aria-hidden="true" />
                 <span>Get in Touch</span>
