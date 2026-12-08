@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { ArrowRight, Download, Globe, MapPin, RefreshCw, Terminal } from 'lucide-react';
+import { ArrowRight, Download, Gamepad2, Globe, MapPin, RefreshCw, Terminal } from 'lucide-react';
 import avatarImg from '../../../assets/avatar.webp';
 import { PROFILE } from '../../../data/portfolio';
 import { SocialIcon } from '../../../shared/components/BrandIcon';
@@ -292,6 +292,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     ))}
                   </div>
                 </div>
+                <p
+                  className={`font-mono-code text-[11px] flex items-center gap-1.5 pt-0.5 opacity-80 ${neutral.textMuted}`}
+                >
+                  <Gamepad2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Fan of Nekopara VN &mdash; inspiring my local AI &amp; TTS experiments</span>
+                </p>
               </div>
 
               <div className={`pt-4 border-t ${neutral.borderSubtle}`}>
