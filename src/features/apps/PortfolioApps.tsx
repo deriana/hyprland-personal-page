@@ -692,6 +692,19 @@ export const ProjectsApp: React.FC<{
 
 /* ---------------- RESUME APP ---------------- */
 export const ResumeApp: React.FC<{ theme: ThemePalette }> = ({ theme }) => {
+  const [downloading, setDownloading] = useState(false);
+
+  const handleDownloadPdf = async () => {
+    if (downloading) return;
+    setDownloading(true);
+    try {
+      const { downloadAtsCvPdf } = await import('../../shared/utils/generateCvPdf');
+      downloadAtsCvPdf();
+    } finally {
+      setDownloading(false);
+    }
+  };
+
   return (
     <div
       className="h-full overflow-y-auto hypr-scroll p-5"
@@ -706,15 +719,18 @@ export const ResumeApp: React.FC<{ theme: ThemePalette }> = ({ theme }) => {
           </p>
         </div>
         <button
-          onClick={() => window.print()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-extrabold cursor-pointer hover:brightness-95"
+          type="button"
+          onClick={handleDownloadPdf}
+          disabled={downloading}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-extrabold cursor-pointer hover:brightness-95 disabled:opacity-60"
           style={{
             backgroundColor: theme.swatches[3],
             borderColor: 'var(--card-border)',
             color: theme.swatches[0],
           }}
         >
-          <Download className="w-3.5 h-3.5" /> Print / PDF
+          <Download className="w-3.5 h-3.5" />{' '}
+          {downloading ? 'Generating PDF...' : 'Download PDF'}
         </button>
       </div>
 
