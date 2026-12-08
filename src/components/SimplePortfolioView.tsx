@@ -767,7 +767,6 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                           }
                           setAvatarFlipped((prev) => !prev);
                         }}
-                        title="Click to preview · Double-click to flip"
                         aria-label="Preview profile photo or double-click to flip"
                         style={{ perspective: '900px' }}
                         className="group relative w-24 h-24 rounded-[20px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4E4E7]"
@@ -815,6 +814,18 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                               avatarFlipped ? 'rotate-180' : 'group-hover:rotate-180'
                             }`}
                           />
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className={`pointer-events-none opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-150 absolute bottom-full left-0 mb-2.5 px-2.5 py-1 rounded-lg text-[10px] font-medium whitespace-nowrap z-30 border shadow-xl backdrop-blur-xl flex items-center gap-1.5 ${
+                            isLight
+                              ? 'bg-white/95 text-[#18181B] border-black/10'
+                              : 'bg-[#141417]/95 text-[#F4F4F5] border-white/15'
+                          }`}
+                        >
+                          <span>Click to preview</span>
+                          <span className="opacity-40">•</span>
+                          <span className="font-mono-code text-[9.5px] opacity-80">2× click to flip</span>
                         </span>
                       </button>
                       <span
