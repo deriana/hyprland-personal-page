@@ -349,7 +349,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                               {PROFILE.name}
                             </p>
                             <p className="text-[8px] opacity-70 truncate">
-                              @cachyos-1337 â€¢ Bandung
+                              @cachyos-1337 • Indonesia
                             </p>
                           </div>
                         </div>
@@ -615,7 +615,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                         </div>
                         <div className="flex items-center justify-between text-[8px] font-bold mt-1.5 pt-1 border-t border-black/10 opacity-80">
                           <span className="inline-flex items-center gap-0.5">
-                            <MapPin className="w-2.5 h-2.5" /> Bandung
+                            <MapPin className="w-2.5 h-2.5" /> Indonesia
                           </span>
                           <RefreshCw className="w-2.5 h-2.5" />
                         </div>
@@ -979,7 +979,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                     <div>
                       <p className="text-base font-black leading-none">23Â°C</p>
                       <p className="text-[9px] opacity-70 flex items-center gap-1 mt-1">
-                        <MapPin className="w-2.5 h-2.5" /> Bandung
+                        <MapPin className="w-2.5 h-2.5" /> Indonesia
                       </p>
                     </div>
                   </div>

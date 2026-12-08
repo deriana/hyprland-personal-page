@@ -35,7 +35,7 @@ export const PROFILE = {
   handle: '@deriana',
   host: 'cachyos-1337',
   role: 'Backend, DevOps & AI Systems Engineer',
-  location: 'Bandung, Indonesia',
+  location: 'Indonesia',
   timezone: 'WIB (UTC+7)',
   email: 'deryana.maruf@gmail.com',
   github: 'github.com/deriana',
@@ -620,7 +620,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     role: 'Backend & Microservices Engineer',
     company: 'Asqi',
     period: '2026 — 2027',
-    location: 'Bandung • Upcoming',
+    location: 'Indonesia • Upcoming',
     summary:
       'Architecting high-throughput microservices with Go and Java, implementing gRPC Protocol Buffers, Redis clusters, Docker, and Kubernetes (K8s).',
     achievements: [
@@ -633,7 +633,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     role: 'Backend Developer Intern',
     company: 'Asqi',
     period: '2026 (3 Months)',
-    location: 'Bandung • Internship',
+    location: 'Indonesia • Internship',
     summary:
       'Contributed to backend microservice endpoints using Go and Java, gRPC Protobuf schema contracts, query optimization, and Docker.',
     achievements: [
@@ -646,7 +646,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     role: 'Backend Developer (Laravel Full)',
     company: 'Mobilus Interactive',
     period: '2025 (6 Months)',
-    location: 'Bandung • Apprenticeship',
+    location: 'Indonesia • Apprenticeship',
     summary:
       'Built comprehensive fullstack Laravel web applications and backend architectures with 3NF relational schemas, REST APIs, and background queue workers.',
     achievements: [
@@ -709,7 +709,7 @@ export const VIRTUAL_FS: VfsNode = {
       size: '2.4 KB',
       modified: 'Dec 07 13:10',
       openApp: 'about',
-      content: `# Deryana Pratama (@deryana.dev)\n\nRole     : Full-Stack & Systems Engineer\nLocation : Jakarta, Indonesia (WIB / UTC+7)\nOS       : CachyOS Linux (x86_64) • Hyprland 0.45\n\n## Summary\nI am an engineer combining backend architecture precision with clean\nfrontend craft. Experienced with TypeScript, React, Go, Rust, PostgreSQL,\nand the Linux/Wayland ecosystem.\n\n## Core Principles\n- Clean, maintainable, and observable systems\n- Sub-100ms user interaction feel\n- Keyboard-first productivity`,
+      content: `# Deryana Pratama (@deryana.dev)\n\nRole     : Full-Stack & Systems Engineer\nLocation : Indonesia (WIB / UTC+7)\nOS       : CachyOS Linux (x86_64) • Hyprland 0.45\n\n## Summary\nI am an engineer combining backend architecture precision with clean\nfrontend craft. Experienced with TypeScript, React, Go, Rust, PostgreSQL,\nand the Linux/Wayland ecosystem.\n\n## Core Principles\n- Clean, maintainable, and observable systems\n- Sub-100ms user interaction feel\n- Keyboard-first productivity`,
     },
     {
       name: 'Resume.pdf',
@@ -832,7 +832,7 @@ export const VIRTUAL_FS: VfsNode = {
       size: '512 B',
       modified: 'Dec 07 13:00',
       openApp: 'contact',
-      content: `Email    : hello@deryana.dev\nGitHub   : https://github.com/deryana-dev\nLinkedIn : https://linkedin.com/in/deryana-dev\nLocation : Jakarta, Indonesia\n\nOpen the Contact app or type 'open contact' in the terminal to send a message directly.`,
+      content: `Email    : hello@deryana.dev\nGitHub   : https://github.com/deryana-dev\nLinkedIn : https://linkedin.com/in/deryana-dev\nLocation : Indonesia\n\nOpen the Contact app or type 'open contact' in the terminal to send a message directly.`,
     },
   ],
 };

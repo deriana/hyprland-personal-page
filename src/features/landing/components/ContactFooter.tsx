@@ -82,7 +82,7 @@ const SOCIAL_LINKS = [
   },
 ];
 
-function getBandungTime(): string {
+function getIndonesiaTime(): string {
   try {
     return new Intl.DateTimeFormat('en-GB', {
       timeZone: 'Asia/Jakarta',
@@ -98,11 +98,11 @@ function getBandungTime(): string {
 export const ContactFooter: React.FC<ContactFooterProps> = ({ isLight, neutral }) => {
   const [btnOffset, setBtnOffset] = useState({ x: 0, y: 0 });
   const [copied, setCopied] = useState(false);
-  const [bandungTime, setBandungTime] = useState(() => getBandungTime());
+  const [indonesiaTime, setIndonesiaTime] = useState(() => getIndonesiaTime());
 
   useEffect(() => {
     const timer = window.setInterval(() => {
-      setBandungTime(getBandungTime());
+      setIndonesiaTime(getIndonesiaTime());
     }, 30_000);
     return () => window.clearInterval(timer);
   }, []);
@@ -134,7 +134,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ isLight, neutral }
         className="rounded-3xl p-8 sm:p-14 flex flex-col items-center text-center gap-5"
       >
         <div className="relative z-10 flex flex-col items-center gap-5 w-full">
-          {/* Live Bandung Time & Availability Pill */}
+          {/* Live Indonesia Time & Availability Pill */}
           <div
             className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border font-mono-code text-[11px] ${neutral.elevated}`}
           >
@@ -142,7 +142,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ isLight, neutral }
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
             </span>
-            <span>Bandung, ID • {bandungTime} WIB</span>
+            <span>Indonesia • {indonesiaTime} WIB</span>
           </div>
 
           <h2
