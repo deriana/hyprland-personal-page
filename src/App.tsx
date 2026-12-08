@@ -797,9 +797,16 @@ export function App() {
         }`}
       >
         <div
-          className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-2xl backdrop-blur-xl saturate-150 shadow-[0_12px_32px_rgba(0,0,0,0.35)]"
+          className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-2xl backdrop-blur-xl saturate-150 border ${
+            colorMode === 'light'
+              ? 'border-black/10 shadow-[0_12px_32px_rgba(0,0,0,0.12)]'
+              : 'border-white/10 shadow-[0_12px_32px_rgba(0,0,0,0.35)]'
+          }`}
           style={{
-            backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 80%, transparent)`,
+            backgroundColor:
+              colorMode === 'light'
+                ? 'rgba(252, 252, 253, 0.86)'
+                : `color-mix(in srgb, ${theme.swatches[0]} 80%, transparent)`,
           }}
         >
           <button
@@ -814,7 +821,11 @@ export function App() {
             <LayoutGrid className="w-4 h-4" />
           </button>
 
-          <div className="w-px h-5 bg-white/20 mx-0.5" />
+          <div
+            className={`w-px h-5 mx-0.5 ${
+              colorMode === 'light' ? 'bg-black/15' : 'bg-white/20'
+            }`}
+          />
 
           {dockItems.map((item) => {
             const openWin = visibleWindows.find((w) => w.appId === item.id);
@@ -823,8 +834,10 @@ export function App() {
                 key={item.id}
                 onClick={() => openApp(item.id)}
                 title={item.label}
-                className="relative flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-bold transition hover:scale-105 hover:bg-white/15 cursor-pointer"
-                style={{ color: theme.swatches[4] }}
+                className={`relative flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-bold transition hover:scale-105 cursor-pointer ${
+                  colorMode === 'light' ? 'hover:bg-black/5' : 'hover:bg-white/15'
+                }`}
+                style={{ color: colorMode === 'light' ? theme.swatches[0] : theme.swatches[4] }}
               >
                 {item.icon}
                 <span className="hidden md:inline text-[11px]">{item.label}</span>
@@ -843,7 +856,12 @@ export function App() {
           })}
 
           {/* Shutdown / Back to Landing Page */}
-          <div className="w-px h-5 bg-white/15 mx-0.5" aria-hidden="true" />
+          <div
+            className={`w-px h-5 mx-0.5 ${
+              colorMode === 'light' ? 'bg-black/15' : 'bg-white/15'
+            }`}
+            aria-hidden="true"
+          />
           <button
             type="button"
             onClick={handleSwitchSimpleMode}

@@ -1493,7 +1493,12 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                         </span>
                       </span>
                     ))}
-                    <span className="hidden sm:inline-block w-px h-3.5 bg-white/15" aria-hidden="true" />
+                    <span
+                      className={`hidden sm:inline-block w-px h-3.5 ${
+                        isLight ? 'bg-black/15' : 'bg-white/15'
+                      }`}
+                      aria-hidden="true"
+                    />
                     <span
                       title="Shutdown / Back to Landing Page"
                       className={`group/tip relative hidden sm:inline-flex items-center gap-1 ${
