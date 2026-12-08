@@ -45,9 +45,9 @@ export const SPECIALIZATIONS: SpecializationItem[] = [
   {
     index: '04',
     title: 'Linux, DevOps & K8s Tooling',
-    desc: 'Designing isolated K3s topologies with HAProxy DMZ routing, SealedSecrets GitOps, and CachyOS/Hyprland tooling.',
+    desc: 'Designing isolated Kubernetes topologies with HAProxy DMZ routing, SealedSecrets GitOps, and CachyOS/Hyprland tooling.',
     iconKey: 'terminal',
-    stack: ['Kubernetes (K3s)', 'HAProxy DMZ', 'SealedSecrets', 'CachyOS', 'Hyprland'],
+    stack: ['Kubernetes (K8s)', 'HAProxy DMZ', 'SealedSecrets', 'CachyOS', 'Hyprland'],
     illustration: 'terminal',
   },
 ];
@@ -78,13 +78,14 @@ export interface CapabilityGroup {
 
 export const CAPABILITY_GROUPS: CapabilityGroup[] = [
   {
-    title: 'Backend Development',
+    title: 'Backend & Microservices',
     categoryKey: 'backend',
     skills: [
       { name: 'PHP / Laravel', icon: 'laravel' },
-      { name: 'Golang & gRPC', icon: 'go' },
+      { name: 'Golang & Gin', icon: 'go' },
+      { name: 'gRPC / Protobuf', icon: 'go' },
       { name: 'Java / Spring Boot', icon: 'java' },
-      { name: 'Node.js & REST', icon: 'node' },
+      { name: 'Node.js & REST API', icon: 'node' },
     ],
   },
   {
@@ -93,8 +94,11 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
     skills: [
       { name: 'React / Next.js', icon: 'react' },
       { name: 'TypeScript', icon: 'ts' },
-      { name: 'Vue.js', icon: 'vue' },
       { name: 'Tailwind CSS', icon: 'tailwind' },
+      { name: 'Flutter / Dart', icon: 'vue' },
+      { name: 'Kotlin (Android)', icon: 'java' },
+      { name: 'Tauri / Rust', icon: 'linux' },
+      { name: 'PIXI.js / Live2D', icon: 'react' },
     ],
   },
   {
@@ -102,19 +106,24 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
     categoryKey: 'systems',
     skills: [
       { name: 'Linux', icon: 'linux' },
-      { name: 'Docker & K8s', icon: 'docker' },
-      { name: 'PostgreSQL / Redis', icon: 'postgres' },
+      { name: 'Docker & K8s / K3s', icon: 'docker' },
+      { name: 'HAProxy & GitOps', icon: 'git' },
+      { name: 'PostgreSQL / MySQL', icon: 'postgres' },
+      { name: 'Redis / SQLite', icon: 'postgres' },
       { name: 'Git & CI/CD', icon: 'git' },
     ],
   },
   {
-    title: 'AI & Experimentation',
+    title: 'AI & Local Models',
     categoryKey: 'ai',
     skills: [
       { name: 'Python / FastAPI', icon: 'python' },
-      { name: 'LLM Fine-Tuning', icon: 'llm' },
-      { name: 'Ollama & Qwen', icon: 'ollama' },
-      { name: 'WebRTC & TTS', icon: 'webrtc' },
+      { name: 'PyTorch', icon: 'llm' },
+      { name: 'Local Model', icon: 'ollama' },
+      { name: 'LoRA Fine-Tuning', icon: 'llm' },
+      { name: 'GPT-SoVITS / TTS', icon: 'webrtc' },
+      { name: 'WebRTC', icon: 'webrtc' },
+      { name: 'HuggingFace', icon: 'ollama' },
     ],
   },
 ];
@@ -169,9 +178,9 @@ export const EXPERIENCE_TIMELINE = [
     role: 'Personal Projects & Systems Experiments',
     org: 'Lab',
     summary:
-      'Continuous independent exploration across CachyOS/Hyprland rice configurations, Dockerized backend services, and local LLM orchestration with Ollama.',
+      'Continuous independent exploration across CachyOS/Hyprland rice configurations, Dockerized backend services, and local model orchestration.',
     bullets: [],
-    stack: ['CachyOS', 'Hyprland', 'Docker', 'Ollama', 'Qwen 2.5'],
+    stack: ['CachyOS', 'Hyprland', 'Docker', 'Local Model'],
   },
 ];
 
