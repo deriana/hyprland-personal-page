@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -287,12 +287,18 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
       : theme.swatches[3],
   };
 
-  // Focus #hyprland-os immediately when shutting down from Hyprland OS
-  useEffect(() => {
+  // Snap directly to #hyprland-os before first paint when shutting down from Hyprland OS
+  useLayoutEffect(() => {
     if (!focusHyprlandOnMount) return;
+    const rootEl = scrollContainerRef.current;
     const el = document.getElementById('hyprland-os');
-    if (el) {
-      el.scrollIntoView({ behavior: 'auto', block: 'center' });
+    if (rootEl && el) {
+      const prevBehavior = rootEl.style.scrollBehavior;
+      rootEl.style.scrollBehavior = 'auto';
+      const targetTop =
+        el.offsetTop - Math.max(0, (rootEl.clientHeight - el.offsetHeight) / 2);
+      rootEl.scrollTop = Math.max(0, targetTop);
+      rootEl.style.scrollBehavior = prevBehavior;
     }
   }, [focusHyprlandOnMount]);
 
