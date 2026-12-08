@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import wallpaperImg from '../../assets/wallpaper.jpg';
+import wallpaperImg from '../../assets/wallpaper.webp';
 import type { ProjectItem } from '../../data/portfolio';
 import type { ThemePalette } from '../../data/themes';
 import { ModalOverlaySkeleton } from '../../shared/components/Skeletons';

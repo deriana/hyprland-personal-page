@@ -15,7 +15,7 @@ import { HyprWindow } from '../features/workspace/HyprWindow';
 import type { MusicTrack } from '../features/workspace/MusicModal';
 import { TopBar } from '../features/workspace/TopBar';
 import { WallpaperBackdrop } from '../features/workspace/WallpaperBackdrop';
-import defaultWallpaperImg from '../assets/wallpaper.jpg';
+import defaultWallpaperImg from '../assets/wallpaper.webp';
 import { TerminalApp } from '../features/apps/TerminalApp';
 import { THEME_PALETTES, type ThemePalette } from '../data/themes';
 import { useKonamiCode } from '../shared/hooks/useKonamiCode';

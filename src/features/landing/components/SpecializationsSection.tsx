@@ -1,5 +1,5 @@
 import React from 'react';
-import { Cpu, Globe, Server, Terminal } from 'lucide-react';
+import { ArrowRight, Cpu, Globe, Server, Terminal } from 'lucide-react';
 import { SpotlightCard } from '../../../shared/components/SpotlightCard';
 import { SPECIALIZATIONS, type NeutralTokens, type SpecializationItem } from '../data/landingData';
 
@@ -101,32 +101,123 @@ export const SpecializationsSection: React.FC<SpecializationsSectionProps> = ({
 
             {spec.illustration === 'ai' && (
               <div
-                className={`rounded-[16px] border p-3 flex items-center justify-between gap-2 ${neutral.surfaceSecondary} ${neutral.borderSubtle}`}
+                className={`rounded-[16px] border p-3 flex flex-col gap-2.5 ${neutral.surfaceSecondary} ${neutral.borderSubtle}`}
                 aria-hidden="true"
               >
-                <div className={`px-2 py-1 rounded font-mono-code text-[11px] ${neutral.elevated}`}>
-                  Dataset
+                <div className="flex items-center justify-between font-mono-code text-[10px]">
+                  <span className={neutral.textMuted}>architecture // local-ai</span>
+                  <span className={`inline-flex items-center gap-1 ${neutral.textSecondary}`}>
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400/80" />
+                    self-hosted
+                  </span>
                 </div>
-                <div className="flex-1 h-px bg-[#71717A]/40" />
-                <div className={`px-2 py-1 rounded font-mono-code text-[11px] ${neutral.elevated}`}>
-                  LoRA
-                </div>
-                <div className="flex-1 h-px bg-[#71717A]/40" />
-                <div className={`px-2 py-1 rounded font-mono-code text-[11px] ${neutral.elevated}`}>
-                  TTS / LLM
+                <div className="flex items-center justify-between gap-1.5">
+                  <div
+                    className={`px-2.5 py-1.5 rounded-lg border flex flex-col items-start min-w-0 ${neutral.elevated}`}
+                  >
+                    <span className={`font-mono-code text-[11px] font-semibold leading-tight ${neutral.textHighlight}`}>
+                      Dataset
+                    </span>
+                    <span className={`font-mono-code text-[9px] leading-tight ${neutral.textMuted}`}>
+                      Audio / Text
+                    </span>
+                  </div>
+
+                  <div className="flex items-center flex-1 min-w-[16px]">
+                    <div className="h-px flex-1 border-t border-dashed border-[#71717A]/60" />
+                    <ArrowRight className={`w-3 h-3 shrink-0 -ml-0.5 ${neutral.textMuted}`} />
+                  </div>
+
+                  <div
+                    className={`px-2.5 py-1.5 rounded-lg border flex flex-col items-start min-w-0 ${neutral.elevated}`}
+                  >
+                    <span className={`font-mono-code text-[11px] font-semibold leading-tight ${neutral.textHighlight}`}>
+                      Fine-Tune
+                    </span>
+                    <span className={`font-mono-code text-[9px] leading-tight ${neutral.textMuted}`}>
+                      LoRA / SFT
+                    </span>
+                  </div>
+
+                  <div className="flex items-center flex-1 min-w-[16px]">
+                    <div className="h-px flex-1 border-t border-dashed border-[#71717A]/60" />
+                    <ArrowRight className={`w-3 h-3 shrink-0 -ml-0.5 ${neutral.textMuted}`} />
+                  </div>
+
+                  <div className="flex flex-col gap-1 shrink-0">
+                    <span
+                      className={`px-2 py-0.5 rounded font-mono-code text-[10px] font-semibold text-center border ${neutral.elevated}`}
+                    >
+                      TTS
+                    </span>
+                    <span
+                      className={`px-2 py-0.5 rounded font-mono-code text-[10px] font-semibold text-center border ${neutral.elevated}`}
+                    >
+                      LLM
+                    </span>
+                  </div>
                 </div>
               </div>
             )}
 
             {spec.illustration === 'terminal' && (
               <div
-                className={`rounded-[16px] border p-3 font-mono-code text-[11px] flex flex-col gap-1 ${neutral.surfaceSecondary} ${neutral.borderSubtle} ${neutral.textMuted}`}
+                className={`rounded-[16px] border p-3 flex flex-col gap-2.5 ${neutral.surfaceSecondary} ${neutral.borderSubtle}`}
                 aria-hidden="true"
               >
-                <div>
-                  <span className={neutral.textHighlight}>❯</span> systemctl status docker
+                <div className="flex items-center justify-between font-mono-code text-[10px]">
+                  <span className={neutral.textMuted}>topology // k8s-dmz-net</span>
+                  <span className={`inline-flex items-center gap-1 ${neutral.textSecondary}`}>
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400/80" />
+                    isolated
+                  </span>
                 </div>
-                <div className={neutral.textSecondary}>● active (running)</div>
+                <div className="flex items-center justify-between gap-1.5">
+                  <div
+                    className={`px-2.5 py-1.5 rounded-lg border flex flex-col items-start min-w-0 ${neutral.elevated}`}
+                  >
+                    <span className={`font-mono-code text-[11px] font-semibold leading-tight ${neutral.textHighlight}`}>
+                      HAProxy
+                    </span>
+                    <span className={`font-mono-code text-[9px] leading-tight ${neutral.textMuted}`}>
+                      DMZ L4/L7
+                    </span>
+                  </div>
+
+                  <div className="flex items-center flex-1 min-w-[16px]">
+                    <div className="h-px flex-1 border-t border-dashed border-[#71717A]/60" />
+                    <ArrowRight className={`w-3 h-3 shrink-0 -ml-0.5 ${neutral.textMuted}`} />
+                  </div>
+
+                  <div className="flex flex-col gap-1 shrink-0">
+                    <span
+                      className={`px-2 py-0.5 rounded font-mono-code text-[10px] font-semibold text-center border ${neutral.elevated}`}
+                    >
+                      K8s Control
+                    </span>
+                    <span
+                      className={`px-2 py-0.5 rounded font-mono-code text-[10px] font-semibold text-center border ${neutral.elevated}`}
+                    >
+                      Worker Pods
+                    </span>
+                  </div>
+
+                  <div className="flex items-center flex-1 min-w-[16px]">
+                    <div className="h-px flex-1 border-t border-dashed border-[#71717A]/60" />
+                    <ArrowRight className={`w-3 h-3 shrink-0 -ml-0.5 ${neutral.textMuted}`} />
+                  </div>
+
+                  <div
+                    className={`px-2.5 py-1.5 rounded-lg border flex flex-col items-start min-w-0 ${neutral.elevated}`}
+                  >
+                    <span className={`font-mono-code text-[11px] font-semibold leading-tight ${neutral.textHighlight}`}>
+                      GitOps
+                    </span>
+                    <span className={`font-mono-code text-[9px] leading-tight ${neutral.textMuted}`}>
+                      SealedSecret
+                    </span>
+                  </div>
+                </div>
               </div>
             )}
 

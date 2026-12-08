@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { ArrowRight, Download, Globe, MapPin, RefreshCw, Terminal } from 'lucide-react';
-import avatarImg from '../../../assets/avatar.jpg';
+import avatarImg from '../../../assets/avatar.webp';
 import { PROFILE } from '../../../data/portfolio';
 import { SkeletonImage } from '../../../shared/components/Skeletons';
 import { SpotlightCard } from '../../../shared/components/SpotlightCard';

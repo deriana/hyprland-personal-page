@@ -33,8 +33,8 @@ import {
   User,
   Volume2,
 } from 'lucide-react';
-import avatarImg from '../../../assets/avatar.jpg';
-import profileBannerImg from '../../../assets/profile-banner.jpg';
+import avatarImg from '../../../assets/avatar.webp';
+import profileBannerImg from '../../../assets/profile-banner.webp';
 import { PROFILE } from '../../../data/portfolio';
 import type { ThemePalette } from '../../../data/themes';
 import type { HyprTokens, NeutralTokens } from '../data/landingData';

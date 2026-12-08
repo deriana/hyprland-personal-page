@@ -1,5 +1,5 @@
 import React from 'react';
-import wallpaperImg from '../../assets/wallpaper.jpg';
+import wallpaperImg from '../../assets/wallpaper.webp';
 import type { ThemePalette } from '../../data/themes';
 
 interface WallpaperBackdropProps {

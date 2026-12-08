@@ -17,8 +17,8 @@ import {
   Terminal,
   X,
 } from 'lucide-react';
-import avatarImg from '../../assets/avatar.jpg';
-import profileBanner from '../../assets/profile-banner.jpg';
+import avatarImg from '../../assets/avatar.webp';
+import profileBanner from '../../assets/profile-banner.webp';
 import {
   PROFILE,
   PROJECT_FILTER_CATEGORIES,

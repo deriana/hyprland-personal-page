@@ -9,7 +9,7 @@ import {
   User,
   X,
 } from 'lucide-react';
-import avatarImg from '../../assets/avatar.jpg';
+import avatarImg from '../../assets/avatar.webp';
 import { PROFILE } from '../../data/portfolio';
 import type { ThemePalette } from '../../data/themes';
 import type { AppId } from '../../types/window';
