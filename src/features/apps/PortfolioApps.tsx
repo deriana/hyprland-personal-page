@@ -1,27 +1,18 @@
 import React, { useState } from 'react';
 import {
   ArrowLeft,
-  Award,
-  Box,
   Briefcase,
   Check,
-  Code2,
+  ChevronRight,
   Copy,
   Cpu,
-  Database,
   Download,
   ExternalLink,
-  FileCode2,
   FileText,
   GitBranch,
-  Globe,
-  KeyRound,
-  Layers,
   Mail,
   MapPin,
-  Palette,
   Search,
-  Server,
   Sparkles,
   Terminal,
   X,
@@ -29,33 +20,18 @@ import {
 import avatarImg from '../../assets/avatar.jpg';
 import profileBanner from '../../assets/profile-banner.jpg';
 import {
-  EXPERIENCES,
   PROFILE,
   PROJECT_FILTER_CATEGORIES,
   PROJECTS,
-  SKILL_GROUPS,
   matchesProjectCategory,
   type ProjectFilterCategory,
   type ProjectItem,
 } from '../../data/portfolio';
 import type { ThemePalette } from '../../data/themes';
+import { CategoryIcon, SocialIcon, ToolIcon } from '../../shared/components/BrandIcon';
 import { ProjectBanner } from '../../shared/components/ProjectBanner';
 import type { AppId } from '../../types/window';
-
-const SKILL_ICON_MAP: Record<string, React.ReactNode> = {
-  'React / Next.js': <Layers className="w-3.5 h-3.5" />,
-  TypeScript: <FileCode2 className="w-3.5 h-3.5" />,
-  'Tailwind CSS / Motion': <Palette className="w-3.5 h-3.5" />,
-  'WebGL / Canvas': <Sparkles className="w-3.5 h-3.5" />,
-  'Node.js / NestJS': <Server className="w-3.5 h-3.5" />,
-  'Go (Golang)': <Cpu className="w-3.5 h-3.5" />,
-  Rust: <Code2 className="w-3.5 h-3.5" />,
-  'PostgreSQL / Redis': <Database className="w-3.5 h-3.5" />,
-  'Arch / CachyOS & Hyprland': <Terminal className="w-3.5 h-3.5" />,
-  'Docker & Kubernetes': <Box className="w-3.5 h-3.5" />,
-  'Keycloak / OAuth2 / OIDC': <KeyRound className="w-3.5 h-3.5" />,
-  'Neovim / Fish / Git': <GitBranch className="w-3.5 h-3.5" />,
-};
+import { CAPABILITY_GROUPS, EXPERIENCE_TIMELINE } from '../landing/data/landingData';
 
 /* ---------------- ABOUT APP ---------------- */
 export const AboutApp: React.FC<{
@@ -127,22 +103,23 @@ export const AboutApp: React.FC<{
 
             <div className="flex flex-wrap gap-1.5">
               {[
-                { label: 'GitHub', href: `https://${PROFILE.github}` },
-                { label: 'Instagram', href: `https://${PROFILE.instagram}` },
-                { label: 'LinkedIn', href: `https://${PROFILE.linkedin}` },
-                { label: 'Hugging Face', href: `https://${PROFILE.huggingface}` },
+                { label: 'GitHub' as const, href: `https://${PROFILE.github}` },
+                { label: 'Instagram' as const, href: `https://${PROFILE.instagram}` },
+                { label: 'LinkedIn' as const, href: `https://${PROFILE.linkedin}` },
+                { label: 'Hugging Face' as const, href: `https://${PROFILE.huggingface}` },
               ].map((s) => (
                 <a
                   key={s.label}
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[10px] font-bold transition hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[10px] font-bold transition hover:-translate-y-0.5"
                   style={{
                     backgroundColor: 'var(--card-muted)',
                     borderColor: 'var(--card-border)',
                   }}
                 >
+                  <SocialIcon platform={s.label} className="w-3 h-3 shrink-0 fill-current" />
                   <span>{s.label}</span>
                   <ExternalLink className="w-2.5 h-2.5 opacity-60" />
                 </a>
@@ -225,42 +202,48 @@ export const AboutApp: React.FC<{
         </div>
       </div>
 
-      {/* Tech Stack List with Icons */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-        {SKILL_GROUPS.map((group) => (
+      {/* Skills & Technical Expertise (1:1 with Portfolio Capabilities) */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        {CAPABILITY_GROUPS.map((group) => (
           <div
-            key={group.category}
-            className="rounded-2xl border p-4"
+            key={group.title}
+            className="rounded-2xl border p-4 flex flex-col gap-3.5"
             style={{ backgroundColor: 'var(--app-surface)', borderColor: 'var(--card-border)' }}
           >
-            <h3 className="text-xs font-extrabold uppercase tracking-wider mb-3 flex items-center gap-1.5">
-              <Code2 className="w-3.5 h-3.5" style={{ color: theme.swatches[3] }} /> {group.category}
-            </h3>
-            <ul className="space-y-2">
-              {group.items.map((skill) => (
-                <li
-                  key={skill.name}
-                  className="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl"
-                  style={{ backgroundColor: 'var(--card-muted)' }}
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <span
+                  className="w-8 h-8 rounded-xl flex items-center justify-center border shrink-0"
+                  style={{
+                    backgroundColor: `color-mix(in srgb, ${theme.swatches[3]} 18%, transparent)`,
+                    borderColor: 'var(--card-border)',
+                    color: theme.swatches[3],
+                  }}
                 >
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span
-                      className="w-6 h-6 rounded-lg flex items-center justify-center shrink-0"
-                      style={{
-                        backgroundColor: `color-mix(in srgb, ${theme.swatches[3]} 20%, transparent)`,
-                        color: theme.swatches[3],
-                      }}
-                    >
-                      {SKILL_ICON_MAP[skill.name] || <Code2 className="w-3.5 h-3.5" />}
-                    </span>
-                    <span className="text-xs font-bold truncate">{skill.name}</span>
-                  </div>
-                  <span className="text-[10px] font-mono-code opacity-65 shrink-0">
-                    {skill.note}
-                  </span>
-                </li>
+                  <CategoryIcon categoryKey={group.categoryKey} />
+                </span>
+                <h3 className="text-xs sm:text-sm font-extrabold">{group.title}</h3>
+              </div>
+              <span className="font-mono-code text-[10px] opacity-60">
+                {group.skills.length} tools
+              </span>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
+              {group.skills.map((skill) => (
+                <span
+                  key={skill.name}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-[11px] font-medium transition hover:-translate-y-0.5"
+                  style={{
+                    backgroundColor: 'var(--card-muted)',
+                    borderColor: 'var(--card-border)',
+                  }}
+                >
+                  <ToolIcon icon={skill.icon} />
+                  <span>{skill.name}</span>
+                </span>
               ))}
-            </ul>
+            </div>
           </div>
         ))}
       </div>
@@ -716,65 +699,106 @@ export const ResumeApp: React.FC<{ theme: ThemePalette }> = ({ theme }) => {
         </button>
       </div>
 
-      {/* Experience Timeline */}
+      {/* Experience & R&D Timeline (1:1 with Portfolio Experience) */}
       <div className="space-y-3">
         <h2 className="text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5">
-          <Briefcase className="w-3.5 h-3.5" /> Work Experience
+          <Briefcase className="w-3.5 h-3.5" /> Experience &amp; R&amp;D
         </h2>
-        {EXPERIENCES.map((exp) => (
+        <div className="relative pl-5 space-y-3">
           <div
-            key={exp.role + exp.company}
-            className="rounded-2xl border p-4"
-            style={{ backgroundColor: 'var(--app-surface)', borderColor: 'var(--card-border)' }}
-          >
-            <div className="flex flex-wrap items-center justify-between gap-1">
-              <h3 className="text-sm font-black">{exp.role}</h3>
-              <span
-                className="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded-full border"
-                style={{ backgroundColor: 'var(--card-muted)', borderColor: 'var(--card-border)' }}
+            className="absolute left-[6px] top-3 bottom-3 w-px opacity-25"
+            style={{ backgroundColor: 'var(--card-text)' }}
+            aria-hidden="true"
+          />
+          {EXPERIENCE_TIMELINE.map((item) => (
+            <div key={item.role + item.period} className="relative">
+              {item.active ? (
+                <span className="absolute -left-[20px] top-5 z-10 flex h-2.5 w-2.5" aria-hidden="true">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+                </span>
+              ) : (
+                <span
+                  className="absolute -left-[20px] top-5 z-10 w-2.5 h-2.5 rounded-full"
+                  style={{ backgroundColor: theme.swatches[3] }}
+                  aria-hidden="true"
+                />
+              )}
+              <div
+                className="rounded-2xl border p-4 space-y-2.5"
+                style={{ backgroundColor: 'var(--app-surface)', borderColor: 'var(--card-border)' }}
               >
-                {exp.period}
-              </span>
-            </div>
-            <p className="text-xs font-bold opacity-75 mb-2">
-              {exp.company} • {exp.location}
-            </p>
-            <p className="text-xs opacity-85 mb-2">{exp.summary}</p>
-            <ul className="space-y-1">
-              {exp.achievements.map((a) => (
-                <li key={a} className="text-xs flex items-start gap-1.5">
-                  <span style={{ color: theme.swatches[3] }}>•</span>
-                  <span>{a}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span
+                    className="font-mono-code text-[11px] font-semibold"
+                    style={{ color: theme.swatches[3] }}
+                  >
+                    {item.period}
+                  </span>
+                  <span
+                    className={`text-[10px] font-mono-code font-bold px-2.5 py-0.5 rounded-full border ${
+                      item.active ? 'border-emerald-500/35 text-emerald-400 bg-emerald-500/10' : ''
+                    }`}
+                    style={
+                      item.active
+                        ? undefined
+                        : { backgroundColor: 'var(--card-muted)', borderColor: 'var(--card-border)' }
+                    }
+                  >
+                    {item.badge}
+                  </span>
+                </div>
 
-      {/* Certifications */}
-      <div
-        className="rounded-2xl border p-4"
-        style={{ backgroundColor: 'var(--app-surface)', borderColor: 'var(--card-border)' }}
-      >
-        <h2 className="text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 mb-2.5">
-          <Award className="w-3.5 h-3.5" /> Certifications &amp; Education
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-          <div
-            className="p-2.5 rounded-xl border"
-            style={{ backgroundColor: 'var(--card-muted)', borderColor: 'var(--card-border)' }}
-          >
-            <div className="font-extrabold">Certified Kubernetes Administrator (CKA)</div>
-            <div className="opacity-70 text-[11px]">CNCF • 2025</div>
-          </div>
-          <div
-            className="p-2.5 rounded-xl border"
-            style={{ backgroundColor: 'var(--card-muted)', borderColor: 'var(--card-border)' }}
-          >
-            <div className="font-extrabold">AWS Solutions Architect – Associate</div>
-            <div className="opacity-70 text-[11px]">Amazon Web Services • 2024</div>
-          </div>
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="text-sm font-black">{item.role}</h3>
+                  {item.org && (
+                    <span
+                      className="font-mono-code text-[10px] px-2 py-0.5 rounded-full border opacity-80"
+                      style={{
+                        backgroundColor: 'var(--card-muted)',
+                        borderColor: 'var(--card-border)',
+                      }}
+                    >
+                      @ {item.org}
+                    </span>
+                  )}
+                </div>
+
+                <p className="text-xs opacity-85 leading-relaxed">{item.summary}</p>
+
+                {item.bullets.length > 0 && (
+                  <ul className="space-y-1">
+                    {item.bullets.map((b) => (
+                      <li key={b} className="text-xs flex items-start gap-1.5 opacity-85">
+                        <ChevronRight
+                          className="w-3.5 h-3.5 mt-0.5 shrink-0"
+                          style={{ color: theme.swatches[3] }}
+                        />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {item.stack.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {item.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-2 py-0.5 rounded-md font-mono-code text-[10px] border opacity-80"
+                        style={{
+                          backgroundColor: 'var(--card-muted)',
+                          borderColor: 'var(--card-border)',
+                        }}
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
       </div>
@@ -787,31 +811,11 @@ export const ContactApp: React.FC<{ theme: ThemePalette }> = ({ theme }) => {
   const [copied, setCopied] = useState(false);
 
   const channels = [
-    {
-      label: 'Email',
-      href: `mailto:${PROFILE.email}`,
-      icon: <Mail className="w-3.5 h-3.5 shrink-0" />,
-    },
-    {
-      label: 'GitHub',
-      href: `https://${PROFILE.github}`,
-      icon: <GitBranch className="w-3.5 h-3.5 shrink-0" />,
-    },
-    {
-      label: 'LinkedIn',
-      href: `https://${PROFILE.linkedin}`,
-      icon: <Briefcase className="w-3.5 h-3.5 shrink-0" />,
-    },
-    {
-      label: 'Instagram',
-      href: `https://${PROFILE.instagram}`,
-      icon: <Globe className="w-3.5 h-3.5 shrink-0" />,
-    },
-    {
-      label: 'Hugging Face',
-      href: `https://${PROFILE.huggingface}`,
-      icon: <Sparkles className="w-3.5 h-3.5 shrink-0" />,
-    },
+    { label: 'Email' as const, handle: PROFILE.email, href: `mailto:${PROFILE.email}` },
+    { label: 'GitHub' as const, handle: '@deriana', href: `https://${PROFILE.github}` },
+    { label: 'LinkedIn' as const, handle: 'Deryana Maruf', href: `https://${PROFILE.linkedin}` },
+    { label: 'Instagram' as const, handle: '@hi_deri_', href: `https://${PROFILE.instagram}` },
+    { label: 'Hugging Face' as const, handle: '@deryana', href: `https://${PROFILE.huggingface}` },
   ];
 
   return (
@@ -823,12 +827,16 @@ export const ContactApp: React.FC<{ theme: ThemePalette }> = ({ theme }) => {
         className="max-w-xl w-full rounded-3xl border p-7 sm:p-9 text-center flex flex-col items-center gap-4"
         style={{ backgroundColor: 'var(--app-surface)', borderColor: 'var(--card-border)' }}
       >
-        <span
-          className="font-mono-code text-[11px] font-semibold uppercase tracking-wider"
-          style={{ color: theme.swatches[3] }}
+        <div
+          className="inline-flex items-center gap-2 px-3 py-1 rounded-full border font-mono-code text-[11px]"
+          style={{ backgroundColor: 'var(--card-muted)', borderColor: 'var(--card-border)' }}
         >
-          Contact
-        </span>
+          <span className="relative flex h-2 w-2" aria-hidden="true">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+          </span>
+          <span>Indonesia • WIB</span>
+        </div>
 
         <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
           Let&apos;s Build Something Meaningful.
@@ -859,15 +867,21 @@ export const ContactApp: React.FC<{ theme: ThemePalette }> = ({ theme }) => {
               setCopied(true);
               setTimeout(() => setCopied(false), 1500);
             }}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border text-xs font-semibold hover:brightness-110 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border text-xs font-mono-code font-medium hover:brightness-110 cursor-pointer"
             style={{ backgroundColor: 'var(--card-muted)', borderColor: 'var(--card-border)' }}
+            title="Copy email address"
           >
             {copied ? (
-              <Check className="w-3.5 h-3.5 text-emerald-400" />
+              <>
+                <Check className="w-3.5 h-3.5 text-emerald-400" />
+                <span className="text-emerald-400">Copied ✓</span>
+              </>
             ) : (
-              <Copy className="w-3.5 h-3.5 opacity-75" />
+              <>
+                <Copy className="w-3.5 h-3.5 opacity-75" />
+                <span>{PROFILE.email}</span>
+              </>
             )}
-            <span>{copied ? 'Copied!' : PROFILE.email}</span>
           </button>
         </div>
 
@@ -878,10 +892,11 @@ export const ContactApp: React.FC<{ theme: ThemePalette }> = ({ theme }) => {
               href={ch.href}
               target={ch.label === 'Email' ? undefined : '_blank'}
               rel={ch.label === 'Email' ? undefined : 'noopener noreferrer'}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-xs font-semibold transition hover:brightness-110"
+              title={ch.handle}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border text-xs font-medium transition hover:-translate-y-0.5 hover:brightness-110"
               style={{ backgroundColor: 'var(--card-muted)', borderColor: 'var(--card-border)' }}
             >
-              {ch.icon}
+              <SocialIcon platform={ch.label} />
               <span>{ch.label}</span>
             </a>
           ))}

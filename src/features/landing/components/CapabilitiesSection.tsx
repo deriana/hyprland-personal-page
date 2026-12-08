@@ -1,87 +1,16 @@
 import React from 'react';
-import {
-  ArrowUpRight,
-  ChevronRight,
-  Layers,
-  Layout,
-  Server,
-  Sparkles,
-  Terminal,
-} from 'lucide-react';
-import {
-  siDocker,
-  siFlutter,
-  siGit,
-  siGo,
-  siHuggingface,
-  siLaravel,
-  siLinux,
-  siNodedotjs,
-  siPostgresql,
-  siPython,
-  siPytorch,
-  siReact,
-  siRust,
-  siTailwindcss,
-  siTypescript,
-  siVuedotjs,
-  siWebrtc,
-  type SimpleIcon,
-} from 'simple-icons';
-import { BrandIcon } from '../../../shared/components/BrandIcon';
+import { ArrowUpRight, ChevronRight } from 'lucide-react';
+import { CategoryIcon, ToolIcon } from '../../../shared/components/BrandIcon';
 import { SpotlightCard } from '../../../shared/components/SpotlightCard';
 import {
   CAPABILITY_GROUPS,
   EXPERIENCE_TIMELINE,
-  type CapabilityGroup,
   type NeutralTokens,
-  type ToolIconKey,
 } from '../data/landingData';
 
 interface CapabilitiesSectionProps {
   isLight: boolean;
   neutral: NeutralTokens;
-}
-
-function CategoryIcon({ categoryKey }: { categoryKey: CapabilityGroup['categoryKey'] }) {
-  switch (categoryKey) {
-    case 'backend':
-      return <Server className="w-4 h-4" />;
-    case 'frontend':
-      return <Layout className="w-4 h-4" />;
-    case 'systems':
-      return <Terminal className="w-4 h-4" />;
-    case 'ai':
-      return <Sparkles className="w-4 h-4" />;
-  }
-}
-
-const TOOL_SIMPLE_ICONS: Partial<Record<ToolIconKey, SimpleIcon>> = {
-  laravel: siLaravel,
-  go: siGo,
-  node: siNodedotjs,
-  react: siReact,
-  ts: siTypescript,
-  vue: siVuedotjs,
-  flutter: siFlutter,
-  rust: siRust,
-  tailwind: siTailwindcss,
-  linux: siLinux,
-  docker: siDocker,
-  postgres: siPostgresql,
-  git: siGit,
-  python: siPython,
-  llm: siPytorch,
-  ollama: siHuggingface,
-  webrtc: siWebrtc,
-};
-
-function ToolIcon({ icon }: { icon: ToolIconKey }) {
-  const brandIcon = TOOL_SIMPLE_ICONS[icon];
-  if (brandIcon) {
-    return <BrandIcon icon={brandIcon} className="w-3.5 h-3.5 shrink-0 fill-current opacity-85" />;
-  }
-  return <Layers className="w-3.5 h-3.5 shrink-0 opacity-85" />;
 }
 
 export const CapabilitiesSection: React.FC<CapabilitiesSectionProps> = ({ isLight, neutral }) => (
