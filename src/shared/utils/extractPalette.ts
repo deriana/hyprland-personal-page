@@ -88,14 +88,14 @@ export async function extractPaletteFromImage(
         ctx.drawImage(img, 0, 0, size, size);
         const { data } = ctx.getImageData(0, 0, size, size);
 
-        // Find average hue & most vibrant hue
+        // Build a 36-bin (10 deg) dominant-hue histogram weighted by pixel area & saturation
         let totalR = 0;
         let totalG = 0;
         let totalB = 0;
         let count = 0;
-        let bestSatScore = -1;
-        let vibrantH = 150;
-        let vibrantS = 45;
+        const binWeights = new Float64Array(36);
+        const binHueSum = new Float64Array(36);
+        const binSatSum = new Float64Array(36);
 
         for (let i = 0; i < data.length; i += 4) {
           const a = data[i + 3];
@@ -109,13 +109,14 @@ export async function extractPaletteFromImage(
           count++;
 
           const [h, s, l] = rgbToHsl(r, g, b);
-          // Prefer saturated mid-tone pixels for accent
-          const score = s * (1 - Math.abs(l - 52) / 60);
-          if (score > bestSatScore && l > 18 && l < 84) {
-            bestSatScore = score;
-            vibrantH = h;
-            vibrantS = Math.max(30, Math.min(72, s));
-          }
+          if (l <= 12 || l >= 94 || s <= 10) continue;
+
+          // Favor dominant color families over tiny hyper-saturated outliers
+          const weight = (0.45 + (s / 100) * 0.55) * (1 - Math.abs(l - 58) / 100);
+          const bin = Math.floor(((h % 360) + 360) % 360 / 10) % 36;
+          binWeights[bin] += weight;
+          binHueSum[bin] += h * weight;
+          binSatSum[bin] += s * weight;
         }
 
         const avgR = count ? totalR / count : 30;
@@ -123,8 +124,18 @@ export async function extractPaletteFromImage(
         const avgB = count ? totalB / count : 38;
         const [avgH, avgS] = rgbToHsl(avgR, avgG, avgB);
 
-        const hue = bestSatScore > 12 ? vibrantH : avgH;
-        const sat = Math.max(22, Math.min(62, vibrantS || avgS));
+        let bestBin = -1;
+        let bestBinWeight = 0;
+        for (let b = 0; b < 36; b++) {
+          if (binWeights[b] > bestBinWeight) {
+            bestBinWeight = binWeights[b];
+            bestBin = b;
+          }
+        }
+
+        const hue = bestBin >= 0 ? binHueSum[bestBin] / bestBinWeight : avgH;
+        const rawSat = bestBin >= 0 ? binSatSum[bestBin] / bestBinWeight : avgS;
+        const sat = Math.max(24, Math.min(64, rawSat));
 
         const ink = hslToHex(hue, Math.min(35, sat * 0.65), 8);
         const deep = hslToHex(hue, Math.min(40, sat * 0.75), 19);

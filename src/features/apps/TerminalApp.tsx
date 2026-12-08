@@ -73,7 +73,7 @@ const FASTFETCH_ART = `⣇⣿⠘⣿⣿⣿⡿⡿⣟⣟⢟⢟⢝⠵⡝⣿⡿⢂⣼
 ⡝⠁⣠⣾⠟⡉⡉⡉⠻⣦⣻⣿⣿⣿⣿⣿⣿⣿⣿⣧⠸⣿⣦⣥⣿⡇⡿⣰⢗⢄   Location: ${PROFILE.location}
 ⠁⢰⣿⡏⣴⣌⠈⣌⠡⠈⢻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣬⣉⣉⣁⣄⢖⢕⢕⢕   Uptime  : ${PROFILE.uptime}
 ⡀⢻⣿⡇⢙⠁⠴⢿⡟⣡⡆⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣵⣵⣿   Status  : ${PROFILE.availability}
-⡻⣄⣻⣿⣌⠘⢿⣷⣥⣿⠇⣿⣿⣿⣿⣿⣿⠛⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
+⡻⣄⣻⣿⣌⠘⢿⣷⣥⣿⠇⣿⣿⣿⣿⣿⣿⠛⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿   Waifu   : Azuki (Nekopara)
 ⣷⢄⠻⣿⣟⠿⠦⠍⠉⣡⣾⣿⣿⣿⣿⣿⣿⢸⣿⣦⠙⣿⣿⣿⣿⣿⣿⣿⣿⠟
 ⡕⡑⣑⣈⣻⢗⢟⢞⢝⣻⣿⣿⣿⣿⣿⣿⣿⠸⣿⠿⠃⣿⣿⣿⣿⣿⣿⡿⠁⣠
 ⡝⡵⡈⢟⢕⢕⢕⢕⣵⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣶⣿⣿⣿⣿⣿⠿⠋⣀⣈⠙
@@ -99,7 +99,7 @@ export const TerminalApp: React.FC<TerminalAppProps> = ({
     {
       id: 2,
       type: 'output',
-      text: `Ketik 'help' untuk melihat perintah, atau klik chip perintah di atas.\n`,
+      text: `Type 'help' to see available commands, or click a quick chip above.\n`,
     },
     { id: 3, type: 'accent', text: FASTFETCH_ART },
   ]);
@@ -144,18 +144,18 @@ export const TerminalApp: React.FC<TerminalAppProps> = ({
       case 'help':
         push(
           [
-            'Perintah tersedia:',
-            '  fastfetch / neofetch  — Tampilkan info sistem & profil',
-            '  whoami / about        — Ringkasan personal branding',
-            '  projects              — Daftar proyek unggulan',
-            '  skills                — Tech stack & keahlian',
-            '  experience            — Riwayat pengalaman kerja',
-            '  contact               — Info kontak',
-            '  ls / cd / cat / pwd   — Jelajahi virtual filesystem',
-            '  open <app>            — Buka app (files, about, projects, resume, contact)',
-            '  ws <1-5>              — Pindah workspace Hyprland',
-            '  theme <nama>          — Ganti palet warna (amethyst, catppuccin, sakura, matcha, amber)',
-            '  clear                 — Bersihkan terminal',
+            'Available commands:',
+            '  fastfetch / neofetch  — Display system & profile summary',
+            '  whoami / about        — Personal branding summary',
+            '  projects              — List featured engineering projects',
+            '  skills                — Tech stack & capabilities',
+            '  experience            — Work experience timeline',
+            '  contact               — Contact information',
+            '  ls / cd / cat / pwd   — Explore virtual filesystem',
+            '  open <app>            — Open app (files, about, projects, resume, contact)',
+            '  ws <1-5>              — Switch Hyprland workspace',
+            '  theme <name>          — Switch palette (amethyst, catppuccin, sakura, matcha, amber)',
+            '  clear                 — Clear terminal output',
           ].join('\n'),
           'accent'
         );
@@ -461,7 +461,7 @@ export const TerminalApp: React.FC<TerminalAppProps> = ({
             autoFocus
             spellCheck={false}
             className="flex-1 bg-transparent outline-none caret-current"
-            placeholder="ketik perintah (misal: help, projects, open files)..."
+            placeholder="type a command (e.g. help, projects, open files)..."
           />
         </div>
         <div ref={endRef} />
