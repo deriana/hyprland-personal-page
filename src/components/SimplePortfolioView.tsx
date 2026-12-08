@@ -858,7 +858,10 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                       <span
                         className="px-2.5 py-0.5 rounded-full flex items-center gap-1.5"
                         style={{
-                          backgroundColor: `color-mix(in srgb, ${theme.swatches[3]} 18%, rgba(255,255,255,0.06))`,
+                          backgroundColor: isLight
+                            ? `color-mix(in srgb, ${theme.swatches[3]} 22%, white)`
+                            : `color-mix(in srgb, ${theme.swatches[3]} 18%, rgba(255,255,255,0.06))`,
+                          color: hypr.text,
                           boxShadow: `0 0 12px color-mix(in srgb, ${theme.swatches[3]} 28%, transparent)`,
                         }}
                       >
@@ -953,8 +956,8 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                         <span
                           className="pointer-events-none opacity-0 group-hover/tip:opacity-100 transition-opacity duration-150 absolute right-0 top-full mt-1.5 px-2 py-0.5 rounded-md text-[9px] whitespace-nowrap z-30 border shadow-md"
                           style={{
-                            backgroundColor: theme.swatches[0],
-                            color: theme.swatches[4],
+                            backgroundColor: hypr.tooltipBg,
+                            color: hypr.text,
                             borderColor: `color-mix(in srgb, ${theme.swatches[3]} 35%, transparent)`,
                           }}
                         >
@@ -1401,7 +1404,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                         </div>
                       ))}
                       <div
-                        className="mt-0.5 py-1.5 px-2 rounded-full inline-flex items-center justify-center gap-1 text-[8.5px] font-extrabold truncate"
+                        className="mt-0.5 py-1.5 px-2 rounded-lg inline-flex items-center justify-center gap-1 text-[8.5px] font-extrabold truncate"
                         style={{
                           backgroundColor: theme.swatches[3],
                           color: theme.swatches[0],
@@ -1419,9 +1422,9 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                   <div
                     className="rounded-full px-3 py-1.5 flex items-center gap-2.5 backdrop-blur-xl border text-[10px] font-bold"
                     style={{
-                      backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 84%, transparent)`,
+                      backgroundColor: hypr.barBg,
                       borderColor: `color-mix(in srgb, ${theme.swatches[3]} 25%, transparent)`,
-                      color: theme.swatches[4],
+                      color: hypr.text,
                     }}
                   >
                     <span
@@ -1459,8 +1462,8 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                         <span
                           className="pointer-events-none opacity-0 group-hover/tip:opacity-100 transition-opacity duration-150 absolute left-1/2 -translate-x-1/2 bottom-full mb-1.5 px-2 py-0.5 rounded-md text-[9px] whitespace-nowrap z-30 border shadow-md"
                           style={{
-                            backgroundColor: theme.swatches[0],
-                            color: theme.swatches[4],
+                            backgroundColor: hypr.tooltipBg,
+                            color: hypr.text,
                             borderColor: `color-mix(in srgb, ${theme.swatches[3]} 35%, transparent)`,
                           }}
                         >
@@ -1471,7 +1474,9 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                     <span className="hidden sm:inline-block w-px h-3.5 bg-white/15" aria-hidden="true" />
                     <span
                       title="Shutdown / Back to Landing Page"
-                      className="group/tip relative hidden sm:inline-flex items-center gap-1 text-rose-300"
+                      className={`group/tip relative hidden sm:inline-flex items-center gap-1 ${
+                        isLight ? 'text-rose-600' : 'text-rose-300'
+                      }`}
                     >
                       <Power className="w-3 h-3" />
                       <span>Exit</span>
