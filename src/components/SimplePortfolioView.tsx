@@ -1566,7 +1566,6 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                     </span>
                   </div>
                   <div className="justify-self-end flex items-center gap-1">
-                    <ImageIcon className="w-3.5 h-3.5 opacity-90" />
                     {isLight ? (
                       <Moon className="w-3.5 h-3.5 opacity-90" />
                     ) : (

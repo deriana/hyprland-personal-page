@@ -242,37 +242,30 @@ export const MobileShell: React.FC<MobileShellProps> = ({
 
         <div className="justify-self-end flex items-center gap-0.5">
           <button
-            onClick={onOpenWallpaperModal}
-            className="p-2 rounded-full hover:bg-black/10 transition"
-            title="Wallpaper"
-          >
-            <ImageIcon className="w-[18px] h-[18px]" />
-          </button>
-          <button
             onClick={onToggleColorMode}
-            className="p-2 rounded-full hover:bg-black/10 transition"
+            className="p-1.5 rounded-full hover:bg-black/10 transition"
             title="Toggle Light / Dark"
           >
             {colorMode === 'dark' ? (
-              <Sun className="w-[18px] h-[18px]" />
+              <Sun className="w-4 h-4" />
             ) : (
-              <Moon className="w-[18px] h-[18px]" />
+              <Moon className="w-4 h-4" />
             )}
           </button>
           <button
             onClick={onOpenLauncher}
-            className="p-2 rounded-full hover:bg-black/10 transition"
+            className="p-1.5 rounded-full hover:bg-black/10 transition"
             title="Search"
           >
-            <Search className="w-[18px] h-[18px]" />
+            <Search className="w-4 h-4" />
           </button>
           <button
             onClick={onSwitchSimpleMode}
-            className="p-2 rounded-full hover:bg-black/10 transition text-rose-400 hover:text-rose-300"
+            className="p-1.5 rounded-full hover:bg-black/10 transition text-rose-400 hover:text-rose-300"
             title="Exit Hyprland OS"
             aria-label="Exit Hyprland OS"
           >
-            <Power className="w-[18px] h-[18px]" />
+            <Power className="w-4 h-4" />
           </button>
         </div>
       </header>
