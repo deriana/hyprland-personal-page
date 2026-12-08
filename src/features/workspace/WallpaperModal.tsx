@@ -1,5 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { Image as ImageIcon, Loader2, RotateCcw, Search, Shuffle, X } from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  Image as ImageIcon,
+  Loader2,
+  RotateCcw,
+  Search,
+  Shuffle,
+  X,
+} from 'lucide-react';
 import type { ThemePalette } from '../../data/themes';
 
 interface BoruPost {
@@ -29,12 +38,15 @@ export const WallpaperModal: React.FC<WallpaperModalProps> = ({
   hasCustomWallpaper,
 }) => {
   const [query, setQuery] = useState('');
+  const [activeQuery, setActiveQuery] = useState('random');
+  const [page, setPage] = useState(0);
+  const [hasMore, setHasMore] = useState(true);
   const [results, setResults] = useState<BoruPost[]>([]);
   const [loading, setLoading] = useState(false);
   const [applyingId, setApplyingId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const searchWallpapers = async (searchText: string) => {
+  const searchWallpapers = async (searchText: string, targetPage = 0) => {
     const trimmed = searchText.trim();
     const qParam = trimmed || 'random';
 
@@ -57,13 +69,19 @@ export const WallpaperModal: React.FC<WallpaperModalProps> = ({
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch(`/api/booru-search?q=${encodeURIComponent(qParam)}`);
+      const res = await fetch(
+        `/api/booru-search?q=${encodeURIComponent(qParam)}&page=${targetPage}`
+      );
       const data = await res.json();
       if (!res.ok || data.error) {
         throw new Error(data.error || 'Failed to search wallpapers');
       }
-      setResults(data.results || []);
-      if (!data.results || data.results.length === 0) {
+      const nextResults: BoruPost[] = data.results || [];
+      setResults(nextResults);
+      setActiveQuery(qParam);
+      setPage(targetPage);
+      setHasMore(nextResults.length >= 12);
+      if (nextResults.length === 0) {
         setError('No results found. Try another tag or click Shuffle for random.');
       }
     } catch (err) {
@@ -78,10 +96,14 @@ export const WallpaperModal: React.FC<WallpaperModalProps> = ({
     let cancelled = false;
     (async () => {
       try {
-        const res = await fetch('/api/booru-search?q=random');
+        const res = await fetch('/api/booru-search?q=random&page=0');
         const data = await res.json();
         if (!cancelled && res.ok && !data.error) {
-          setResults(data.results || []);
+          const initial: BoruPost[] = data.results || [];
+          setResults(initial);
+          setActiveQuery('random');
+          setPage(0);
+          setHasMore(initial.length >= 12);
         }
       } catch {
         // user can retry manually from search bar
@@ -97,7 +119,7 @@ export const WallpaperModal: React.FC<WallpaperModalProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    searchWallpapers(query);
+    searchWallpapers(query, 0);
   };
 
   const handlePick = async (post: BoruPost) => {
@@ -198,7 +220,7 @@ export const WallpaperModal: React.FC<WallpaperModalProps> = ({
               disabled={loading}
               onClick={() => {
                 setQuery('');
-                searchWallpapers('random');
+                searchWallpapers('random', Math.floor(Math.random() * 25));
               }}
               title="Shuffle Random Safebooru"
               className="px-3 py-2 rounded-xl text-xs font-bold border transition hover:bg-white/10 disabled:opacity-60 cursor-pointer flex items-center gap-1.5"
@@ -260,6 +282,42 @@ export const WallpaperModal: React.FC<WallpaperModalProps> = ({
               })}
             </div>
           )}
+        </div>
+
+        {/* Pagination Bar */}
+        <div
+          className="flex items-center justify-between px-4 py-2.5 border-t text-xs"
+          style={{ borderColor: `color-mix(in srgb, ${theme.swatches[3]} 25%, transparent)` }}
+        >
+          <button
+            type="button"
+            disabled={loading || page <= 0}
+            onClick={() => searchWallpapers(activeQuery, Math.max(0, page - 1))}
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border font-semibold transition hover:bg-white/10 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+            style={{
+              borderColor: `color-mix(in srgb, ${theme.swatches[3]} 35%, transparent)`,
+            }}
+          >
+            <ChevronLeft className="w-3.5 h-3.5" />
+            <span>Prev Page</span>
+          </button>
+
+          <span className="font-mono-code text-[11px] opacity-75">
+            Page {page + 1}
+          </span>
+
+          <button
+            type="button"
+            disabled={loading || !hasMore}
+            onClick={() => searchWallpapers(activeQuery, page + 1)}
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border font-semibold transition hover:bg-white/10 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+            style={{
+              borderColor: `color-mix(in srgb, ${theme.swatches[3]} 35%, transparent)`,
+            }}
+          >
+            <span>Next Page</span>
+            <ChevronRight className="w-3.5 h-3.5" />
+          </button>
         </div>
       </div>
     </div>

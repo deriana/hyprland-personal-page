@@ -81,9 +81,9 @@ async function fetchSafebooruAutocomplete(query: string): Promise<string[]> {
   return [];
 }
 
-async function searchSafebooruSmart(rawQuery: string): Promise<Array<Record<string, any>>> {
+async function searchSafebooruSmart(rawQuery: string, pid = 0): Promise<Array<Record<string, any>>> {
   const directTags = rawQuery.split(/\s+/).filter(Boolean).slice(0, 4).join(' ');
-  const direct = await fetchSafebooruPosts(directTags, 0);
+  const direct = await fetchSafebooruPosts(directTags, pid);
   if (direct.length > 0) return direct;
 
   // Safebooru tags use underscores and parenthesized series (e.g. nahida_(genshin_impact))
@@ -92,7 +92,7 @@ async function searchSafebooruSmart(rawQuery: string): Promise<Array<Record<stri
 
   if (words.length > 1) {
     const underscored = words.join('_');
-    const underRes = await fetchSafebooruPosts(underscored, 0);
+    const underRes = await fetchSafebooruPosts(underscored, pid);
     if (underRes.length > 0) return underRes;
   }
 
@@ -117,14 +117,14 @@ async function searchSafebooruSmart(rawQuery: string): Promise<Array<Record<stri
     const best = scored[0].tag;
     const remaining = words.filter((w) => !best.toLowerCase().includes(w));
     if (remaining.length > 0) {
-      const combinedRes = await fetchSafebooruPosts(`${best} ${remaining.join('_')}`, 0);
+      const combinedRes = await fetchSafebooruPosts(`${best} ${remaining.join('_')}`, pid);
       if (combinedRes.length > 0) return combinedRes;
     }
-    const bestRes = await fetchSafebooruPosts(best, 0);
+    const bestRes = await fetchSafebooruPosts(best, pid);
     if (bestRes.length > 0) return bestRes;
   }
 
-  return fetchSafebooruPosts(`${words[0]}*`, 0);
+  return fetchSafebooruPosts(`${words[0]}*`, pid);
 }
 
 function youtubeSearchPlugin(): Plugin {
@@ -196,11 +196,17 @@ function youtubeSearchPlugin(): Plugin {
           const url = new URL(req.url || '', 'http://localhost');
           const rawQuery = url.searchParams.get('q')?.trim() || '';
           const isRandom = !rawQuery || rawQuery.toLowerCase() === 'random';
-          const pid = isRandom ? Math.floor(Math.random() * 30) : 0;
+          const pageParam = Number.parseInt(url.searchParams.get('page') || '', 10);
+          const pid =
+            !Number.isNaN(pageParam) && pageParam >= 0
+              ? pageParam
+              : isRandom
+                ? Math.floor(Math.random() * 30)
+                : 0;
 
           const sbJson = isRandom
             ? await fetchSafebooruPosts('', pid)
-            : await searchSafebooruSmart(rawQuery);
+            : await searchSafebooruSmart(rawQuery, pid);
 
           let items = sbJson
             .filter((p) => p.image && /\.(jpe?g|png|webp)$/i.test(String(p.image)))
