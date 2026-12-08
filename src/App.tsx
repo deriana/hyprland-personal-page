@@ -153,6 +153,7 @@ export function App() {
   const [mobileActiveApp, setMobileActiveApp] = useState<AppId | null>(null);
   const [contextMenuPos, setContextMenuPos] = useState<{ x: number; y: number } | null>(null);
   const [viewMode, setViewMode] = useState<'desktop' | 'simple'>(() => getModeFromPath());
+  const [exitAnim, setExitAnim] = useState<{ active: boolean } | null>(null);
   const [showWelcome, setShowWelcome] = useState<boolean>(() => {
     try {
       return !localStorage.getItem(STORAGE_KEYS.welcomeSeen);
@@ -444,6 +445,7 @@ export function App() {
   }, []);
 
   const handleEnterOs = useCallback(() => {
+    setExitAnim(null);
     if (window.location.pathname !== '/hyprland') {
       window.history.pushState({}, '', '/hyprland');
     }
@@ -451,10 +453,31 @@ export function App() {
   }, []);
 
   const handleSwitchSimpleMode = useCallback(() => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     if (window.location.pathname !== '/') {
       window.history.pushState({}, '', '/');
     }
+
+    if (prefersReduced) {
+      setViewMode('simple');
+      return;
+    }
+
+    setExitAnim({ active: false });
     setViewMode('simple');
+
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        setExitAnim((prev) => (prev ? { active: true } : null));
+      });
+    });
+
+    window.setTimeout(() => {
+      setExitAnim(null);
+    }, 430);
   }, []);
 
   const handleDismissWelcome = useCallback(() => {
@@ -936,6 +959,35 @@ export function App() {
           style={{ color: theme.swatches[0] }}
         >
           {flashMsg}
+        </div>
+      )}
+
+      {/* Smooth Shutdown / Collapse Transition Overlay back to Landing Page */}
+      {exitAnim && (
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 z-[100] overflow-hidden pointer-events-none"
+          style={{
+            backgroundColor: colorMode === 'light' ? '#F6F7F9' : theme.swatches[0],
+            transform: exitAnim.active ? 'scale(0.78)' : 'scale(1)',
+            borderRadius: exitAnim.active ? 24 : 0,
+            opacity: exitAnim.active ? 0 : 1,
+            transition:
+              'transform 420ms cubic-bezier(0.16, 1, 0.3, 1), border-radius 420ms cubic-bezier(0.16, 1, 0.3, 1), opacity 380ms cubic-bezier(0.16, 1, 0.3, 1)',
+          }}
+        >
+          <img
+            src={customWallpaperUrl || defaultWallpaperImg}
+            alt=""
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover object-center blur-[6px]"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background: `radial-gradient(circle at 55% 40%, transparent 20%, ${theme.swatches[0]}99 100%)`,
+            }}
+          />
         </div>
       )}
     </div>
