@@ -5,8 +5,8 @@ import {
   Briefcase,
   Calendar,
   Camera,
-  Cloud,
   CloudRain,
+  CloudSun,
   Code2,
   Contrast,
   Copy,
@@ -1258,18 +1258,18 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
 
                   {/* Right Column Widgets */}
                   <div className="md:col-start-10 md:col-span-3 md:ml-auto flex flex-col gap-2 md:w-[215px] w-full">
-                    {/* Mini Weather Widget (Colored top + dark 4-slot hourly strip) */}
+                    {/* Mini Weather Widget (Colored top + 4 rounded hourly cards inside dark frame) */}
                     <div
-                      className="rounded-[10px] overflow-hidden backdrop-blur-xl shadow-lg"
+                      className="rounded-[10px] p-2 backdrop-blur-xl shadow-lg flex flex-col gap-1.5"
                       style={{
                         backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 86%, transparent)`,
                         color: theme.swatches[4],
                       }}
                     >
                       <div
-                        className="p-2.5"
+                        className="p-2.5 rounded-lg"
                         style={{
-                          backgroundColor: `color-mix(in srgb, ${theme.swatches[3]} 88%, white)`,
+                          background: `linear-gradient(135deg, ${theme.swatches[4]} 0%, ${theme.swatches[3]} 100%)`,
                           color: theme.swatches[0],
                         }}
                       >
@@ -1285,10 +1285,10 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                               className="w-6 h-6 rounded-full flex items-center justify-center"
                               style={{
                                 backgroundColor: theme.swatches[0],
-                                color: theme.swatches[3],
+                                color: theme.swatches[4],
                               }}
                             >
-                              <Sun className="w-3.5 h-3.5" />
+                              <CloudSun className="w-3.5 h-3.5" />
                             </span>
                             <span className="text-[7px] font-bold opacity-75">↑ 30° ↓ 20°</span>
                           </div>
@@ -1301,15 +1301,19 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-4 gap-1 p-2 text-center text-[7.5px]">
+                      <div className="grid grid-cols-4 gap-1 text-center text-[7.5px]">
                         {[
-                          { t: '2 AM', temp: '21°', Icon: Cloud },
-                          { t: '5 AM', temp: '21°', Icon: Cloud },
-                          { t: '8 AM', temp: '25°', Icon: CloudRain },
+                          { t: '2 AM', temp: '21°', Icon: CloudSun },
+                          { t: '5 AM', temp: '21°', Icon: CloudSun },
+                          { t: '8 AM', temp: '25°', Icon: CloudSun },
                           { t: '11 AM', temp: '27°', Icon: CloudRain },
                         ].map((h) => (
-                          <div key={h.t} className="flex flex-col items-center gap-0.5 py-0.5">
-                            <span className="opacity-65">{h.t}</span>
+                          <div
+                            key={h.t}
+                            className="flex flex-col items-center gap-0.5 py-1.5 px-1 rounded-lg"
+                            style={{ backgroundColor: 'rgba(255,255,255,0.06)' }}
+                          >
+                            <span className="opacity-65 text-[7px]">{h.t}</span>
                             <h.Icon className="w-2.5 h-2.5 opacity-85" />
                             <span className="font-bold">{h.temp}</span>
                           </div>
