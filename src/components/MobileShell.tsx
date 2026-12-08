@@ -479,12 +479,9 @@ export const MobileShell: React.FC<MobileShellProps> = ({
               label: 'Hugging Face',
               href: `https://${PROFILE.huggingface}`,
               icon: (
-                <svg viewBox="0 0 24 24" className="w-5 h-5 fill-none stroke-current" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9" />
-                  <circle cx="9" cy="10" r="1" className="fill-current" />
-                  <circle cx="15" cy="10" r="1" className="fill-current" />
-                  <path d="M8.5 14.2c1 1.3 2.2 1.8 3.5 1.8s2.5-.5 3.5-1.8" />
-                </svg>
+                <span className="text-xs font-black tracking-tight leading-none" aria-hidden="true">
+                  HF
+                </span>
               ),
             },
           ].map((s) => (
