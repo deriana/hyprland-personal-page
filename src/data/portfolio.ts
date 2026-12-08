@@ -709,16 +709,16 @@ export const VIRTUAL_FS: VfsNode = {
       size: '2.4 KB',
       modified: 'Dec 07 13:10',
       openApp: 'about',
-      content: `# Deryana Pratama (@deryana.dev)\n\nRole     : Full-Stack & Systems Engineer\nLocation : Indonesia (WIB / UTC+7)\nOS       : CachyOS Linux (x86_64) • Hyprland 0.45\n\n## Summary\nI am an engineer combining backend architecture precision with clean\nfrontend craft. Experienced with TypeScript, React, Go, Rust, PostgreSQL,\nand the Linux/Wayland ecosystem.\n\n## Core Principles\n- Clean, maintainable, and observable systems\n- Sub-100ms user interaction feel\n- Keyboard-first productivity`,
+      content: `# Deryana Ma'ruf (@deryana.dev)\n\nRole     : Backend, DevOps & AI Systems Engineer\nLocation : Indonesia (WIB / UTC+7)\nOS       : Linux (x86_64) • Hyprland\n\n## Summary\nI am an engineer combining backend architecture precision with clean\nfrontend craft. Experienced with Go, Java (Spring Boot), Laravel,\nTypeScript, React, PostgreSQL, Kubernetes, and local LLM pipelines.\n\n## Core Principles\n- Clean, maintainable, and observable systems\n- Sub-100ms user interaction feel\n- Keyboard-first productivity`,
     },
     {
       name: 'Resume.pdf',
       type: 'file',
       size: '148 KB',
-      modified: 'Dec 05 09:20',
+      modified: 'Dec 08 09:20',
       openApp: 'resume',
       content:
-        'Curriculum Vitae — Deryana Pratama (2020–2026). Double-click or run `open resume` for the full preview.',
+        'Curriculum Vitae — Deryana Ma\'ruf (2024–2027). Double-click or run `open resume` for the full ATS CV preview.',
     },
     {
       name: 'Projects',
@@ -785,23 +785,47 @@ export const VIRTUAL_FS: VfsNode = {
     {
       name: 'Certificates',
       type: 'dir',
-      modified: 'Oct 18 11:05',
+      modified: 'Jul 2025',
       children: [
         {
-          name: 'CKA-Kubernetes.cert',
+          name: 'LKS-Web-Technologies-2025.cert',
           type: 'file',
           size: '640 B',
-          modified: '2025',
+          modified: 'Jul 2025',
           content:
-            'Certified Kubernetes Administrator (CKA)\nIssuer: Cloud Native Computing Foundation (CNCF)\nCredential ID: LF-CKA-2025-8841\nStatus: Active',
+            'Provincial Finalist, Lomba Kompetensi Siswa (LKS) Web Technologies\nIssuer: West Java\nPeriod: Jul 2025\nCredential ID: C35C5D1633',
         },
         {
-          name: 'AWS-Solutions-Architect.cert',
+          name: 'AWS-Cloud-Practitioner-Dicoding.cert',
           type: 'file',
           size: '612 B',
-          modified: '2024',
+          modified: 'Dec 2024',
           content:
-            'AWS Certified Solutions Architect – Associate\nIssuer: Amazon Web Services\nCredential ID: AWS-SAA-C03-9920\nStatus: Active',
+            'Cloud Practitioner Essentials (AWS Cloud)\nIssuer: Dicoding Indonesia\nPeriod: Dec 2024 – Dec 2027\nCredential ID: KEXLYKE5WZG2',
+        },
+        {
+          name: 'Back-End-JavaScript-Dicoding.cert',
+          type: 'file',
+          size: '610 B',
+          modified: 'Dec 2024',
+          content:
+            'Back-End Development with JavaScript\nIssuer: Dicoding Indonesia\nPeriod: Dec 2024 – Dec 2027\nCredential ID: L4PQ50Q9VZO1',
+        },
+        {
+          name: 'AI-Fundamentals-Dicoding.cert',
+          type: 'file',
+          size: '605 B',
+          modified: 'Dec 2024',
+          content:
+            'Artificial Intelligence Fundamentals\nIssuer: Dicoding Indonesia\nPeriod: Dec 2024 – Dec 2027\nCredential ID: 1RXY28449XVM',
+        },
+        {
+          name: 'ASEAN-DSE-2024.cert',
+          type: 'file',
+          size: '620 B',
+          modified: 'May 2024',
+          content:
+            'ASEAN Data Science Explorers (ASEAN DSE)\nIssuer: SAP & ASEAN Foundation\nPeriod: May 2024\nCredential ID: 3753/SERT/24-DSI-04/V/2024',
         },
       ],
     },

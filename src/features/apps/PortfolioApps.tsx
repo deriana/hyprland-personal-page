@@ -698,10 +698,12 @@ export const ResumeApp: React.FC<{ theme: ThemePalette }> = ({ theme }) => {
       style={{ backgroundColor: 'var(--app-bg)', color: 'var(--card-text)' }}
     >
       <div className="max-w-4xl mx-auto space-y-4">
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 className="text-lg font-black">Curriculum Vitae — {PROFILE.fullName}</h1>
-          <p className="text-xs opacity-70">{PROFILE.role} • {PROFILE.location}</p>
+          <h1 className="text-lg font-black">Curriculum Vitae — Deryana Ma&apos;ruf</h1>
+          <p className="text-xs opacity-70">
+            {PROFILE.role} &bull; {PROFILE.location} &bull; {PROFILE.email}
+          </p>
         </div>
         <button
           onClick={() => window.print()}
@@ -714,6 +716,32 @@ export const ResumeApp: React.FC<{ theme: ThemePalette }> = ({ theme }) => {
         >
           <Download className="w-3.5 h-3.5" /> Print / PDF
         </button>
+      </div>
+
+      {/* Summary & Core Stack Overview */}
+      <div
+        className="rounded-2xl border p-4 space-y-3"
+        style={{ backgroundColor: 'var(--app-surface)', borderColor: 'var(--card-border)' }}
+      >
+        <p className="text-xs leading-relaxed opacity-85">
+          Backend, DevOps &amp; AI Systems Engineer specializing in high-throughput Go &amp; Java
+          microservices, Laravel full-stack systems, Kubernetes/Docker infrastructure, and local
+          LLM pipelines.
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-1">
+          {CAPABILITY_GROUPS.map((group) => (
+            <div
+              key={group.title}
+              className="p-3 rounded-xl border space-y-1.5"
+              style={{ backgroundColor: 'var(--card-muted)', borderColor: 'var(--card-border)' }}
+            >
+              <div className="text-[11px] font-extrabold">{group.title}</div>
+              <div className="text-[11px] opacity-80 leading-relaxed">
+                {group.skills.map((s) => s.name).join(' • ')}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* Experience & R&D Timeline (1:1 with Portfolio Experience) */}

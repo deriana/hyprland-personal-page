@@ -1,9 +1,10 @@
 import React from 'react';
-import { ArrowUpRight, ChevronRight } from 'lucide-react';
+import { ArrowUpRight, Award, ChevronRight } from 'lucide-react';
 import { CategoryIcon, ToolIcon } from '../../../shared/components/BrandIcon';
 import { SpotlightCard } from '../../../shared/components/SpotlightCard';
 import {
   CAPABILITY_GROUPS,
+  CERTIFICATIONS,
   EXPERIENCE_TIMELINE,
   type NeutralTokens,
 } from '../data/landingData';
@@ -185,6 +186,38 @@ export const CapabilitiesSection: React.FC<CapabilitiesSectionProps> = ({ isLigh
               </SpotlightCard>
             </div>
           ))}
+        </div>
+
+        {/* Certifications & Achievements */}
+        <div className="flex flex-col gap-4 pt-4">
+          <div className="flex items-center gap-2">
+            <Award className={`w-4 h-4 ${neutral.accentText}`} aria-hidden="true" />
+            <h3 className={`text-[18px] font-bold ${neutral.textHighlight}`}>
+              Certifications &amp; Achievements
+            </h3>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {CERTIFICATIONS.map((cert) => (
+              <SpotlightCard
+                key={cert.credentialId}
+                isLight={isLight}
+                spotlightSize={240}
+                className="rounded-2xl p-4 flex flex-col justify-between gap-2"
+              >
+                <div className="space-y-1">
+                  <h4 className={`text-[13.5px] font-semibold leading-snug ${neutral.textHighlight}`}>
+                    {cert.title}
+                  </h4>
+                  <p className={`text-[12px] ${neutral.textSecondary}`}>
+                    {cert.issuer} &bull; {cert.period}
+                  </p>
+                </div>
+                <span className={`font-mono-code text-[10.5px] ${neutral.textMuted}`}>
+                  ID: {cert.credentialId}
+                </span>
+              </SpotlightCard>
+            ))}
+          </div>
         </div>
       </div>
     </div>
