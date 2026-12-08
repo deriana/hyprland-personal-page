@@ -10,6 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import type { ThemePalette } from '../../data/themes';
+import { SkeletonImage } from '../../shared/components/Skeletons';
 
 interface BoruPost {
   id: string;
@@ -95,6 +96,7 @@ export const WallpaperModal: React.FC<WallpaperModalProps> = ({
     if (!isOpen || results.length > 0 || loading) return;
     let cancelled = false;
     (async () => {
+      setLoading(true);
       try {
         const res = await fetch('/api/booru-search?q=random&page=0');
         const data = await res.json();
@@ -107,6 +109,8 @@ export const WallpaperModal: React.FC<WallpaperModalProps> = ({
         }
       } catch {
         // user can retry manually from search bar
+      } finally {
+        if (!cancelled) setLoading(false);
       }
     })();
     return () => {
@@ -243,9 +247,20 @@ export const WallpaperModal: React.FC<WallpaperModalProps> = ({
           )}
 
           {loading ? (
-            <div className="flex items-center justify-center py-12 gap-2 text-xs opacity-75">
-              <Loader2 className="w-4 h-4 animate-spin" />
-              <span>Fetching random wallpapers from Safebooru...</span>
+            <div
+              className="grid grid-cols-2 sm:grid-cols-3 gap-2.5"
+              aria-busy="true"
+              aria-label="Loading Safebooru wallpapers"
+            >
+              {Array.from({ length: 9 }).map((_, idx) => (
+                <div
+                  key={idx}
+                  className="aspect-video rounded-xl border bg-white/10 animate-pulse"
+                  style={{
+                    borderColor: `color-mix(in srgb, ${theme.swatches[3]} 20%, transparent)`,
+                  }}
+                />
+              ))}
             </div>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -261,10 +276,11 @@ export const WallpaperModal: React.FC<WallpaperModalProps> = ({
                       borderColor: `color-mix(in srgb, ${theme.swatches[3]} 30%, transparent)`,
                     }}
                   >
-                    <img
+                    <SkeletonImage
                       src={`/api/image-proxy?url=${encodeURIComponent(post.previewUrl)}`}
                       alt={post.tags}
                       loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition flex items-end p-2">

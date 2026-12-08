@@ -347,11 +347,32 @@ export const MusicModal: React.FC<MusicModalProps> = ({
             </div>
           )}
 
-          {!loading && results.length === 0 && !error && (
-            <p className="text-xs opacity-60 text-center py-6">
-              Type a song title or paste a YouTube link to play directly.
-            </p>
-          )}
+          {loading ? (
+            <div className="space-y-2" aria-busy="true" aria-label="Searching YouTube Music">
+              {Array.from({ length: 6 }).map((_, idx) => (
+                <div
+                  key={idx}
+                  className="w-full flex items-center gap-3 p-2 rounded-xl border"
+                  style={{
+                    borderColor: `color-mix(in srgb, ${theme.swatches[3]} 18%, transparent)`,
+                  }}
+                >
+                  <div className="w-20 h-12 rounded-lg bg-white/10 animate-pulse shrink-0" />
+                  <div className="min-w-0 flex-1 space-y-2">
+                    <div className="h-3.5 w-3/4 rounded-full bg-white/10 animate-pulse" />
+                    <div className="h-2.5 w-1/2 rounded-full bg-white/5 animate-pulse" />
+                  </div>
+                  <div className="w-8 h-8 rounded-full bg-white/10 animate-pulse shrink-0" />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <>
+              {!results.length && !error && (
+                <p className="text-xs opacity-60 text-center py-6">
+                  Type a song title or paste a YouTube link to play directly.
+                </p>
+              )}
 
           {results.map((item) => {
             const isSelected = currentTrack?.videoId === item.videoId;
@@ -409,6 +430,8 @@ export const MusicModal: React.FC<MusicModalProps> = ({
               </button>
             );
           })}
+            </>
+          )}
         </div>
       </div>
     </div>
