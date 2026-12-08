@@ -271,7 +271,7 @@ export const DesktopWidgets: React.FC<DesktopWidgetsProps> = ({
                   @{PROFILE.host} • {PROFILE.location}
                 </p>
                 <p className="text-[9.5px] opacity-65 font-mono-code truncate">
-                  Waifu: Azuki (Nekopara)
+                  Companion: Azuki
                 </p>
               </div>
             </div>

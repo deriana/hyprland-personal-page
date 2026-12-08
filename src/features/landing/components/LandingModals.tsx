@@ -405,7 +405,7 @@ export const CvModal: React.FC<CvModalProps> = ({ open, isLight, neutral, onClos
               <strong className="text-zinc-900">Languages:</strong> Indonesian (Native), English
               (Professional Working)
             </span>
-            <span className="font-mono-code text-[11px]">deryana.dev</span>
+            <span className="font-mono-code text-[11px]">deryana.my.id</span>
           </section>
         </div>
       </div>

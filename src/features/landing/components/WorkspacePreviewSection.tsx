@@ -112,7 +112,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                   href="https://github.com/blapples/sekaipop"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-1.5 w-fit font-mono-code text-[11px] transition-opacity opacity-75 hover:opacity-100 ${neutral.textMuted}`}
+                  className={`inline-flex items-center gap-1.5 w-fit font-mono-code text-[11px] transition-opacity opacity-95 hover:opacity-100 ${neutral.textMuted}`}
                 >
                   <span>Hyprland rice inspired by</span>
                   <span className={`font-semibold underline underline-offset-2 ${neutral.textPrimary}`}>
@@ -390,7 +390,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                               @{PROFILE.host} &bull; {PROFILE.location}
                             </p>
                             <p className="text-[7.5px] opacity-65 font-mono-code truncate">
-                              Waifu: Azuki (Nekopara)
+                              Companion: Azuki
                             </p>
                           </div>
                         </div>

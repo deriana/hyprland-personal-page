@@ -52,7 +52,7 @@ export const LandingNavbar: React.FC<LandingNavbarProps> = ({
       >
         <BrandLogo className={`w-6 h-6 shrink-0 ${neutral.textHighlight}`} />
         <span className={`text-[15px] font-medium tracking-tight ${neutral.textHighlight}`}>
-          deryana.dev
+          deryana.my.id
         </span>
       </a>
 

@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { ArrowRight, Download, Gamepad2, Globe, MapPin, RefreshCw, Terminal } from 'lucide-react';
+import { ArrowRight, Download, Globe, MapPin, RefreshCw, Terminal } from 'lucide-react';
 import avatarImg from '../../../assets/avatar.webp';
 import { PROFILE } from '../../../data/portfolio';
 import { SocialIcon } from '../../../shared/components/BrandIcon';
@@ -277,7 +277,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     Open for Backend, DevOps &amp; AI roles
                   </p>
                   <span className={`font-mono-code text-[11px] ${neutral.textMuted}`}>
-                    @deryana.dev
+                    @deryana.my.id
                   </span>
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -307,14 +307,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     ))}
                   </div>
                 </div>
-                <p
-                  className={`font-mono-code text-[11px] flex items-center gap-1.5 pt-0.5 opacity-85 min-w-0 ${neutral.textMuted}`}
-                >
-                  <Gamepad2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span className="truncate">
-                    Late-night commits, Azuki on standby, and clean architecture.
-                  </span>
-                </p>
               </div>
 
               <div className={`pt-4 border-t ${neutral.borderSubtle}`}>

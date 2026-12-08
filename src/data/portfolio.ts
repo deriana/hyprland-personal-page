@@ -783,7 +783,7 @@ export const VIRTUAL_FS: VfsNode = {
       size: '2.4 KB',
       modified: 'Dec 07 13:10',
       openApp: 'about',
-      content: `# Deryana Ma'ruf (@deryana.dev)\n\nRole     : Backend, DevOps & AI Systems Engineer\nLocation : Indonesia (WIB / UTC+7)\nOS       : Linux (x86_64) • Hyprland\n\n## Summary\nI am an engineer combining backend architecture precision with clean\nfrontend craft. Experienced with Go, Java (Spring Boot), Laravel,\nTypeScript, React, PostgreSQL, Kubernetes, and local LLM pipelines.\n\n## Core Principles\n- Clean, maintainable, and observable systems\n- Sub-100ms user interaction feel\n- Keyboard-first productivity`,
+      content: `# Deryana Ma'ruf (@deryana.my.id)\n\nRole     : Backend, DevOps & AI Systems Engineer\nLocation : Indonesia (WIB / UTC+7)\nOS       : Linux (x86_64) • Hyprland\n\n## Summary\nI am an engineer combining backend architecture precision with clean\nfrontend craft. Experienced with Go, Java (Spring Boot), Laravel,\nTypeScript, React, PostgreSQL, Kubernetes, and local LLM pipelines.\n\n## Core Principles\n- Clean, maintainable, and observable systems\n- Sub-100ms user interaction feel\n- Keyboard-first productivity`,
     },
     {
       name: 'Resume.pdf',
@@ -930,7 +930,7 @@ export const VIRTUAL_FS: VfsNode = {
       size: '512 B',
       modified: 'Dec 07 13:00',
       openApp: 'contact',
-      content: `Email    : hello@deryana.dev\nGitHub   : https://github.com/deryana-dev\nLinkedIn : https://linkedin.com/in/deryana-dev\nLocation : Indonesia\n\nOpen the Contact app or type 'open contact' in the terminal to send a message directly.`,
+      content: `Email    : ${PROFILE.email}\nGitHub   : https://${PROFILE.github}\nLinkedIn : https://${PROFILE.linkedin}\nLocation : Indonesia\n\nOpen the Contact app or type 'open contact' in the terminal to send a message directly.`,
     },
   ],
 };

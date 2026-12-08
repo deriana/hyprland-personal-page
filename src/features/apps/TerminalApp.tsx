@@ -73,7 +73,7 @@ const FASTFETCH_ART = `⣇⣿⠘⣿⣿⣿⡿⡿⣟⣟⢟⢟⢝⠵⡝⣿⡿⢂⣼
 ⡝⠁⣠⣾⠟⡉⡉⡉⠻⣦⣻⣿⣿⣿⣿⣿⣿⣿⣿⣧⠸⣿⣦⣥⣿⡇⡿⣰⢗⢄   Location: ${PROFILE.location}
 ⠁⢰⣿⡏⣴⣌⠈⣌⠡⠈⢻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣬⣉⣉⣁⣄⢖⢕⢕⢕   Uptime  : ${PROFILE.uptime}
 ⡀⢻⣿⡇⢙⠁⠴⢿⡟⣡⡆⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣵⣵⣿   Status  : ${PROFILE.availability}
-⡻⣄⣻⣿⣌⠘⢿⣷⣥⣿⠇⣿⣿⣿⣿⣿⣿⠛⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿   Waifu   : Azuki (Nekopara)
+⡻⣄⣻⣿⣌⠘⢿⣷⣥⣿⠇⣿⣿⣿⣿⣿⣿⠛⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿   Companion: Azuki
 ⣷⢄⠻⣿⣟⠿⠦⠍⠉⣡⣾⣿⣿⣿⣿⣿⣿⢸⣿⣦⠙⣿⣿⣿⣿⣿⣿⣿⣿⠟
 ⡕⡑⣑⣈⣻⢗⢟⢞⢝⣻⣿⣿⣿⣿⣿⣿⣿⠸⣿⠿⠃⣿⣿⣿⣿⣿⣿⡿⠁⣠
 ⡝⡵⡈⢟⢕⢕⢕⢕⣵⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣶⣿⣿⣿⣿⣿⠿⠋⣀⣈⠙
@@ -168,7 +168,7 @@ export const TerminalApp: React.FC<TerminalAppProps> = ({
             'accent'
           );
         } else {
-          push(`${FASTFETCH_ART}\nWaifu    : Azuki (Nekopara)`, 'accent');
+          push(`${FASTFETCH_ART}\nCompanion: Azuki`, 'accent');
         }
         break;
       case 'anime':
@@ -195,9 +195,9 @@ export const TerminalApp: React.FC<TerminalAppProps> = ({
       case 'easter':
         push(
           [
-            'Hidden Easter Eggs on deryana.dev:',
+            'Hidden Easter Eggs on deryana.my.id:',
             '  1. Double-click the Hero profile avatar (3D flip)',
-            '  2. Click the deryana.dev navbar logo 5×',
+            '  2. Click the deryana.my.id navbar logo 5×',
             '  3. Triple-click the desktop hero clock (Unix epoch)',
             '  4. Enter Konami Code: ↑ ↑ ↓ ↓ ← → ← → B A',
             '  5. Midnight greeting active between 00:00 – 04:59',
@@ -208,7 +208,7 @@ export const TerminalApp: React.FC<TerminalAppProps> = ({
       case 'whoami':
       case 'about':
         push(
-          `${PROFILE.fullName} (${PROFILE.handle})\n${PROFILE.role} • ${PROFILE.location}\nWaifu: Azuki (Nekopara)\n\n${PROFILE.bio}`
+          `${PROFILE.fullName} (${PROFILE.handle})\n${PROFILE.role} • ${PROFILE.location}\nCompanion: Azuki\n\n${PROFILE.bio}`
         );
         break;
       case 'projects':
@@ -282,7 +282,7 @@ export const TerminalApp: React.FC<TerminalAppProps> = ({
             [
               '// .secret — curious minds find cool things',
               '• Double-click profile avatar on landing page -> 3D flip',
-              '• Click deryana.dev navbar logo 5x -> Achievement',
+              '• Click deryana.my.id navbar logo 5x -> Achievement',
               '• Triple-click desktop clock -> Unix Epoch mode',
               '• Try Konami Code: ↑ ↑ ↓ ↓ ← → ← → B A',
               '• Try: anime | coffee | sudo rm -rf /',

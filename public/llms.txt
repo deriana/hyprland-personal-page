@@ -1,0 +1,35 @@
+# Deryana Maruf — Backend, DevOps & AI Systems Engineer
+
+> Personal portfolio and interactive Hyprland OS workspace at https://www.deryana.my.id/
+
+Deryana Maruf is a Backend, DevOps & AI Systems Engineer based in Indonesia (WIB / UTC+7), open to global remote roles and consulting. He engineers reliable backend systems, high-throughput APIs, cloud-native Linux environments, and local AI pipelines.
+
+## Primary Stack
+- **Backend & Languages:** Go (Fiber, gRPC/Protobuf), Java (Spring Boot), PHP (Laravel), Python, TypeScript, Node.js, Rust
+- **Frontend:** React, Next.js, Tailwind CSS, Tauri v2
+- **Infrastructure & DevOps:** Linux (CachyOS / Hyprland), Docker, Kubernetes (K8s/k3s), HAProxy, CI/CD & GitOps (SealedSecrets)
+- **Databases & Caching:** PostgreSQL, MySQL, Redis
+- **AI & Data Engineering:** PyTorch, Qwen 2.5 LLM Fine-Tuning (LoRA), GPT-SoVITS Voice Cloning, Kokoro TTS, Hugging Face Datasets
+
+## Experience
+- **Backend & Microservices Engineer — Asqi** (2026 – 2027, Upcoming): Architecting high-throughput microservices with Go and Java, gRPC Protocol Buffers, Redis clusters, Docker, and Kubernetes.
+- **Backend Developer Intern — Asqi** (2026, 3 Months): Contributed to Go and Java microservice endpoints, gRPC Protobuf schema contracts, query optimization, Redis caching, and Docker standardization.
+- **Full-Stack Web Developer (Laravel) — Mobilus Interactive** (2025, 3 Months): Built fullstack Laravel applications with 3NF relational schemas, authenticated REST APIs, and background queue workers.
+
+## Selected Engineering Projects
+- **National Government SIMPEG & HRIS:** Nationwide civil personnel, attendance, and work unit management system.
+- **Enterprise K8s & HAProxy DMZ Lab:** 3-node Kubernetes cluster lab with DMZ isolation and GitOps SealedSecrets.
+- **Linux Server Incident Response & Web Defacement Hardening:** Security investigation, forensic cleanup, and server hardening case study.
+- **Government Core Data Hub:** Central transaction and data exchange backbone across 5 microservices.
+- **Ruriru Companion:** Open-source Live2D AI desktop companion built with Tauri v2 and Rust.
+- **Nekopara Qwen 2.5 3B & Ruriru Qwen 2.5 3B LoRA:** Fine-tuned local LLMs and speech/chat datasets published on Hugging Face.
+- **Enterprise HRIS Platform:** Headless HRIS backend API (Laravel 12) and React 19 TypeScript SPA.
+- **Hyprland Personal OS Portfolio:** Personal portfolio website with an interactive Hyprland Wayland desktop simulation (`/workspace`).
+
+## Routes & Links
+- Portfolio Home: https://www.deryana.my.id/
+- Interactive Hyprland OS Workspace: https://www.deryana.my.id/workspace
+- GitHub: https://github.com/deriana
+- LinkedIn: https://linkedin.com/in/deryana-ma-ruf-00b926292
+- Hugging Face: https://huggingface.co/deryana
+- Email: deryana.maruf@gmail.com
