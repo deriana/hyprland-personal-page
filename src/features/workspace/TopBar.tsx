@@ -224,8 +224,9 @@ export const TopBar: React.FC<TopBarProps> = ({
           aria-label="Hyprland Workspaces"
         >
           {[
-            { id: 1, label: 'Desktop', shortcut: 'Alt+1' },
-            { id: 2, label: 'Terminal', shortcut: 'Alt+2' },
+            { id: 1, label: 'DevOps & AI', shortcut: 'Alt+1' },
+            { id: 2, label: 'Desktop', shortcut: 'Alt+2' },
+            { id: 3, label: 'Terminal', shortcut: 'Alt+3' },
           ].map((ws) => {
             const isActive = activeWorkspace === ws.id;
             return (

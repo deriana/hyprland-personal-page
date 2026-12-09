@@ -14,6 +14,7 @@ import { DesktopWidgets } from '../features/workspace/DesktopWidgets';
 import { HyprWindow } from '../features/workspace/HyprWindow';
 import type { MusicTrack } from '../features/workspace/MusicModal';
 import { TerminalRiceWorkspace } from '../features/workspace/TerminalRiceWorkspace';
+import { DevopsAiWorkspace } from '../features/workspace/DevopsAiWorkspace';
 import { TopBar } from '../features/workspace/TopBar';
 import { WallpaperBackdrop } from '../features/workspace/WallpaperBackdrop';
 import defaultWallpaperImg from '../assets/wallpaper.webp';
@@ -102,8 +103,8 @@ export function App() {
   const theme = themeHistory[themeHistory.length - 1];
 
   const [activeWorkspace, setActiveWorkspace] = useState<number>(() => {
-    const saved = readStorage<number>(STORAGE_KEYS.workspace, 1);
-    return saved === 2 ? 2 : 1;
+    const saved = readStorage<number>(STORAGE_KEYS.workspace, 2);
+    return saved === 1 || saved === 3 ? saved : 2;
   });
   const [colorMode, setColorMode] = useState<'light' | 'dark'>(() =>
     readStorage<'light' | 'dark'>(STORAGE_KEYS.colorMode, 'dark')
@@ -156,7 +157,7 @@ export function App() {
         id: 'win-init-term',
         appId: 'terminal',
         title: APP_META.terminal.title,
-        workspace: 1,
+        workspace: 2,
         x: isSmall ? 12 : Math.max(270, Math.round((window.innerWidth - 680) / 2)),
         y: isSmall ? 52 : 68,
         width: isSmall ? Math.min(window.innerWidth - 24, 620) : 680,
@@ -497,7 +498,7 @@ export function App() {
     setVolume(75);
     setIsMuted(false);
     setShowWidgets(true);
-    setActiveWorkspace(1);
+    setActiveWorkspace(2);
     setWindows(getDefaultWindows());
     setFlashMsg('Session reset to default');
     setTimeout(() => setFlashMsg(null), 2200);
@@ -515,7 +516,7 @@ export function App() {
 
   const openApp = useCallback(
     (appId: AppId) => {
-      const targetWorkspace = 1;
+      const targetWorkspace = 2;
       if (activeWorkspace !== targetWorkspace) {
         setActiveWorkspace(targetWorkspace);
       }
@@ -572,7 +573,7 @@ export function App() {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setLauncherOpen((o) => !o);
-      } else if (e.altKey && (e.key === '1' || e.key === '2')) {
+      } else if (e.altKey && (e.key === '1' || e.key === '2' || e.key === '3')) {
         e.preventDefault();
         setActiveWorkspace(Number(e.key));
       }
@@ -607,7 +608,7 @@ export function App() {
     return () => window.removeEventListener('mousemove', onMove);
   }, [hasMaximizedWindow]);
 
-  const isDockHidden = activeWorkspace === 2 || (hasMaximizedWindow && !dockNearBottom);
+  const isDockHidden = activeWorkspace !== 2 || (hasMaximizedWindow && !dockNearBottom);
 
   const dockItems: { id: AppId; label: string; icon: React.ReactNode }[] = [
     { id: 'terminal', label: 'Terminal', icon: <Terminal className="w-4 h-4" /> },
@@ -685,7 +686,7 @@ export function App() {
         <>
           <TopBar
             activeWorkspace={activeWorkspace}
-            onSelectWorkspace={(ws) => setActiveWorkspace(ws === 2 ? 2 : 1)}
+            onSelectWorkspace={(ws) => setActiveWorkspace(ws === 1 || ws === 3 ? ws : 2)}
             onOpenApp={openApp}
             onOpenLauncher={() => setLauncherOpen(true)}
             theme={theme}
@@ -706,12 +707,25 @@ export function App() {
             onResetSession={handleResetSession}
           />
 
-      {/* Workspace 1: Desktop Widgets & Windows */}
+      {/* Workspace 1: DevOps & AI Lab (journalctl + k9s + nano yaml) */}
       <div
-        className={`fixed inset-0 z-10 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
+        className={`fixed inset-0 z-20 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
           activeWorkspace === 1
             ? 'translate-x-0 pointer-events-auto'
             : '-translate-x-full pointer-events-none'
+        }`}
+      >
+        <DevopsAiWorkspace theme={theme} />
+      </div>
+
+      {/* Workspace 2: Desktop Widgets & Windows (Center Homepage) */}
+      <div
+        className={`fixed inset-0 z-10 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
+          activeWorkspace === 2
+            ? 'translate-x-0 pointer-events-auto'
+            : activeWorkspace < 2
+              ? 'translate-x-full pointer-events-none'
+              : '-translate-x-full pointer-events-none'
         }`}
       >
         {showWidgets && (
@@ -796,10 +810,10 @@ export function App() {
           ))}
       </div>
 
-      {/* Workspace 2: Full Terminal Rice (btop + cmatrix + cava) */}
+      {/* Workspace 3: Full Terminal Rice (btop + cmatrix + cava) */}
       <div
         className={`fixed inset-0 z-20 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
-          activeWorkspace === 2
+          activeWorkspace === 3
             ? 'translate-x-0 pointer-events-auto'
             : 'translate-x-full pointer-events-none'
         }`}
@@ -810,7 +824,7 @@ export function App() {
       {/* Floating Hyprland Dock (Bottom Center — auto-hides when maximized, reveals on bottom mouse hover) */}
       <div
         className={`fixed left-1/2 -translate-x-1/2 z-[60] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] [@media(max-height:740px)]:scale-90 origin-bottom ${
-          hasMaximizedWindow || activeWorkspace === 2
+          hasMaximizedWindow || activeWorkspace !== 2
             ? 'bottom-3'
             : 'bottom-14 [@media(max-height:740px)]:bottom-10'
         } ${
@@ -900,7 +914,7 @@ export function App() {
         </div>
       </div>
 
-      {activeWorkspace === 1 && (
+      {activeWorkspace === 2 && (
         <CavaVisualizer theme={theme} isPlaying={isPlaying} currentTrack={currentTrack} />
       )}
         </>

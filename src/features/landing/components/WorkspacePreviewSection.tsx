@@ -75,10 +75,11 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = R
   onBootToOs,
 }) => {
   const [azukiAvatar] = useState<string>(() => pickRandomAzuki());
-  const [previewWorkspace, setPreviewWorkspace] = useState<1 | 2>(() =>
-    readStorage<number>('hypr_workspace', 1) === 2 ? 2 : 1
-  );
-  const handleSelectPreviewWorkspace = (e: React.MouseEvent, ws: 1 | 2) => {
+  const [previewWorkspace, setPreviewWorkspace] = useState<1 | 2 | 3>(() => {
+    const saved = readStorage<number>('hypr_workspace', 2);
+    return saved === 1 || saved === 3 ? saved : 2;
+  });
+  const handleSelectPreviewWorkspace = (e: React.MouseEvent, ws: 1 | 2 | 3) => {
     e.stopPropagation();
     setPreviewWorkspace(ws);
     writeStorage('hypr_workspace', ws);
@@ -268,7 +269,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = R
                       aria-hidden="true"
                     />
                     <span className="inline-flex items-center gap-1 px-0.5">
-                      {([1, 2] as const).map((ws) => {
+                      {([1, 2, 3] as const).map((ws) => {
                         const isActive = previewWorkspace === ws;
                         return (
                           <button
@@ -375,7 +376,124 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = R
                   </div>
                 </div>
 
-                {previewWorkspace === 2 ? (
+                {previewWorkspace === 1 ? (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 flex-1 min-h-[380px] font-mono-code text-[8px] leading-tight">
+                    {/* Left: Tall journalctl -f stream */}
+                    <div
+                      className="rounded-xl border p-2.5 backdrop-blur-md flex flex-col"
+                      style={{
+                        backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 65%, transparent)`,
+                        borderColor: theme.swatches[3],
+                        color: hypr.text,
+                      }}
+                    >
+                      <div className="flex justify-between text-[8px] border-b border-white/10 pb-1 shrink-0">
+                        <span><b className="px-1 py-0.5 rounded bg-sky-500/20 text-sky-300 mr-1">journalctl -f</b> cluster &amp; api stream</span>
+                        <span className="text-emerald-300">● live</span>
+                      </div>
+                      <div className="space-y-1 py-1.5 text-[7px] flex-1 overflow-hidden">
+                        <div><span className="opacity-55">23:10:28</span> <span className="opacity-70">[INFO]</span> <span className="text-sky-300">[postgres-0]</span> database system ready (max_conn=200)</div>
+                        <div><span className="opacity-55">23:10:35</span> <span className="opacity-70">[INFO]</span> <span className="text-sky-300">[ollama]</span> GPU compute ready: CUDA 12.6 Q4_K_M</div>
+                        <div><span className="opacity-55">23:10:41</span> <span className="opacity-70">[INFO]</span> <span className="text-sky-300">[systemd]</span> Started k3s-agent.service Worker</div>
+                        <div><span className="opacity-55">23:10:43</span> <span className="text-emerald-300">[OK]</span> <span className="text-sky-300">[wireguard]</span> wg0 handshake peer 10.100.10.1</div>
+                        <div><span className="opacity-55">23:10:46</span> <span className="opacity-70">[INFO]</span> <span className="text-sky-300">[haproxy-dmz]</span> 10.100.10.12 -&gt; :30080 GET /healthz 200</div>
+                        <div><span className="opacity-55">23:10:49</span> <span className="opacity-70">[INFO]</span> <span className="text-sky-300">[traefik-lb]</span> TLSv1.3 resumed api.internal.prod</div>
+                        <div><span className="opacity-55">23:10:52</span> <span className="text-emerald-300">[OK]</span> <span className="text-sky-300">[sealed-sec]</span> Unsealed backend-api-secret</div>
+                        <div><span className="opacity-55">23:10:55</span> <span className="opacity-70">[INFO]</span> <span className="text-sky-300">[postgres-0]</span> checkpoint complete: 128 buffers</div>
+                        <div><span className="opacity-55">23:10:58</span> <span className="opacity-70">[INFO]</span> <span className="text-sky-300">[gov-datahub]</span> gRPC SyncBatch 42 rows via mTLS</div>
+                        <div><span className="opacity-55">23:11:01</span> <span className="opacity-70">[INFO]</span> <span className="text-sky-300">[redis-lock]</span> Idempotency key settled: tx_99481a</div>
+                        <div><span className="opacity-55">23:11:05</span> <span className="opacity-70">[INFO]</span> <span className="text-sky-300">[ollama]</span> POST /api/chat ruriru-lora 43.2 tok/s</div>
+                        <div><span className="opacity-55">23:11:08</span> <span className="opacity-70">[INFO]</span> <span className="text-sky-300">[whisper-sse]</span> SSE chunk #194 transcribed (ja)</div>
+                        <div><span className="opacity-55">23:11:10</span> <span className="text-amber-300">[WARN]</span> <span className="text-sky-300">[haproxy-dmz]</span> Slow response /v1/reports (312ms)</div>
+                        <div><span className="opacity-55">23:11:14</span> <span className="text-emerald-300">[OK]</span> <span className="text-sky-300">[k3s-worker]</span> Node 10.100.10.8 Ready</div>
+                        <div><span className="opacity-55">23:11:19</span> <span className="opacity-70">[INFO]</span> <span className="text-sky-300">[prometheus]</span> Scrape k3s-production (18 metrics)</div>
+                        <div><span className="opacity-55">23:11:22</span> <span className="text-emerald-300">[OK]</span> <span className="text-sky-300">[backup-cron]</span> pg_dump uploaded to minio</div>
+                        <div><span className="opacity-55">23:11:28</span> <span className="opacity-70">[INFO]</span> <span className="text-sky-300">[ollama]</span> KV cache hit 91.4% • 2.1/4.0 GiB</div>
+                        <div><span className="opacity-55">23:11:31</span> <span className="text-emerald-300">[OK]</span> <span className="text-sky-300">[argo-cd]</span> backend-prod Synced &amp; Healthy</div>
+                      </div>
+                      <div className="flex justify-between text-[6.5px] opacity-65 pt-1 border-t border-white/10 mt-auto shrink-0">
+                        <span>Selected: backend-api-7f9b8c</span>
+                        <span>unit: k3s.service • follow: on</span>
+                      </div>
+                    </div>
+
+                    {/* Right: Mini k9s + nano YAML */}
+                    <div className="grid grid-rows-2 gap-2.5">
+                      <div
+                        className="rounded-xl border p-2 backdrop-blur-md flex flex-col"
+                        style={{
+                          backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 58%, transparent)`,
+                          borderColor: `color-mix(in srgb, ${theme.swatches[2]} 45%, transparent)`,
+                          color: hypr.text,
+                        }}
+                      >
+                        <div className="flex items-center justify-between text-[7.5px] opacity-85 border-b border-white/10 pb-1 shrink-0">
+                          <span><b className="px-1 py-0.5 rounded bg-emerald-500/20 text-emerald-300 mr-1">k9s</b> ctx: k3s-production</span>
+                          <span>Nodes: 3 Ready</span>
+                        </div>
+                        <div className="grid grid-cols-[54px_1fr_28px_40px_28px] gap-1 px-1 py-0.5 text-[6.5px] opacity-55 border-b border-white/10 shrink-0">
+                          <span>NS</span><span>NAME</span><span>RDY</span><span>STATUS</span><span className="text-right">CPU</span>
+                        </div>
+                        <div className="space-y-[2px] py-1 flex-1 overflow-hidden">
+                          {[
+                            ['production', 'backend-api-7f9b8', '1/1', 'Running', '42m'],
+                            ['production', 'gov-datahub-sync', '1/1', 'Running', '64m'],
+                            ['ai-runtime', 'ollama-qwen25-3b-0', '1/1', 'Running', '410m'],
+                            ['ai-runtime', 'whisper-sse-6c8f', '1/1', 'Running', '145m'],
+                            ['ingress', 'traefik-lb-84f9d', '1/1', 'Running', '27m'],
+                            ['data', 'postgres-primary-0', '1/1', 'Running', '112m'],
+                            ['data', 'redis-cluster-0', '1/1', 'Running', '19m'],
+                          ].map(([ns, pod, rdy, st, cpu], idx) => (
+                            <div
+                              key={pod}
+                              className={`grid grid-cols-[54px_1fr_28px_40px_28px] gap-1 px-1 py-0.5 rounded text-[7px] ${
+                                idx === 0 ? 'bg-sky-700/80 text-white font-bold' : 'opacity-85'
+                              }`}
+                            >
+                              <span className="truncate opacity-75">{ns}</span>
+                              <span className="truncate">{pod}</span>
+                              <span>{rdy}</span>
+                              <span className="text-emerald-300">{st}</span>
+                              <span className="text-right">{cpu}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div
+                        className="rounded-xl border p-2 backdrop-blur-md flex flex-col"
+                        style={{
+                          backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 58%, transparent)`,
+                          borderColor: `color-mix(in srgb, ${theme.swatches[2]} 45%, transparent)`,
+                          color: hypr.text,
+                        }}
+                      >
+                        <div className="flex justify-between text-[7.5px] border-b border-white/10 pb-1 shrink-0">
+                          <span className="opacity-75">GNU nano 8.2</span>
+                          <span className="font-bold">05-backend-deployment.yaml</span>
+                          <span className="text-amber-300">Modified</span>
+                        </div>
+                        <div className="space-y-0.5 py-1 text-[7px] leading-tight flex-1 overflow-hidden">
+                          <div><span className="opacity-40 mr-1.5">1</span><span className="text-sky-300">apiVersion</span>: <span className="text-emerald-300">apps/v1</span></div>
+                          <div><span className="opacity-40 mr-1.5">2</span><span className="text-sky-300">kind</span>: <span className="text-emerald-300">Deployment</span></div>
+                          <div><span className="opacity-40 mr-1.5">3</span><span className="text-sky-300">metadata</span>: <span className="opacity-75">name: <span className="text-emerald-300">backend-api</span></span></div>
+                          <div><span className="opacity-40 mr-1.5">4</span><span className="text-sky-300">spec</span>: <span className="opacity-75">replicas: <span className="text-amber-300">2</span></span></div>
+                          <div><span className="opacity-40 mr-1.5">5</span>  <span className="text-sky-300">containers</span>:</div>
+                          <div><span className="opacity-40 mr-1.5">6</span>  - <span className="text-sky-300">name</span>: <span className="text-emerald-300">backend-api</span></div>
+                          <div><span className="opacity-40 mr-1.5">7</span>    <span className="text-sky-300">image</span>: <span className="text-emerald-300">ghcr.io/deriana/backend-api:v2.4.1</span></div>
+                          <div><span className="opacity-40 mr-1.5">8</span>    <span className="text-sky-300">ports</span>: [&#123; <span className="text-sky-300">containerPort</span>: <span className="text-amber-300">8080</span> &#125;]</div>
+                          <div><span className="opacity-40 mr-1.5">9</span>    <span className="text-sky-300">secretRef</span>: <span className="opacity-80">&#123; name: backend-api-secret &#125;</span></div>
+                          <div><span className="opacity-40 mr-1.5">10</span>   <span className="text-sky-300">resources</span>: <span className="opacity-80">&#123; cpu: 250m, mem: 512Mi &#125;</span></div>
+                          <div><span className="opacity-40 mr-1.5">11</span>   <span className="text-sky-300">livenessProbe</span>: <span className="opacity-80">&#123; path: /healthz &#125;</span></div>
+                        </div>
+                        <div className="flex justify-between text-[6.5px] opacity-65 pt-0.5 border-t border-white/10 mt-auto shrink-0">
+                          <span>^G Help  ^O Write Out  ^W Search</span>
+                          <span>YAML</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ) : previewWorkspace === 3 ? (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 flex-1 min-h-[380px] font-mono-code text-[8px] leading-tight">
                     {/* Left: Full Mini btop */}
                     <div
