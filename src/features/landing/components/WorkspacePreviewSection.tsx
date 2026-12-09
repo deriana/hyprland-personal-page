@@ -59,7 +59,7 @@ interface WorkspacePreviewSectionProps {
   onBootToOs: () => void;
 }
 
-export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = ({
+export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = React.memo(({
   theme,
   activeWallpaper,
   clockText,
@@ -155,10 +155,11 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                 }
               }}
               aria-label="Open interactive Workspace fullscreen"
-              className="group relative rounded-3xl overflow-hidden border shadow-[0_24px_64px_rgba(0,0,0,0.55)] cursor-pointer select-none transition-transform duration-300 hover:scale-[1.006] focus-visible:outline-none focus-visible:ring-2"
+              className="group relative rounded-3xl overflow-hidden border shadow-lg md:shadow-[0_24px_64px_rgba(0,0,0,0.55)] cursor-pointer select-none md:transition-transform md:duration-300 md:hover:scale-[1.006] focus-visible:outline-none focus-visible:ring-2"
               style={{
                 backgroundColor: hypr.frameBg,
                 borderColor: `color-mix(in srgb, ${theme.swatches[3]} 32%, transparent)`,
+                contain: 'layout paint',
               }}
             >
               {/* Miniature WallpaperBackdrop */}
@@ -166,8 +167,10 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                 <img
                   src={activeWallpaper}
                   alt="Hyprland desktop wallpaper preview"
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-center blur-[3px]"
+                  className="w-full h-full object-cover object-center blur-[2px] md:blur-[3px] transform-gpu"
                 />
                 <div
                   className="absolute inset-0"
@@ -181,7 +184,8 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                 />
               </div>
 
-              {/* Miniature Desktop Shell (Desktop / Tablet) */}
+              {/* Miniature Desktop Shell (Desktop / Tablet — skipped on mobile to avoid heavy DOM) */}
+              {!isMobile && (
               <div className="hidden md:flex relative z-10 p-3 sm:p-4 flex-col justify-between gap-3 min-h-[540px] lg:min-h-[580px] pointer-events-none">
                 {/* Mini TopBar */}
                 <div className="relative flex items-center justify-between gap-2 text-[10px] font-semibold">
@@ -844,8 +848,10 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                   </div>
                 </div>
               </div>
+              )}
 
               {/* Miniature Mobile Shell (1:1 match with MobileShell on Mobile) */}
+              {isMobile && (
               <div className="md:hidden relative z-10 px-3 pt-2.5 pb-3 flex flex-col gap-2.5">
                 {/* Mobile Status Bar + Dynamic Island */}
                 <div
@@ -1155,8 +1161,9 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                   </div>
                 </div>
               </div>
+              )}
             </div>
           </section>
   );
-};
+});
 

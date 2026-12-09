@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Disc3, Pause, Play, Search, Volume2, VolumeX } from 'lucide-react';
 import wallpaperImg from '../../assets/wallpaper.webp';
 import type { ProjectItem } from '../../data/portfolio';
@@ -92,44 +92,50 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
 
   const isLight = colorMode === 'light';
 
-  const neutral: NeutralTokens = {
-    bg: isLight ? 'bg-[#F5F5F7] text-[#18181B]' : 'bg-[#0B0B0D] text-[#F4F4F5]',
-    bgScrim: isLight ? 'bg-[#F5F5F7]/68' : 'bg-[#0B0B0D]/80',
-    surfaceSecondary: isLight ? 'bg-[#E4E4E7]/80' : 'bg-[#121215]/80',
-    elevated: isLight
-      ? 'bg-[#E4E4E7] text-[#18181B] border-[#D4D4D8]'
-      : 'bg-[#27272A] text-[#F4F4F5] border-[#3F3F46]/40',
-    primaryBtn: isLight
-      ? 'bg-[#18181B] text-[#FAFAFA] hover:bg-[#27272A]'
-      : 'bg-[#E4E4E7] text-[#18181B] hover:bg-[#D4D4D8]',
-    textHighlight: isLight ? 'text-[#09090B]' : 'text-[#FAFAFA]',
-    textPrimary: isLight ? 'text-[#18181B]' : 'text-[#F4F4F5]',
-    textSecondary: isLight ? 'text-[#52525B]' : 'text-zinc-300',
-    textMuted: isLight ? 'text-[#71717A]' : 'text-zinc-400',
-    accentText: isLight ? 'text-[#18181B]' : 'text-[#E4E4E7]',
-    borderSubtle: isLight ? 'border-[#18181B]/10' : 'border-white/10',
-    navActive: isLight ? 'bg-[#18181B] text-[#FAFAFA]' : 'bg-[#27272A] text-[#FAFAFA]',
-    navInactive: isLight
-      ? 'text-[#52525B] hover:text-[#09090B]'
-      : 'text-[#A1A1AA] hover:text-[#FAFAFA]',
-  };
+  const neutral: NeutralTokens = useMemo(
+    () => ({
+      bg: isLight ? 'bg-[#F5F5F7] text-[#18181B]' : 'bg-[#0B0B0D] text-[#F4F4F5]',
+      bgScrim: isLight ? 'bg-[#F5F5F7]/68' : 'bg-[#0B0B0D]/80',
+      surfaceSecondary: isLight ? 'bg-[#E4E4E7]/80' : 'bg-[#121215]/80',
+      elevated: isLight
+        ? 'bg-[#E4E4E7] text-[#18181B] border-[#D4D4D8]'
+        : 'bg-[#27272A] text-[#F4F4F5] border-[#3F3F46]/40',
+      primaryBtn: isLight
+        ? 'bg-[#18181B] text-[#FAFAFA] hover:bg-[#27272A]'
+        : 'bg-[#E4E4E7] text-[#18181B] hover:bg-[#D4D4D8]',
+      textHighlight: isLight ? 'text-[#09090B]' : 'text-[#FAFAFA]',
+      textPrimary: isLight ? 'text-[#18181B]' : 'text-[#F4F4F5]',
+      textSecondary: isLight ? 'text-[#52525B]' : 'text-zinc-300',
+      textMuted: isLight ? 'text-[#71717A]' : 'text-zinc-400',
+      accentText: isLight ? 'text-[#18181B]' : 'text-[#E4E4E7]',
+      borderSubtle: isLight ? 'border-[#18181B]/10' : 'border-white/10',
+      navActive: isLight ? 'bg-[#18181B] text-[#FAFAFA]' : 'bg-[#27272A] text-[#FAFAFA]',
+      navInactive: isLight
+        ? 'text-[#52525B] hover:text-[#09090B]'
+        : 'text-[#A1A1AA] hover:text-[#FAFAFA]',
+    }),
+    [isLight]
+  );
 
-  const hypr: HyprTokens = {
-    cardBg: isLight
-      ? 'rgba(252, 252, 253, 0.88)'
-      : `color-mix(in srgb, ${theme.swatches[0]} 86%, transparent)`,
-    barBg: isLight
-      ? 'rgba(252, 252, 253, 0.86)'
-      : `color-mix(in srgb, ${theme.swatches[0]} 82%, transparent)`,
-    text: isLight ? theme.swatches[0] : theme.swatches[4],
-    mutedBg: isLight ? 'rgba(0, 0, 0, 0.06)' : 'rgba(255, 255, 255, 0.06)',
-    mutedBgStrong: isLight ? 'rgba(0, 0, 0, 0.09)' : 'rgba(255, 255, 255, 0.08)',
-    frameBg: isLight ? '#F6F7F9' : theme.swatches[0],
-    tooltipBg: isLight ? '#FFFFFF' : theme.swatches[0],
-    iconAccent: isLight
-      ? `color-mix(in srgb, ${theme.swatches[2]} 65%, ${theme.swatches[0]})`
-      : theme.swatches[3],
-  };
+  const hypr: HyprTokens = useMemo(
+    () => ({
+      cardBg: isLight
+        ? 'rgba(252, 252, 253, 0.92)'
+        : `color-mix(in srgb, ${theme.swatches[0]} 86%, transparent)`,
+      barBg: isLight
+        ? 'rgba(252, 252, 253, 0.9)'
+        : `color-mix(in srgb, ${theme.swatches[0]} 82%, transparent)`,
+      text: isLight ? theme.swatches[0] : theme.swatches[4],
+      mutedBg: isLight ? 'rgba(0, 0, 0, 0.06)' : 'rgba(255, 255, 255, 0.06)',
+      mutedBgStrong: isLight ? 'rgba(0, 0, 0, 0.09)' : 'rgba(255, 255, 255, 0.08)',
+      frameBg: isLight ? '#F6F7F9' : theme.swatches[0],
+      tooltipBg: isLight ? '#FFFFFF' : theme.swatches[0],
+      iconAccent: isLight
+        ? `color-mix(in srgb, ${theme.swatches[2]} 65%, ${theme.swatches[0]})`
+        : theme.swatches[3],
+    }),
+    [isLight, theme]
+  );
 
   useLayoutEffect(() => {
     if (!focusHyprlandOnMount) return;
