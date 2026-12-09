@@ -206,12 +206,12 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                   loading="lazy"
                 />
                 <div className="absolute top-3 left-3">
-                  <span className="px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 font-mono-code text-[11px] text-white">
+                  <span className="px-2.5 py-1 rounded-full bg-black/80 md:bg-black/70 md:backdrop-blur-md border border-white/15 font-mono-code text-[11px] text-white">
                     {project.category}
                   </span>
                 </div>
                 <div className="absolute top-3 right-3">
-                  <span className="px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 font-mono-code text-[11px] tabular-nums text-zinc-200">
+                  <span className="px-2.5 py-1 rounded-full bg-black/80 md:bg-black/70 md:backdrop-blur-md border border-white/15 font-mono-code text-[11px] tabular-nums text-zinc-200">
                     {project.year}
                   </span>
                 </div>

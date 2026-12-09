@@ -86,7 +86,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ isLight, neutral }
     >
       <SpotlightCard
         isLight={isLight}
-        className="rounded-3xl p-8 sm:p-14 flex flex-col items-center text-center gap-5"
+        className="rounded-3xl p-6 sm:p-14 flex flex-col items-center text-center gap-5"
       >
         <div className="relative z-10 flex flex-col items-center gap-5 w-full">
           {/* Live Indonesia Time & Availability Pill */}
@@ -111,7 +111,7 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ isLight, neutral }
           </p>
 
           {/* Primary Actions: Magnetic Get in Touch + One-Click Copy Email */}
-          <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 pt-1 w-full sm:w-auto">
             <a
               href={`mailto:${PROFILE.email}`}
               onMouseMove={handleMagneticMove}
@@ -119,47 +119,47 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ isLight, neutral }
               style={{
                 transform: `translate3d(${btnOffset.x}px, ${btnOffset.y}px, 0)`,
               }}
-              className={`inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-[13px] font-semibold transition-all duration-150 ${neutral.primaryBtn}`}
+              className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-[13px] font-semibold transition-all duration-150 ${neutral.primaryBtn}`}
             >
-              <Mail className="w-4 h-4" aria-hidden="true" />
+              <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Get in Touch</span>
             </a>
 
             <button
               type="button"
               onClick={handleCopyEmail}
-              className={`inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full text-[12px] font-mono-code font-medium border transition-all duration-150 active:scale-95 cursor-pointer ${neutral.elevated}`}
+              className={`w-full sm:w-auto min-w-0 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full text-[12px] font-mono-code font-medium border transition-all duration-150 active:scale-95 cursor-pointer ${neutral.elevated}`}
               title="Copy email address"
             >
               {copied ? (
                 <>
-                  <Check className="w-3.5 h-3.5 text-emerald-500" aria-hidden="true" />
+                  <Check className="w-3.5 h-3.5 shrink-0 text-emerald-500" aria-hidden="true" />
                   <span className="text-emerald-500">Copied ✓</span>
                 </>
               ) : (
                 <>
-                  <Copy className="w-3.5 h-3.5 opacity-75" aria-hidden="true" />
-                  <span>{PROFILE.email}</span>
+                  <Copy className="w-3.5 h-3.5 shrink-0 opacity-75" aria-hidden="true" />
+                  <span className="truncate">{PROFILE.email}</span>
                 </>
               )}
             </button>
           </div>
 
           {/* Social Pills with Hover Handle Tooltips */}
-          <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center gap-2.5 pt-2 w-full sm:w-auto">
             {SOCIAL_LINKS.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`group relative inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[12px] font-medium border transition-all duration-200 hover:-translate-y-0.5 ${neutral.elevated}`}
+                className={`group relative inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-full text-[12px] font-medium border transition-all duration-200 hover:-translate-y-0.5 ${neutral.elevated}`}
               >
                 {link.icon}
-                <span>{link.label}</span>
+                <span className="truncate">{link.label}</span>
                 <span
                   aria-hidden="true"
-                  className={`pointer-events-none opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-150 absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2.5 py-1 rounded-lg font-mono-code text-[10px] whitespace-nowrap z-20 border shadow-lg backdrop-blur-xl ${
+                  className={`hidden sm:block pointer-events-none opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-150 absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2.5 py-1 rounded-lg font-mono-code text-[10px] whitespace-nowrap z-20 border shadow-lg backdrop-blur-xl ${
                     isLight
                       ? 'bg-white/95 text-[#18181B] border-black/10'
                       : 'bg-[#141417]/95 text-[#F4F4F5] border-white/15'

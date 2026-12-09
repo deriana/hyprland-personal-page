@@ -170,7 +170,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = R
                   loading="lazy"
                   decoding="async"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-center blur-[2px] md:blur-[3px] transform-gpu"
+                  className="w-full h-full object-cover object-center md:blur-[3px] transform-gpu"
                 />
                 <div
                   className="absolute inset-0"
@@ -927,6 +927,8 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = R
                     <img
                       src={activeWallpaper}
                       alt="Profile banner"
+                      loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover object-center"
                     />

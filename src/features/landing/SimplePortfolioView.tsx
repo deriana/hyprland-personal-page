@@ -295,13 +295,13 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
           loading="eager"
           decoding="async"
           referrerPolicy="no-referrer"
-          className={`w-full h-full object-cover scale-105 blur-[6px] grayscale transition-opacity duration-300 ${
+          className={`w-full h-full object-cover scale-105 md:blur-[6px] grayscale transition-opacity duration-300 ${
             isLight ? 'opacity-[0.38] contrast-110' : 'opacity-25'
           }`}
         />
         <div className={`absolute inset-0 ${neutral.bgScrim}`} />
-        <div className="absolute -top-32 left-1/4 w-[520px] h-[520px] rounded-full bg-[#52525B]/15 blur-[140px]" />
-        <div className="absolute bottom-0 right-1/5 w-[440px] h-[440px] rounded-full bg-[#E4E4E7]/5 blur-[140px]" />
+        <div className="hidden md:block absolute -top-32 left-1/4 w-[520px] h-[520px] rounded-full bg-[#52525B]/15 blur-[140px]" />
+        <div className="hidden md:block absolute bottom-0 right-1/5 w-[440px] h-[440px] rounded-full bg-[#E4E4E7]/5 blur-[140px]" />
       </div>
 
       <div className="min-h-screen flex flex-col">
