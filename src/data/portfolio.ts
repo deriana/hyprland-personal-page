@@ -341,7 +341,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: '100% Real-Time • Full Store Reports',
     repoUrl: '',
     liveUrl: '#',
-    banner: '/portfolio_photos/garment-oms.svg',
+    banner: '/portfolio_photos/garment-oms.png',
   },
   {
     id: 'hospital-simrs',
@@ -475,7 +475,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: 'Multi-Module Kotlin • OBD2 ECU',
     repoUrl: 'https://github.com/deriana/maple-car-diagnostic-car',
     liveUrl: '#',
-    banner: '',
+    banner: '/portfolio_photos/maple-car-diagnostic.png',
   },
   {
     id: 'nekopara-dataset-builder',
@@ -667,7 +667,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: '63 Commits • Laravel Fullstack',
     repoUrl: 'https://github.com/deriana/pos-laravel',
     liveUrl: '#',
-    banner: '',
+    banner: '/portfolio_photos/pos-laravel.jpg',
   },
   {
     id: 'my-muslim',
@@ -688,7 +688,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: 'Flutter • Cross-Platform',
     repoUrl: 'https://github.com/deriana/my_muslim',
     liveUrl: '#',
-    banner: '',
+    banner: '/portfolio_photos/my-muslim.png',
   },
   {
     id: 'hyprland-personal-os',
@@ -754,7 +754,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: 'Stateless • Ed25519 + MinIO',
     repoUrl: '',
     liveUrl: '#',
-    banner: '/portfolio_photos/public-tte-verification.svg',
+    banner: '/portfolio_photos/public-tte-verification.png',
   },
   {
     id: 'er-osint',
@@ -821,7 +821,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: 'Laravel 11 • Internal NDA',
     repoUrl: '',
     liveUrl: '#',
-    banner: '/portfolio_photos/entrepreneurship-portal.svg',
+    banner: '/portfolio_photos/entrepreneurship-portal.png',
   },
   {
     id: 'my-community-census-portal',
@@ -844,7 +844,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: 'Laravel 12 • Internal NDA',
     repoUrl: '',
     liveUrl: '#',
-    banner: '/portfolio_photos/community-census-portal.svg',
+    banner: '/portfolio_photos/community-census-portal.png',
   },
   {
     id: 'gov-data-migration',
