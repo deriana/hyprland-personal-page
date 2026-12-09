@@ -58,13 +58,18 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
-          <div className="absolute top-4 left-4 flex items-center gap-2">
+          <div className="absolute top-4 left-4 flex flex-wrap items-center gap-2">
             <span className={`px-3 py-1 rounded-full glass-elevated font-mono-code text-[11px] ${neutral.textHighlight}`}>
               {project.category}
             </span>
             <span className={`px-3 py-1 rounded-full glass-elevated font-mono-code text-[11px] ${neutral.textPrimary}`}>
               {project.status} • {project.year}
             </span>
+            {project.nda && (
+              <span className="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 font-mono-code text-[11px] font-semibold text-amber-200">
+                NDA • Confidential
+              </span>
+            )}
           </div>
         </div>
 
@@ -163,15 +168,16 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                   <span>Live Demo</span>
                 </a>
               )}
-              {!project.reportPdfUrl &&
-                !project.repoUrl &&
-                (!project.liveUrl || project.liveUrl === '#') && (
-                  <span
-                    className={`inline-flex items-center px-3.5 py-1.5 rounded-full font-mono-code text-[11px] border ${neutral.elevated}`}
-                  >
-                    Private / NDA
-                  </span>
-                )}
+              {(project.nda ||
+                (!project.reportPdfUrl &&
+                  !project.repoUrl &&
+                  (!project.liveUrl || project.liveUrl === '#'))) && (
+                <span
+                  className={`inline-flex items-center px-3.5 py-1.5 rounded-full font-mono-code text-[11px] border ${neutral.elevated}`}
+                >
+                  Private / NDA
+                </span>
+              )}
             </div>
           </div>
         </div>

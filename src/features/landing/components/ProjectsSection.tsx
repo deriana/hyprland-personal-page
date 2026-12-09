@@ -210,7 +210,12 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                     {project.category}
                   </span>
                 </div>
-                <div className="absolute top-3 right-3">
+                <div className="absolute top-3 right-3 flex items-center gap-1.5">
+                  {project.nda && (
+                    <span className="px-2.5 py-1 rounded-full bg-amber-500/20 md:backdrop-blur-md border border-amber-400/40 font-mono-code text-[10px] font-semibold text-amber-200 uppercase tracking-wider">
+                      NDA
+                    </span>
+                  )}
                   <span className="px-2.5 py-1 rounded-full bg-black/80 md:bg-black/70 md:backdrop-blur-md border border-white/15 font-mono-code text-[11px] tabular-nums text-zinc-200">
                     {project.year}
                   </span>

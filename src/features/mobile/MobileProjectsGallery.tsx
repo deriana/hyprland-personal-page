@@ -114,6 +114,11 @@ export const MobileProjectsGallery: React.FC<MobileProjectsGalleryProps> = ({ th
                 >
                   {selectedProject.status}
                 </span>
+                {selectedProject.nda && (
+                  <span className="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200">
+                    NDA
+                  </span>
+                )}
                 <span className="text-[10px] font-bold text-white/85">
                   {selectedProject.category} • {selectedProject.year}
                 </span>
@@ -392,12 +397,19 @@ export const MobileProjectsGallery: React.FC<MobileProjectsGalleryProps> = ({ th
                       background: `linear-gradient(to top, ${theme.swatches[0]}e6 0%, transparent 65%)`,
                     }}
                   />
-                  <span
-                    className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold"
-                    style={{ backgroundColor: theme.swatches[3], color: theme.swatches[0] }}
-                  >
-                    {project.status}
-                  </span>
+                  <div className="absolute top-2.5 right-2.5 flex items-center gap-1.5">
+                    {project.nda && (
+                      <span className="px-2 py-0.5 rounded-full text-[9px] font-mono-code font-bold bg-amber-500/25 border border-amber-400/40 text-amber-200">
+                        NDA
+                      </span>
+                    )}
+                    <span
+                      className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold"
+                      style={{ backgroundColor: theme.swatches[3], color: theme.swatches[0] }}
+                    >
+                      {project.status}
+                    </span>
+                  </div>
                   <div className="absolute bottom-2.5 left-3 right-3">
                     <h3 className="text-sm font-black text-white truncate">{project.name}</h3>
                     <p className="text-[10px] text-white/80 truncate">{project.tagline}</p>

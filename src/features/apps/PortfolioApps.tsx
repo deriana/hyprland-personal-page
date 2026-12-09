@@ -513,16 +513,17 @@ export const ProjectsApp: React.FC<{
                   <ExternalLink className="w-3.5 h-3.5" /> Live Demo
                 </a>
               )}
-              {!selectedProject.reportPdfUrl &&
-                !selectedProject.repoUrl &&
-                (!selectedProject.liveUrl || selectedProject.liveUrl === '#') && (
-                  <span
-                    className="inline-flex items-center px-3 py-1.5 rounded-xl border text-[11px] font-mono-code opacity-75"
-                    style={{ backgroundColor: 'var(--card-muted)', borderColor: 'var(--card-border)' }}
-                  >
-                    Private / NDA
-                  </span>
-                )}
+              {(selectedProject.nda ||
+                (!selectedProject.reportPdfUrl &&
+                  !selectedProject.repoUrl &&
+                  (!selectedProject.liveUrl || selectedProject.liveUrl === '#'))) && (
+                <span
+                  className="inline-flex items-center px-3 py-1.5 rounded-xl border text-[11px] font-mono-code opacity-75"
+                  style={{ backgroundColor: 'var(--card-muted)', borderColor: 'var(--card-border)' }}
+                >
+                  Private / NDA
+                </span>
+              )}
             </div>
           </div>
         </div>
@@ -761,16 +762,17 @@ export const ProjectsApp: React.FC<{
                       <ExternalLink className="w-3.5 h-3.5" /> Live Demo
                     </a>
                   )}
-                  {!project.reportPdfUrl &&
-                    !project.repoUrl &&
-                    (!project.liveUrl || project.liveUrl === '#') && (
-                      <span
-                        className="flex-1 text-center py-1.5 rounded-xl text-[10px] font-mono-code opacity-65"
-                        style={{ backgroundColor: 'var(--card-muted)' }}
-                      >
-                        Private / NDA
-                      </span>
-                    )}
+                  {(project.nda ||
+                    (!project.reportPdfUrl &&
+                      !project.repoUrl &&
+                      (!project.liveUrl || project.liveUrl === '#'))) && (
+                    <span
+                      className="flex-1 text-center py-1.5 rounded-xl text-[10px] font-mono-code opacity-65"
+                      style={{ backgroundColor: 'var(--card-muted)' }}
+                    >
+                      Private / NDA
+                    </span>
+                  )}
                 </div>
               </div>
             </div>

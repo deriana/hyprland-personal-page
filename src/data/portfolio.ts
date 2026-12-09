@@ -17,6 +17,7 @@ export interface ProjectItem {
   highlights: string[];
   caseStudy?: ProjectCaseStudySection[];
   reportPdfUrl?: string;
+  nda?: boolean;
   metrics: string;
   repoUrl: string;
   liveUrl: string;
@@ -108,7 +109,8 @@ export const PROJECTS: ProjectItem[] = [
     client: 'National Government Agency (Confidential)',
     year: '2026',
     status: 'Production',
-    stack: ['PHP / Laravel', 'PostgreSQL', 'Redis', 'REST API', 'Docker'],
+    nda: true,
+    stack: ['Java 21', 'Spring Boot 4', 'PostgreSQL', 'Redis', 'gRPC', 'Keycloak', 'Docker'],
     summary:
       'An internal civil personnel information system (SIMPEG) operating across regional offices nationwide, covering career history, monitoring dashboards, multi-location attendance, periodic salary increments, transfers, and organizational unit management.',
     highlights: [
@@ -117,6 +119,28 @@ export const PROJECTS: ProjectItem[] = [
       'Automated Periodic Salary Increments & Promotion Workflows',
       'Organizational Structure, Work Unit & Regional Post Management',
       'Role-Based Access Control (RBAC) for Central & Regional Admins',
+    ],
+    caseStudy: [
+      {
+        title: 'Identity & Access Flow',
+        bullets: [
+          'Centralized SSO authentication and fine-grained RBAC enforcement via Keycloak OAuth2/JWT.',
+          'Scoped access policies separating central administrators, regional work-unit admins, and civil personnel.',
+        ],
+      },
+      {
+        title: 'Core HRIS & Attendance Pipeline',
+        bullets: [
+          'Java 21 & Spring Boot 4 modular services managing career progression, periodic salary increments, and organizational hierarchies.',
+          'Multi-location attendance validation with Redis caching and immutable career audit trails in PostgreSQL.',
+        ],
+      },
+      {
+        title: 'Inter-Service Synchronization',
+        bullets: [
+          'gRPC binary synchronization with the central master-data hub to keep unit structures and employee references consistent across services.',
+        ],
+      },
     ],
     metrics: 'Nationwide • Multi-Unit Ops',
     repoUrl: '',
@@ -198,6 +222,7 @@ export const PROJECTS: ProjectItem[] = [
     client: 'Production Server Recovery',
     year: '2026',
     status: 'Production',
+    nda: true,
     stack: ['Linux', 'Nginx', 'Security', 'Shell', 'Hardening'],
     summary:
       'End-to-end incident response, live forensic triage, webshell eradication, and Nginx/Linux hardening executed on a compromised production web server—restoring clean service with zero data loss.',
@@ -324,6 +349,7 @@ export const PROJECTS: ProjectItem[] = [
     client: 'Textile Manufacturing',
     year: '2025',
     status: 'Production',
+    nda: true,
     stack: ['Laravel', 'PHP', 'MySQL', 'ERP', 'Tailwind CSS'],
     summary:
       'An end-to-end garment manufacturing operations system tracking production orders from cutting, sewing, and QC to shipping, alongside raw fabric and accessory inventory management.',
@@ -346,6 +372,7 @@ export const PROJECTS: ProjectItem[] = [
     client: 'Integrated Healthcare',
     year: '2025',
     status: 'Production',
+    nda: true,
     stack: ['Laravel', 'PHP', 'PostgreSQL', 'SIMRS', 'HealthTech'],
     summary:
       'Core hospital management system featuring ICD-10 standardized electronic medical records, outpatient clinic queuing, electronic pharmacy prescriptions, and real-time inpatient bed availability.',
@@ -368,6 +395,7 @@ export const PROJECTS: ProjectItem[] = [
     client: 'Agro Enterprise',
     year: '2025',
     status: 'Production',
+    nda: true,
     stack: ['Laravel', 'PHP', 'MySQL', 'REST API', 'Supply Chain'],
     summary:
       'A plantation harvest recording system integrated with automated factory weighbridges, haulage fleet dispatching, and Crude Palm Oil (CPO) extraction yield analytics.',
@@ -390,6 +418,7 @@ export const PROJECTS: ProjectItem[] = [
     client: 'National Banking Group (Confidential)',
     year: '2026',
     status: 'Production',
+    nda: true,
     stack: ['Golang', 'PostgreSQL', 'Redis', 'REST API', 'Docker', 'Microservices'],
     summary:
       'An enterprise backend system for tracking and reconciling working capital flows between a national bank and its subsidiaries using Go microservices and ACID-compliant PostgreSQL.',
@@ -522,17 +551,34 @@ export const PROJECTS: ProjectItem[] = [
     client: 'Government Ecosystem (Confidential)',
     year: '2026',
     status: 'Featured',
-    stack: ['Golang', 'gRPC', 'Protobuf', 'Redis', 'Kubernetes', 'Microservices'],
+    nda: true,
+    stack: ['Golang', 'gRPC', 'Protobuf', 'PostgreSQL', 'Redis', 'MinIO', 'Kubernetes'],
     summary:
-      'A centralized data backbone orchestrating high-throughput transaction consistency across 5 government microservices using gRPC binary multiplexing, Protocol Buffers, Go, and Redis distributed caching.',
+      'A centralized data backbone orchestrating transaction consistency and master data distribution across government microservices using gRPC binary multiplexing, Protocol Buffers, Go, PostgreSQL, Redis caching, and MinIO object storage.',
     highlights: [
-      'Real-Time Data Exchange Backbone Across 5 Microservices',
+      'Real-Time Master Data & Reference Sync Across Microservices',
       'High-Speed Communication via gRPC Binary Multiplexing & Protobuf',
-      'Low-Overhead Go Transaction Engine',
-      'Distributed Cache & Idempotency Lock with Redis Cluster',
+      'Low-Overhead Go Transaction Engine with PostgreSQL & Redis',
+      'MinIO Document Storage & QR/PDF Processing Pipeline',
       'In-Transit Encryption (mTLS) & Transaction Consistency Audit Logs',
     ],
-    metrics: '5 Microservices • 50k+ RPS',
+    caseStudy: [
+      {
+        title: 'Centralized gRPC Backbone',
+        bullets: [
+          'Exposes strongly-typed Protocol Buffer contracts over gRPC for low-latency master-data and reference distribution.',
+          'Serves multiple downstream government services from a single authoritative source of truth.',
+        ],
+      },
+      {
+        title: 'Caching, Storage & Observability',
+        bullets: [
+          'Combines PostgreSQL persistence with Redis distributed caching and MinIO object storage for generated documents and QR assets.',
+          'Instrumented with Prometheus metrics and structured audit logging for transaction traceability.',
+        ],
+      },
+    ],
+    metrics: '5 Microservices • gRPC + Redis',
     repoUrl: '',
     liveUrl: '#',
     banner: '/portfolio_photos/gov-datahub.svg',
@@ -684,6 +730,186 @@ export const PROJECTS: ProjectItem[] = [
     ],
     metrics: '50+ Commits • Live Workspace',
     repoUrl: 'https://github.com/deriana/hyprland-personal-page',
+    liveUrl: '#',
+    banner: '',
+  },
+  {
+    id: 'gov-eis-dashboard',
+    name: 'Executive Information System (EIS)',
+    tagline: 'Read-Only Multi-Database Analytics & Dynamic Executive Dashboard Backend',
+    category: 'Backend & Cloud',
+    client: 'National Government Agency (Confidential)',
+    year: '2026',
+    status: 'Production',
+    nda: true,
+    stack: ['Golang', 'GoFiber', 'PostgreSQL', 'pgx', 'Redis', 'Docker'],
+    summary:
+      'A GoFiber and pgx analytical backend powering a 3-level dynamic executive dashboard across 6 isolated PostgreSQL databases and 5 core government services, complete with Redis caching, thread-safe in-memory fallback, and sensitive-column isolation.',
+    highlights: [
+      'Read-Only Multi-Database Scraping Across 6 PostgreSQL Sources',
+      'Dynamic 3-Level Analytics Hierarchy (Service → Module → Metric Widget)',
+      'YoY Executive KPI Aggregation & Cross-Database FK Lookup',
+      'Redis Cache Layer with In-Memory Fallback & Sensitive Column Filtering',
+    ],
+    metrics: '6 Databases • 5 Services',
+    repoUrl: '',
+    liveUrl: '#',
+    banner: '',
+  },
+  {
+    id: 'public-tte-verification',
+    name: 'Public TTE & PDF Verification Portal',
+    tagline: 'Stateless Ed25519 / AES QR Verification & PDF Inspection Service',
+    category: 'Backend & Cloud',
+    client: 'National Government Agency (Confidential)',
+    year: '2026',
+    status: 'Production',
+    nda: true,
+    stack: ['Golang', 'GoFiber', 'Ed25519 / AES', 'MinIO', 'pdfcpu', 'Altcha', 'React 18'],
+    summary:
+      'A stateless (no-DB) public electronic signature (TTE) and PDF verification portal built with GoFiber, Ed25519 asymmetric & AES-zlib token verification, fail-closed revocation list checks, MinIO PDF streaming, pdfcpu inspection, and Altcha proof-of-work protection.',
+    highlights: [
+      'Stateless Cryptographic QR Verification (Ed25519 Signature & AES + zlib)',
+      'Fail-Closed Revocation List Check (30s Hot-Reload) & Tamper Detection',
+      'MinIO Sandboxed PDF Streaming & Metadata Inspection via pdfcpu',
+      'Altcha Proof-of-Work Guard & 94%+ Unit Test Coverage',
+    ],
+    caseStudy: [
+      {
+        title: 'Stateless Cryptographic Verification',
+        bullets: [
+          'Decodes QR payloads using Ed25519 asymmetric signature verification and AES-zlib decryption without querying any production database.',
+          'Rejects tampered or malformed payloads immediately with structured tamper-alert responses.',
+        ],
+      },
+      {
+        title: 'Fail-Closed Revocation & Anti-Abuse',
+        bullets: [
+          'Checks decoded document/token IDs against a hot-reloaded revocation list (fail-closed if unreadable) so cancelled documents never appear valid.',
+          'Protects all PII-returning verification endpoints with ALTCHA proof-of-work challenges.',
+        ],
+      },
+      {
+        title: 'Sandboxed PDF Streaming',
+        bullets: [
+          'Streams verified PDFs directly from MinIO using short-lived doc-ref tokens with Content-Security-Policy: sandbox and pdfcpu metadata inspection.',
+        ],
+      },
+    ],
+    metrics: 'Stateless • Ed25519 + MinIO',
+    repoUrl: '',
+    liveUrl: '#',
+    banner: '',
+  },
+  {
+    id: 'orbiteam-mobile-hris',
+    name: 'Mobile HRIS & Geofenced Attendance API',
+    tagline: 'Java 21 & Spring Boot 4 Backend with gRPC Sync & Real-Time XMPP Notifications',
+    category: 'Enterprise HRIS',
+    client: 'National Government Agency (Confidential)',
+    year: '2026',
+    status: 'Production',
+    nda: true,
+    stack: ['Java 21', 'Spring Boot 4', 'gRPC', 'XMPP', 'PostgreSQL', 'MinIO'],
+    summary:
+      'Enterprise mobile HRIS backend supporting field personnel attendance, overnight standby reward claims, leave approvals, and real-time XMPP push notifications with gRPC master-data synchronization and Keycloak OAuth2/JWT security.',
+    highlights: [
+      'Java 21 & Spring Boot 4 REST + gRPC Microservice Architecture',
+      'Real-Time XMPP Notification Pipeline for Mobile Clients',
+      'Routine & Overnight Standby Attendance Validation Workflows',
+      'Keycloak OAuth2/JWT Authentication & MinIO Media Storage',
+    ],
+    metrics: 'Java 21 • gRPC + XMPP',
+    repoUrl: '',
+    liveUrl: '#',
+    banner: '',
+  },
+  {
+    id: 'gov-identity-owasp-migration',
+    name: 'Identity Cleansing & OWASP NIK Migration',
+    tagline: 'Multi-DB Identity Sync, Keycloak SSO Theme & HMAC-SHA256 Migration Pipelines',
+    category: 'DevOps & Cloud',
+    client: 'National Government Agency (Confidential)',
+    year: '2026',
+    status: 'Production',
+    nda: true,
+    stack: ['Python', 'PostgreSQL', 'Keycloak', 'HMAC-SHA256', 'SQL', 'Docker'],
+    summary:
+      'Large-scale multi-database identity reconciliation, custom Keycloak SSO theming with brute-force lockout notifications, and OWASP-compliant NIK HMAC-SHA256 hashing and re-encryption pipelines with deterministic dry-run and rollback SQL.',
+    highlights: [
+      'Multi-Database Identity Sync & Cleansing Pipelines (150+ Commits)',
+      'OWASP-Compliant NIK HMAC-SHA256 Migration with Rollback SQL',
+      'Custom Keycloak Realm Theme & Lockout Notifier Service',
+      'Automated Dry-Run Verification & Audit Trail Generation',
+    ],
+    metrics: '150+ Commits • Zero Data Loss',
+    repoUrl: '',
+    liveUrl: '#',
+    banner: '',
+  },
+  {
+    id: 'er-osint',
+    name: 'ER-OSINT: Entity Resolution & Fusion',
+    tagline: 'OSINT Tradecraft & Calibrated ML Entity Resolution Platform (UU PDP Ready)',
+    category: 'AI & Data Engineering',
+    client: 'Research & Open Source',
+    year: '2026',
+    status: 'Open Source',
+    stack: ['Python', 'Entity Resolution', 'OSINT', 'HMAC-SHA256', 'Correlation Clustering'],
+    summary:
+      'An Entity Resolution and Information Fusion research platform combining OSINT tradecraft (chain of custody, source hierarchy, fail-closed guards) with calibrated blocking, IDF-weighted features, correlation clustering, and UU PDP compliance.',
+    highlights: [
+      'Policy Gate with Source Allowlist & Hash-on-Ingest (HMAC-SHA256)',
+      'Indonesian Name, Title, Phonetic, E.164 & ISO-8601 Normalizer',
+      'Multi-Index Blocking, IDF Rarity Weighting & Hard Veto Clustering',
+      'Fail-Closed Forensics Agent & Redaction Audit Pipeline',
+    ],
+    metrics: 'Zero-Dep Core • UU PDP Ready',
+    repoUrl: 'https://github.com/nabildzr/er-osint',
+    liveUrl: '#',
+    banner: '',
+  },
+  {
+    id: 'kece-run-mobile',
+    name: 'KECE RUN Mobile',
+    tagline: 'Cross-Platform Running & Marathon Community App Built with Expo 57',
+    category: 'Mobile App',
+    client: 'KECE RUN Community',
+    year: '2026',
+    status: 'In Development',
+    stack: ['React Native', 'Expo 57', 'TypeScript', 'React 19', 'WebView'],
+    summary:
+      'Official mobile application for the KECE RUN running and marathon community built with React Native and Expo 57, featuring interactive race route maps, race category guides, mandatory gear checklists, and event history tracking.',
+    highlights: [
+      'Interactive Race Route Map & Long-Distance Safety Notices',
+      'Race Categories, Mandatory Gear & Event History Modules',
+      'Cross-Platform Delivery (Android, iOS & Web via Expo 57)',
+      'Type-Safe React 19 & TypeScript Architecture',
+    ],
+    metrics: 'Expo 57 • React Native',
+    repoUrl: 'https://github.com/Raguna633/kece-run-mobile-fe',
+    liveUrl: '#',
+    banner: '',
+  },
+  {
+    id: 'ai-short-skill-story',
+    name: 'AI Short Skill Story (/ai-story)',
+    tagline: 'Installable AI Agent Skill for <60s Indonesian Short-Form Storytelling',
+    category: 'AI & Machine Learning',
+    client: 'Open Source AI Skill',
+    year: '2026',
+    status: 'Open Source',
+    stack: ['Agent Skills', 'Prompt Engineering', 'Markdown', 'LLM Workflow'],
+    summary:
+      'An installable AI agent skill (npx skills add deriana/ai-short-skill-story) that crafts high-retention Indonesian short-form stories (<60 seconds) for YouTube Shorts, TikTok, and Instagram Reels from a single premise.',
+    highlights: [
+      'Installable via npx skills & Antigravity CLI (agy plugin)',
+      'Calibrated Word-Count Budget (~2.3–2.7 words/sec) for <60s Pacing',
+      '6-Part Narrative Arc with Anti-Cliché Hook Enforcement',
+      'Pure Markdown (.md) Story Draft Output',
+    ],
+    metrics: 'Open Source • Agent Skill',
+    repoUrl: 'https://github.com/deriana/ai-short-skill-story',
     liveUrl: '#',
     banner: '',
   },
