@@ -1,5 +1,4 @@
 import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
-import { flushSync } from 'react-dom';
 import {
   Briefcase,
   FileText,
@@ -434,58 +433,8 @@ export function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  const handleToggleColorMode = useCallback((e?: React.MouseEvent<HTMLElement>) => {
-    const toggle = () => setColorMode((m) => (m === 'dark' ? 'light' : 'dark'));
-
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const doc = document as Document & {
-      startViewTransition?: (cb: () => void) => { ready: Promise<void> };
-    };
-
-    if (!doc.startViewTransition || prefersReduced) {
-      toggle();
-      return;
-    }
-
-    const rect = e?.currentTarget?.getBoundingClientRect();
-    const x =
-      e?.clientX && e.clientX > 0
-        ? e.clientX
-        : rect
-          ? rect.left + rect.width / 2
-          : window.innerWidth / 2;
-    const y =
-      e?.clientY && e.clientY > 0
-        ? e.clientY
-        : rect
-          ? rect.top + rect.height / 2
-          : 24;
-    const endRadius = Math.hypot(
-      Math.max(x, window.innerWidth - x),
-      Math.max(y, window.innerHeight - y)
-    );
-
-    const transition = doc.startViewTransition(() => {
-      flushSync(toggle);
-    });
-
-    transition.ready.then(() => {
-      document.documentElement.animate(
-        {
-          clipPath: [
-            `circle(0px at ${x}px ${y}px)`,
-            `circle(${endRadius}px at ${x}px ${y}px)`,
-          ],
-        },
-        {
-          duration: 550,
-          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-          pseudoElement: '::view-transition-new(root)',
-        }
-      );
-    });
+  const handleToggleColorMode = useCallback(() => {
+    setColorMode((m) => (m === 'dark' ? 'light' : 'dark'));
   }, []);
 
   const handleEnterOs = useCallback(() => {

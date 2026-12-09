@@ -256,29 +256,39 @@ export const TerminalRiceWorkspace: React.FC<TerminalRiceWorkspaceProps> = ({
         const maxBarH = Math.max(20, h - 22);
 
         const beat = playing
-          ? 0.7 + 0.3 * Math.pow(Math.abs(Math.sin(t * 2.5)), 1.5)
-          : 0.55 + 0.25 * Math.sin(t * 1.6);
+          ? 0.65 + 0.35 * Math.pow(Math.abs(Math.sin(t * 2.4)), 1.6)
+          : 0;
 
         const grad = ctx.createLinearGradient(0, h, 0, 12);
-        grad.addColorStop(0, `${pal.swatches[4]}cc`);
-        grad.addColorStop(0.55, '#f4f4f5ee');
+        grad.addColorStop(0, `${pal.swatches[2]}88`);
+        grad.addColorStop(0.55, `${pal.swatches[4]}ee`);
         grad.addColorStop(1, '#ffffff');
         ctx.fillStyle = grad;
+        ctx.shadowColor = `${pal.swatches[3]}66`;
+        ctx.shadowBlur = playing ? 10 : 0;
 
         for (let i = 0; i < BAR_COUNT; i++) {
           const norm = i / (BAR_COUNT - 1);
-          const arch = 0.35 + 0.65 * Math.sin(norm * Math.PI * 0.92 + 0.12);
-          const w1 = Math.sin(t * (playing ? 4.2 : 2.1) + i * 0.42);
-          const w2 = Math.cos(t * (playing ? 2.6 : 1.3) - i * 0.27);
-          const w3 = Math.sin(t * (playing ? 6.1 : 3.2) + i * 0.65) * 0.4;
-          const energy = (w1 * 0.45 + w2 * 0.35 + w3 * 0.2 + 1) * 0.5;
-          const target = 10 + energy * arch * beat * maxBarH * (playing ? 0.95 : 0.68);
+          const arch = 0.35 + 0.65 * Math.sin(norm * Math.PI);
 
-          const stiffness = playing ? 0.2 : 0.11;
+          let target = 4;
+          if (playing) {
+            const wave1 = Math.sin(t * 3.8 + i * 0.34);
+            const wave2 = Math.cos(t * 2.1 - i * 0.21);
+            const wave3 = Math.sin(t * 5.7 + i * 0.52) * 0.45;
+            const energy = (wave1 * 0.45 + wave2 * 0.35 + wave3 * 0.2 + 1) * 0.5;
+            target = 8 + energy * arch * beat * (maxBarH - 8);
+          } else {
+            // Gentle idle breathing ripple matching bottom CavaVisualizer
+            const idle = (Math.sin(t * 1.4 + i * 0.25) + 1) * 0.5;
+            target = 4 + idle * 5 * arch;
+          }
+
+          const stiffness = playing ? 0.18 : 0.08;
           const damping = 0.72;
           const force = (target - heights[i]) * stiffness;
           velocities[i] = (velocities[i] + force) * damping;
-          heights[i] = Math.max(6, Math.min(maxBarH, heights[i] + velocities[i]));
+          heights[i] = Math.max(3, Math.min(maxBarH, heights[i] + velocities[i]));
 
           const barH = heights[i];
           const x = padX + i * (barW + gap);
