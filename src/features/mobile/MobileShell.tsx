@@ -205,8 +205,8 @@ export const MobileShell: React.FC<MobileShellProps> = ({
           <button
             onClick={onSwitchSimpleMode}
             className="p-1.5 rounded-full hover:bg-black/10 transition text-rose-400 hover:text-rose-300"
-            title="Exit Hyprland OS"
-            aria-label="Exit Hyprland OS"
+            title="Exit Workspace"
+            aria-label="Exit Workspace"
           >
             <Power className="w-4 h-4" />
           </button>
@@ -330,11 +330,12 @@ export const MobileShell: React.FC<MobileShellProps> = ({
                   ? `https://i.ytimg.com/vi/${currentTrack.videoId}/hqdefault.jpg`
                   : '')
               : '';
+            const isLightMode = colorMode === 'light';
             return (
               <div
                 onClick={() => setIslandExpanded(true)}
                 className="rice-card relative overflow-hidden p-3 flex flex-col justify-between gap-2 cursor-pointer"
-                style={musicThumb ? { color: '#ffffff' } : undefined}
+                style={musicThumb && !isLightMode ? { color: '#ffffff' } : undefined}
               >
                 {musicThumb && (
                   <>
@@ -346,7 +347,9 @@ export const MobileShell: React.FC<MobileShellProps> = ({
                     <div
                       className="absolute inset-0"
                       style={{
-                        background: `linear-gradient(to top, ${theme.swatches[0]}eb 15%, ${theme.swatches[0]}99 65%, ${theme.swatches[0]}73 100%)`,
+                        background: isLightMode
+                          ? 'linear-gradient(to top, rgba(252,252,253,0.92) 20%, rgba(252,252,253,0.75) 65%, rgba(252,252,253,0.58) 100%)'
+                          : `linear-gradient(to top, ${theme.swatches[0]}eb 15%, ${theme.swatches[0]}99 65%, ${theme.swatches[0]}73 100%)`,
                       }}
                     />
                   </>
@@ -354,12 +357,12 @@ export const MobileShell: React.FC<MobileShellProps> = ({
                 <div className="relative z-10 flex items-center justify-between">
                   <span
                     className={`flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider ${
-                      musicThumb ? 'text-white/85' : 'opacity-65'
+                      musicThumb && !isLightMode ? 'text-white/85' : 'opacity-65'
                     }`}
                   >
                     <Music
                       className={`w-3 h-3 shrink-0 ${isPlaying && currentTrack ? 'animate-pulse' : ''}`}
-                      style={{ color: theme.swatches[3] }}
+                      style={{ color: isLightMode ? theme.swatches[2] : theme.swatches[3] }}
                     />
                     Music
                   </span>
@@ -378,7 +381,11 @@ export const MobileShell: React.FC<MobileShellProps> = ({
                   <p className="text-xs font-extrabold truncate">
                     {currentTrack ? currentTrack.title : 'Select Music'}
                   </p>
-                  <p className={`text-[10px] truncate ${musicThumb ? 'text-white/75' : 'opacity-65'}`}>
+                  <p
+                    className={`text-[10px] truncate ${
+                      musicThumb && !isLightMode ? 'text-white/75' : 'opacity-65'
+                    }`}
+                  >
                     {currentTrack ? currentTrack.author : 'Tap to search'}
                   </p>
                 </div>

@@ -678,7 +678,7 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       'A personal portfolio website combining a monochrome editorial landing page with an interactive Hyprland-inspired desktop OS workspace featuring a window manager, terminal, file manager, and responsive mobile shell.',
     highlights: [
-      'Dual Mode: Clean Editorial Landing View & Interactive Hyprland OS',
+      'Dual Mode: Clean Editorial Landing View & Interactive Workspace',
       'Interactive Terminal, File Manager & Dynamic Theme Switcher',
       'Responsive Mobile Shell with Dynamic Island & Project Gallery',
     ],

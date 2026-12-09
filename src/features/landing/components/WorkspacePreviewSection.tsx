@@ -125,7 +125,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
               <button
                 type="button"
                 onClick={onBootToOs}
-                title="Boot into interactive Hyprland OS fullscreen"
+                title="Open interactive Workspace fullscreen"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-[14px] font-semibold transition-all duration-200 hover:brightness-110 active:scale-95 cursor-pointer shrink-0"
                 style={{
                   backgroundColor: theme.swatches[3],
@@ -138,7 +138,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                 ) : (
                   <Terminal className="w-[18px] h-[18px]" aria-hidden="true" />
                 )}
-                <span>Boot Hyprland OS</span>
+                <span>Open Workspace</span>
               </button>
             </div>
 
@@ -154,7 +154,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                   onBootToOs();
                 }
               }}
-              aria-label="Open interactive Hyprland OS fullscreen"
+              aria-label="Open interactive Workspace fullscreen"
               className="group relative rounded-3xl overflow-hidden border shadow-[0_24px_64px_rgba(0,0,0,0.55)] cursor-pointer select-none transition-transform duration-300 hover:scale-[1.006] focus-visible:outline-none focus-visible:ring-2"
               style={{
                 backgroundColor: hypr.frameBg,
@@ -277,7 +277,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                       { icon: Search, tip: 'Quick Search', cls: 'hidden sm:inline-flex', accent: false },
                       { icon: Sparkles, tip: 'Toggle Widgets', cls: 'hidden sm:inline-flex', accent: true },
                       { icon: ImageIcon, tip: 'Change Wallpaper', cls: 'hidden sm:inline-flex', accent: true },
-                      { icon: Power, tip: 'Exit Hyprland OS', cls: '', accent: true },
+                      { icon: Power, tip: 'Exit Workspace', cls: '', accent: true },
                       { icon: Sun, tip: 'Toggle Light / Dark', cls: 'hidden sm:inline-flex', accent: true },
                     ].map((item) => (
                       <span
@@ -840,7 +840,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                         Return to Landing Page
                       </span>
                     </span>
-                    <span className="sm:hidden text-[10px] opacity-85">Tap to Enter Hyprland OS</span>
+                    <span className="sm:hidden text-[10px] opacity-85">Tap to Enter Workspace</span>
                   </div>
                 </div>
               </div>
@@ -949,7 +949,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                         />
                         <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-black" />
                       </div>
-                      <div className="min-w-0 pb-0.5">
+                      <div className="min-w-0 pt-6 pb-0.5">
                         <p className="text-[11px] font-extrabold truncate leading-tight">
                           {PROFILE.fullName}
                         </p>
@@ -962,7 +962,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                       className="text-[9px] font-bold px-2 py-0.5 rounded-full shrink-0"
                       style={{ backgroundColor: theme.swatches[3], color: theme.swatches[0] }}
                     >
-                      About â†’
+                      About →
                     </span>
                   </div>
                 </div>
@@ -970,15 +970,16 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                 {/* Mobile 2-Col Widgets: Music + Weather */}
                 <div className="grid grid-cols-2 gap-2">
                   <div
-                    className="rounded-2xl p-2.5 flex flex-col justify-between gap-2 border relative overflow-hidden text-white"
+                    className="rounded-2xl p-2.5 flex flex-col justify-between gap-2 border relative overflow-hidden backdrop-blur-xl"
                     style={{
-                      backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 82%, transparent)`,
+                      backgroundColor: hypr.cardBg,
                       borderColor: isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.12)',
+                      color: hypr.text,
                     }}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="flex items-center gap-1 text-[9px] font-extrabold uppercase tracking-wider text-white/85">
-                        <Music className="w-2.5 h-2.5" style={{ color: theme.swatches[3] }} />
+                      <span className="flex items-center gap-1 text-[9px] font-extrabold uppercase tracking-wider opacity-70">
+                        <Music className="w-2.5 h-2.5" style={{ color: hypr.iconAccent }} />
                         Music
                       </span>
                       <span
@@ -990,7 +991,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                     </div>
                     <div>
                       <p className="text-[10px] font-extrabold truncate">{theme.trackTitle}</p>
-                      <p className="text-[9px] text-white/75 truncate">{theme.trackArtist}</p>
+                      <p className="text-[9px] opacity-70 truncate">{theme.trackArtist}</p>
                     </div>
                   </div>
 

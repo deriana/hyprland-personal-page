@@ -352,7 +352,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                 >
                   <Power className="w-3.5 h-3.5" />
                   <span className={`${tipClass} left-1/2 -translate-x-1/2`} style={tooltipStyle}>
-                    Exit OS
+                    Exit Workspace
                   </span>
                 </button>
                 <button
