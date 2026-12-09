@@ -27,6 +27,8 @@ import type { AppId } from '../../types/window';
 import type { MusicTrack } from './MusicModal';
 
 interface TopBarProps {
+  activeWorkspace: number;
+  onSelectWorkspace: (ws: number) => void;
   onOpenApp: (appId: AppId) => void;
   onOpenLauncher: () => void;
   theme: ThemePalette;
@@ -48,6 +50,8 @@ interface TopBarProps {
 }
 
 export const TopBar: React.FC<TopBarProps> = ({
+  activeWorkspace,
+  onSelectWorkspace,
   onOpenApp,
   onOpenLauncher,
   theme,
@@ -201,13 +205,61 @@ export const TopBar: React.FC<TopBarProps> = ({
         </div>
       </div>
 
-      {/* Center Island: Time & Date only */}
+      {/* Center Island: Workspace Tabs + Time & Date */}
       <div
-        className="pointer-events-auto justify-self-center flex items-center gap-2 px-3.5 py-1 rounded-full backdrop-blur-md shadow-lg"
+        className="pointer-events-auto justify-self-center flex items-center gap-2 px-2 py-1 rounded-full backdrop-blur-md shadow-lg"
         style={islandStyle}
       >
-        <span className="font-mono-code tracking-tight">{timeStr}</span>
-        <span className="hidden sm:inline-flex items-center gap-1 opacity-80">
+        <div
+          className="flex items-center gap-0.5 p-0.5 rounded-full"
+          style={{
+            backgroundColor:
+              colorMode === 'light' ? 'rgba(0, 0, 0, 0.06)' : 'rgba(255, 255, 255, 0.08)',
+          }}
+          role="tablist"
+          aria-label="Hyprland Workspaces"
+        >
+          {[
+            { id: 1, label: 'Desktop', shortcut: 'Alt+1' },
+            { id: 2, label: 'Terminal', shortcut: 'Alt+2' },
+          ].map((ws) => {
+            const isActive = activeWorkspace === ws.id;
+            return (
+              <button
+                key={ws.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => onSelectWorkspace(ws.id)}
+                title={`Workspace ${ws.id}: ${ws.label} (${ws.shortcut})`}
+                className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold transition-all duration-150 cursor-pointer"
+                style={
+                  isActive
+                    ? {
+                        backgroundColor: theme.swatches[3],
+                        color: theme.swatches[0],
+                        boxShadow: `0 2px 10px ${theme.swatches[3]}55`,
+                      }
+                    : {
+                        opacity: 0.72,
+                      }
+                }
+              >
+                <span className="font-mono-code text-[10px] opacity-80">{ws.id}</span>
+                <span>{ws.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <span
+          className="hidden sm:block w-px h-3.5 opacity-20"
+          style={{ backgroundColor: 'currentColor' }}
+          aria-hidden="true"
+        />
+
+        <span className="font-mono-code tracking-tight px-1">{timeStr}</span>
+        <span className="hidden md:inline-flex items-center gap-1 opacity-80 pr-1.5">
           <CalendarIcon className="w-3 h-3" />
           {dateStr}
         </span>

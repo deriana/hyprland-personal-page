@@ -14,6 +14,7 @@ import { CavaVisualizer } from '../features/workspace/CavaVisualizer';
 import { DesktopWidgets } from '../features/workspace/DesktopWidgets';
 import { HyprWindow } from '../features/workspace/HyprWindow';
 import type { MusicTrack } from '../features/workspace/MusicModal';
+import { TerminalRiceWorkspace } from '../features/workspace/TerminalRiceWorkspace';
 import { TopBar } from '../features/workspace/TopBar';
 import { WallpaperBackdrop } from '../features/workspace/WallpaperBackdrop';
 import defaultWallpaperImg from '../assets/wallpaper.webp';
@@ -101,9 +102,10 @@ export function App() {
   ]);
   const theme = themeHistory[themeHistory.length - 1];
 
-  const [activeWorkspace, setActiveWorkspace] = useState<number>(() =>
-    readStorage<number>(STORAGE_KEYS.workspace, 1)
-  );
+  const [activeWorkspace, setActiveWorkspace] = useState<number>(() => {
+    const saved = readStorage<number>(STORAGE_KEYS.workspace, 1);
+    return saved === 2 ? 2 : 1;
+  });
   const [colorMode, setColorMode] = useState<'light' | 'dark'>(() =>
     readStorage<'light' | 'dark'>(STORAGE_KEYS.colorMode, 'dark')
   );
@@ -564,12 +566,16 @@ export function App() {
 
   const openApp = useCallback(
     (appId: AppId) => {
+      const targetWorkspace = 1;
+      if (activeWorkspace !== targetWorkspace) {
+        setActiveWorkspace(targetWorkspace);
+      }
       setTopZ((z) => z + 1);
       const nextZ = topZ + 1;
 
       setWindows((prev) => {
         const existing = prev.find(
-          (w) => w.appId === appId && w.workspace === activeWorkspace
+          (w) => w.appId === appId && w.workspace === targetWorkspace
         );
         if (existing) {
           return prev.map((w) =>
@@ -585,7 +591,7 @@ export function App() {
         const isSmall = vw < 900;
         const w = isSmall ? Math.min(vw - 20, meta.width) : Math.min(meta.width, vw - 520);
         const h = Math.min(meta.height, vh - 140);
-        const offset = (prev.filter((x) => x.workspace === activeWorkspace).length % 5) * 24;
+        const offset = (prev.filter((x) => x.workspace === targetWorkspace).length % 5) * 24;
         const x = isSmall
           ? 10
           : Math.max(268, Math.round((vw - w) / 2) + offset - 20);
@@ -595,7 +601,7 @@ export function App() {
           id: `win-${appId}-${Date.now()}`,
           appId,
           title: meta.title,
-          workspace: activeWorkspace,
+          workspace: targetWorkspace,
           x,
           y,
           width: Math.max(320, w),
@@ -611,13 +617,13 @@ export function App() {
     [activeWorkspace, topZ]
   );
 
-  // Global keyboard shortcuts (Ctrl+K launcher, Alt+1..5 workspace)
+  // Global keyboard shortcuts (Ctrl+K launcher, Alt+1..2 workspace)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setLauncherOpen((o) => !o);
-      } else if (e.altKey && ['1', '2', '3', '4', '5'].includes(e.key)) {
+      } else if (e.altKey && (e.key === '1' || e.key === '2')) {
         e.preventDefault();
         setActiveWorkspace(Number(e.key));
       }
@@ -729,6 +735,8 @@ export function App() {
       ) : (
         <>
           <TopBar
+            activeWorkspace={activeWorkspace}
+            onSelectWorkspace={(ws) => setActiveWorkspace(ws === 2 ? 2 : 1)}
             onOpenApp={openApp}
             onOpenLauncher={() => setLauncherOpen(true)}
             theme={theme}
@@ -761,8 +769,13 @@ export function App() {
             />
           )}
 
-      {/* Windows Layer */}
-      {visibleWindows.map((win) => (
+      {/* Workspace 2: Full Terminal Rice (btop + cmatrix + cava) */}
+      {activeWorkspace === 2 && (
+        <TerminalRiceWorkspace theme={theme} isPlaying={isPlaying} />
+      )}
+
+      {/* Windows Layer (Workspace 1) */}
+      {activeWorkspace === 1 && visibleWindows.map((win) => (
         <HyprWindow
           key={win.id}
           win={win}
@@ -831,7 +844,7 @@ export function App() {
       {/* Floating Hyprland Dock (Bottom Center — auto-hides when maximized, reveals on bottom mouse hover) */}
       <div
         className={`fixed left-1/2 -translate-x-1/2 z-[60] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          hasMaximizedWindow ? 'bottom-4' : 'bottom-14'
+          hasMaximizedWindow || activeWorkspace === 2 ? 'bottom-3' : 'bottom-14'
         } ${
           isDockHidden ? 'translate-y-24 opacity-0 pointer-events-none' : 'translate-y-0 opacity-100'
         }`}
@@ -919,7 +932,9 @@ export function App() {
         </div>
       </div>
 
-      <CavaVisualizer theme={theme} isPlaying={isPlaying} currentTrack={currentTrack} />
+      {activeWorkspace === 1 && (
+        <CavaVisualizer theme={theme} isPlaying={isPlaying} currentTrack={currentTrack} />
+      )}
         </>
       )}
 

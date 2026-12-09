@@ -376,9 +376,9 @@ export const TerminalApp: React.FC<TerminalAppProps> = ({
 
   return (
     <div
-      className="h-full flex flex-col font-mono-code text-xs sm:text-[13px]"
+      className="h-full flex flex-col font-mono-code text-xs sm:text-[13px] backdrop-blur-md"
       style={{
-        backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 94%, #000)`,
+        backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 58%, transparent)`,
         color: theme.swatches[4],
       }}
       onClick={() => inputRef.current?.focus()}
