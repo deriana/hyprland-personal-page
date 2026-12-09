@@ -628,7 +628,7 @@ export function App() {
   return (
     <div
       onContextMenu={isMobile || viewMode === 'simple' ? undefined : handleDesktopContextMenu}
-      className="relative w-screen h-screen overflow-hidden"
+      className={`relative w-screen h-screen overflow-hidden${viewMode !== 'simple' ? ' hypr-section' : ''}`}
     >
       <WallpaperBackdrop theme={theme} wallpaperUrl={customWallpaperUrl} />
 

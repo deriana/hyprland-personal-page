@@ -155,7 +155,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = R
                 }
               }}
               aria-label="Open interactive Workspace fullscreen"
-              className="group relative rounded-3xl overflow-hidden border shadow-lg md:shadow-[0_24px_64px_rgba(0,0,0,0.55)] cursor-pointer select-none md:transition-transform md:duration-300 md:hover:scale-[1.006] focus-visible:outline-none focus-visible:ring-2"
+              className="hypr-section group relative rounded-3xl overflow-hidden border shadow-lg md:shadow-[0_24px_64px_rgba(0,0,0,0.55)] cursor-pointer select-none md:transition-transform md:duration-300 md:hover:scale-[1.006] focus-visible:outline-none focus-visible:ring-2"
               style={{
                 backgroundColor: hypr.frameBg,
                 borderColor: `color-mix(in srgb, ${theme.swatches[3]} 32%, transparent)`,

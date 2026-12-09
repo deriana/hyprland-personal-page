@@ -162,7 +162,7 @@ export const TerminalRiceWorkspace: React.FC<TerminalRiceWorkspaceProps> = ({
       const h = rect.height;
       if (w > 0 && h > 0) {
         ctx.clearRect(0, 0, w, h);
-        ctx.font = `600 ${fontSize}px "JetBrains Mono", ui-monospace, monospace`;
+        ctx.font = `600 ${fontSize}px "JetBrainsMono Nerd Font", ui-monospace, monospace`;
         ctx.textBaseline = 'top';
 
         const maxRows = Math.ceil(h / fontSize);
