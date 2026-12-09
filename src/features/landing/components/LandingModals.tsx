@@ -1,6 +1,13 @@
-import React from 'react';
-import { Code2, Download, ExternalLink, X } from 'lucide-react';
-import { PROFILE, PROJECTS, type ProjectItem } from '../../../data/portfolio';
+import React, { useEffect, useState } from 'react';
+import { Download, ExternalLink, X, ZoomIn } from 'lucide-react';
+import {
+  PROFILE,
+  PROJECTS,
+  getProjectExternalLinks,
+  type ProjectItem,
+} from '../../../data/portfolio';
+import { SocialIcon } from '../../../shared/components/BrandIcon';
+import { ImageLightbox } from '../../../shared/components/ImageLightbox';
 import { ProjectBanner } from '../../../shared/components/ProjectBanner';
 import { ProjectCaseStudy } from '../../../shared/components/ProjectCaseStudy';
 import {
@@ -24,9 +31,57 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
   neutral,
   onClose,
 }) => {
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+
+  useEffect(() => {
+    setLightboxOpen(false);
+  }, [project?.id]);
+
   if (!project) return null;
 
+  const externalLinks = getProjectExternalLinks(project);
+
+  const actionLinks = (
+    <div className="flex flex-wrap items-center gap-2">
+      {project.reportPdfUrl && (
+        <a
+          href={project.reportPdfUrl}
+          download
+          className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[12px] font-semibold transition-colors ${neutral.primaryBtn}`}
+        >
+          <Download className="w-4 h-4" aria-hidden="true" />
+          <span>Download PDF</span>
+        </a>
+      )}
+      {externalLinks.map((link, idx) => (
+        <a
+          key={link.url}
+          href={link.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[12px] transition-colors ${
+            idx === 0
+              ? `font-semibold ${neutral.primaryBtn}`
+              : `font-medium border ${neutral.elevated}`
+          }`}
+        >
+          <SocialIcon platform={link.platform} className="w-4 h-4" />
+          <span>{link.label}</span>
+          <ExternalLink className="w-3.5 h-3.5 opacity-80" aria-hidden="true" />
+        </a>
+      ))}
+      {(project.nda || (!project.reportPdfUrl && externalLinks.length === 0)) && (
+        <span
+          className={`inline-flex items-center px-3.5 py-1.5 rounded-full font-mono-code text-[11px] border ${neutral.elevated}`}
+        >
+          Private / NDA
+        </span>
+      )}
+    </div>
+  );
+
   return (
+    <>
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-sm"
       role="dialog"
@@ -38,21 +93,45 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
         className="glass-surface rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto neutral-scroll shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="relative aspect-video w-full overflow-hidden bg-[#121215]">
+        <div
+          className={`relative aspect-video w-full overflow-hidden bg-[#121215] ${
+            project.banner ? 'cursor-zoom-in group' : ''
+          }`}
+          onClick={() => {
+            if (project.banner) setLightboxOpen(true);
+          }}
+        >
           <ProjectBanner
             banner={project.banner}
             name={project.name}
             category={project.category}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
           />
           <div
             className={`absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t ${
               isLight ? 'from-white/85 to-transparent' : 'from-[#18181B]/85 to-transparent'
             }`}
           />
+          {project.banner && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setLightboxOpen(true);
+              }}
+              aria-label="Enlarge project image"
+              className={`absolute bottom-3 right-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border font-mono-code text-[10px] transition-opacity opacity-85 hover:opacity-100 cursor-pointer ${neutral.elevated}`}
+            >
+              <ZoomIn className="w-3 h-3" aria-hidden="true" />
+              <span>Enlarge</span>
+            </button>
+          )}
           <button
             type="button"
-            onClick={onClose}
+            onClick={(e) => {
+              e.stopPropagation();
+              onClose();
+            }}
             aria-label="Close project modal"
             className={`absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center border transition-colors cursor-pointer ${neutral.elevated}`}
           >
@@ -66,7 +145,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
               {project.status} • {project.year}
             </span>
             {project.nda && (
-              <span className="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 font-mono-code text-[11px] font-semibold text-amber-200">
+              <span className="px-3 py-1 rounded-full bg-amber-950/90 md:backdrop-blur-md border border-amber-400/50 font-mono-code text-[11px] font-semibold text-amber-200">
                 NDA • Confidential
               </span>
             )}
@@ -89,6 +168,14 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
             <p className={`text-[13px] font-mono-code mt-1 ${neutral.textMuted}`}>
               {project.tagline}
             </p>
+          </div>
+
+          {/* Quick Repository / HuggingFace / Live Links at Top */}
+          <div className={`pb-4 border-b flex flex-wrap items-center justify-between gap-3 ${neutral.borderSubtle}`}>
+            {actionLinks}
+            <span className={`font-mono-code text-[12px] ${neutral.textMuted}`}>
+              {project.metrics}
+            </span>
           </div>
 
           <p className={`text-[14px] leading-[22px] ${neutral.textSecondary}`}>{project.summary}</p>
@@ -130,59 +217,16 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
               </span>
             ))}
           </div>
-
-          <div className={`pt-4 border-t flex flex-wrap items-center justify-between gap-3 ${neutral.borderSubtle}`}>
-            <span className={`font-mono-code text-[12px] ${neutral.textMuted}`}>
-              {project.metrics}
-            </span>
-            <div className="flex flex-wrap items-center gap-2.5">
-              {project.reportPdfUrl && (
-                <a
-                  href={project.reportPdfUrl}
-                  download
-                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[12px] font-semibold transition-colors ${neutral.primaryBtn}`}
-                >
-                  <Download className="w-4 h-4" aria-hidden="true" />
-                  <span>Download PDF</span>
-                </a>
-              )}
-              {project.repoUrl && (
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[12px] font-medium border transition-colors ${neutral.elevated}`}
-                >
-                  <Code2 className="w-4 h-4" aria-hidden="true" />
-                  <span>GitHub</span>
-                </a>
-              )}
-              {project.liveUrl && project.liveUrl !== '#' && (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[12px] font-semibold transition-colors ${neutral.primaryBtn}`}
-                >
-                  <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                  <span>Live Demo</span>
-                </a>
-              )}
-              {(project.nda ||
-                (!project.reportPdfUrl &&
-                  !project.repoUrl &&
-                  (!project.liveUrl || project.liveUrl === '#'))) && (
-                <span
-                  className={`inline-flex items-center px-3.5 py-1.5 rounded-full font-mono-code text-[11px] border ${neutral.elevated}`}
-                >
-                  Private / NDA
-                </span>
-              )}
-            </div>
-          </div>
         </div>
       </div>
     </div>
+    <ImageLightbox
+      src={lightboxOpen && project.banner ? project.banner : null}
+      alt={project.name}
+      title={`${project.name} — ${project.category} (${project.year})`}
+      onClose={() => setLightboxOpen(false)}
+    />
+    </>
   );
 };
 

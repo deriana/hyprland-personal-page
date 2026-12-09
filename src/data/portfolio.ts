@@ -100,6 +100,47 @@ export function matchesProjectCategory(
   return CATEGORY_GROUP_MAP[project.category] === filter;
 }
 
+export const PROJECT_VISIBILITY_FILTERS = ['All', 'Personal', 'NDA'] as const;
+
+export type ProjectVisibilityFilter = (typeof PROJECT_VISIBILITY_FILTERS)[number];
+
+export function matchesProjectVisibility(
+  project: ProjectItem,
+  visibility: ProjectVisibilityFilter
+): boolean {
+  if (visibility === 'All') return true;
+  if (visibility === 'NDA') return Boolean(project.nda);
+  return !project.nda;
+}
+
+export interface ProjectExternalLink {
+  url: string;
+  label: string;
+  platform: 'GitHub' | 'Hugging Face';
+}
+
+export function getProjectExternalLinks(project: ProjectItem): ProjectExternalLink[] {
+  const links: ProjectExternalLink[] = [];
+  const seen = new Set<string>();
+
+  const pushUrl = (url: string, fallbackLabel: string) => {
+    if (!url || url === '#' || seen.has(url)) return;
+    if (url.includes('huggingface.co')) {
+      seen.add(url);
+      links.push({ url, label: 'Hugging Face', platform: 'Hugging Face' });
+      return;
+    }
+    if (url.includes('github.com')) {
+      seen.add(url);
+      links.push({ url, label: fallbackLabel, platform: 'GitHub' });
+    }
+  };
+
+  pushUrl(project.repoUrl, 'GitHub');
+  pushUrl(project.liveUrl, 'GitHub (Frontend)');
+  return links;
+}
+
 export const PROJECTS: ProjectItem[] = [
   {
     id: 'national-simpeg',
@@ -107,7 +148,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: 'Nationwide Civil Personnel, Attendance & Work Unit Management (Confidential)',
     category: 'GovTech & HRIS',
     client: 'National Government Agency (Confidential)',
-    year: '2026',
+    year: 'Jun – Dec 2026',
     status: 'Production',
     nda: true,
     stack: ['Java 21', 'Spring Boot 4', 'PostgreSQL', 'Redis', 'gRPC', 'Keycloak', 'Docker'],
@@ -150,24 +191,24 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'ruriru-companion',
     name: 'Ruriru Companion',
-    tagline: 'Open-Source Live2D AI Desktop Companion Built with Tauri v2 & Rust',
+    tagline: 'Dual-Window Live2D AI Desktop Pet & Control Center Built with Tauri v2, Rust & PIXI.js',
     category: 'Desktop & AI',
     client: 'Open Source AI',
-    year: '2026',
+    year: 'Nov 2026',
     status: 'Open Source',
-    stack: ['Tauri v2', 'Rust', 'React 18', 'TypeScript', 'PIXI.js v7', 'Live2D', 'Ollama'],
+    stack: ['Tauri v2', 'Rust', 'React 18', 'TypeScript', 'PIXI.js v7', 'Live2D', 'SQLite', 'Ollama'],
     summary:
-      'A cross-platform Live2D AI desktop companion built on Tauri v2 and Rust, combining PIXI.js v7 rendering, Live2D Cubism 4/5/6 Core, and local Ollama LLM integration with strict Indonesian and English language isolation.',
+      'A cross-platform open-source Live2D AI desktop companion built with Tauri v2, Rust, React 18, and PIXI.js v7 (Cubism 3/4/5/6). Features a dual-window architecture (transparent always-on-top pet overlay + separate Control Center), encrypted SQLite storage, custom model library & Live2D editor, interactive mouse/petting reactions, scheduled reminders, Hyprland IPC tracking on Linux Wayland, and local Ollama LLM + lip-sync foundations.',
     highlights: [
-      'Native Desktop Shell Powered by Tauri v2 & Rust Backend',
-      'Interactive Live2D Cubism Character Rendering via PIXI.js v7',
-      'Local Ollama LLM Integration with ID/EN Language Mode Isolation',
-      'pnpm Monorepo Architecture with Audio & Expression Pipeline',
+      'Dual-Window Architecture: Transparent Always-On-Top Pet Overlay & Separate Control Center',
+      'Character Library, Live2D Editor, Persona & Traits + Encrypted SQLite Storage',
+      'Natural Eye/Head Tracking (incl. Hyprland IPC Unix Socket), Pet/Stroke Reactions & Scheduled Reminders',
+      'Local Ollama Streaming Chat (ID/EN), Voice & Lip-Sync (ParamMouthOpenY) + System Tray Click-Through',
     ],
-    metrics: '106 Commits • Tauri v2 + Rust',
+    metrics: 'Tauri v2 + Rust • Dual-Window Live2D',
     repoUrl: 'https://github.com/deriana/dekstop-pet-ai',
     liveUrl: '#',
-    banner: '',
+    banner: '/portfolio_photos/ruriru-companion.jpg',
   },
   {
     id: 'hf-nekopara-qwen25-3b',
@@ -175,7 +216,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: 'Fine-Tuned Text-Generation LLM for Character Dialogue (HuggingFace)',
     category: 'AI & Machine Learning',
     client: 'HuggingFace Model',
-    year: '2026',
+    year: 'Dec 2026',
     status: 'Open Source',
     stack: ['Qwen 2.5 3B', 'Fine-Tuning', 'Text Generation', 'HuggingFace'],
     summary:
@@ -189,7 +230,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: '200+ Downloads • Qwen 2.5 3B',
     repoUrl: 'https://huggingface.co/deryana/nekopara-qwen2.5-3b',
     liveUrl: 'https://huggingface.co/deryana/nekopara-qwen2.5-3b',
-    banner: '',
+    banner: '/portfolio_photos/nekopara-qwen25-3b.svg',
   },
   {
     id: 'k8s-dmz-lab',
@@ -197,7 +238,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: '3-Node Kubernetes Cluster Lab with DMZ Isolation & GitOps SealedSecrets',
     category: 'DevOps & Cloud',
     client: 'Infrastructure Lab',
-    year: '2026',
+    year: 'Nov 2026',
     status: 'Open Source',
     stack: ['Kubernetes', 'K3s', 'HAProxy', 'SealedSecrets', 'Linux', 'GitOps'],
     summary:
@@ -211,91 +252,29 @@ export const PROJECTS: ProjectItem[] = [
     metrics: '3-Node K3s • HAProxy DMZ',
     repoUrl: 'https://github.com/deriana/devops-k8s-company-architecture',
     liveUrl: '#',
-    banner: '',
-  },
-  {
-    id: 'linux-incident-response',
-    name: 'Linux Server Incident Response & Web Defacement Hardening',
-    tagline:
-      'Forensic investigation, webshell eradication, and system hardening for a compromised production web server.',
-    category: 'Backend & Cloud',
-    client: 'Production Server Recovery',
-    year: '2026',
-    status: 'Production',
-    nda: true,
-    stack: ['Linux', 'Nginx', 'Security', 'Shell', 'Hardening'],
-    summary:
-      'End-to-end incident response, live forensic triage, webshell eradication, and Nginx/Linux hardening executed on a compromised production web server—restoring clean service with zero data loss.',
-    highlights: [
-      'Live Process, Socket & Cronjob Triage Without Destructive Downtime',
-      'Timeline-Based Webshell Hunting & Access Log Correlation',
-      'Full Credential Rotation (.env, DB, SSH) & Strict Least-Privilege Permissions',
-      'Nginx Script-Execution Lockdown + UFW & Fail2ban Perimeter Hardening',
-    ],
-    caseStudy: [
-      {
-        title: 'Incident Overview & Triage',
-        bullets: [
-          'Detected anomalous CPU/network spikes on the production Linux host and immediately isolated suspicious worker activity.',
-          'Inspected active processes (ps aux), unexpected outbound/listening sockets (ss -tulnp), and unauthorized persistence via cronjobs (crontab -l).',
-        ],
-        command:
-          'ps aux --sort=-%cpu | head -n 15\nss -tulnp | grep -E "ESTAB|LISTEN"\ncrontab -l && ls -la /etc/cron.*',
-      },
-      {
-        title: 'Forensic & Webshell Hunting',
-        bullets: [
-          'Traced files created or modified within the compromise window across web roots using timestamp-filtered find queries.',
-          'Correlated suspicious POST requests in Nginx access logs with hidden obfuscated PHP/shell backdoors inside upload directories.',
-        ],
-        command:
-          'find /var/www -type f -mtime -3 -printf "%TY-%Tm-%Td %TH:%TM %p\\n"\ngrep -rnE "eval\\(|base64_decode|shell_exec" /var/www/',
-      },
-      {
-        title: 'Eradication & Hardening',
-        bullets: [
-          'Purged all malicious webshell payloads and rotated all sensitive credentials (.env secrets, database passwords, and SSH keys).',
-          'Locked down file ownership/permissions (chown/chmod), disabled PHP/script execution in public upload directories via Nginx, and enforced UFW + Fail2ban rules.',
-        ],
-        command:
-          'chown -R www-data:www-data /var/www/app && find /var/www/app -type d -exec chmod 750 {} +\nufw default deny incoming && ufw allow 22,80,443/tcp && ufw enable\nsystemctl enable --now fail2ban',
-      },
-      {
-        title: 'Outcome & Prevention',
-        bullets: [
-          'Achieved full production recovery with zero database or user data loss and restored clean HTTP/TLS traffic.',
-          'Established file-integrity checks, least-privilege service isolation, and repeatable hardening runbooks to prevent re-infection.',
-        ],
-      },
-    ],
-    metrics: 'Zero Data Loss • Full Recovery',
-    repoUrl: '',
-    liveUrl: '#',
-    reportPdfUrl: '/reports/Linux_Incident_Response_Case_Study.pdf',
-    banner: '/portfolio_photos/linux-incident-response.webp',
-  },
+    banner: '/portfolio_photos/k8s-dmz-lab.svg',
+  },
   {
     id: 'wangsa-tea',
-    name: 'Wangsa Tea',
-    tagline: 'Export Platform & Artisan Tea Catalog for Local SMEs',
+    name: 'Warisan Wangsa',
+    tagline: 'Export Platform & Nusantara Spice & Agricultural Commodity Catalog',
     category: 'E-Commerce & Export',
-    client: 'Wangsa Tea Nusantara',
+    client: 'Wangsa — Warisan Tanah Nusantara',
     year: '2026',
     status: 'Production',
     stack: ['Next.js', 'React', 'Laravel', 'PostgreSQL', 'Tailwind CSS'],
     summary:
-      'A web platform empowering Indonesian artisan tea producers to reach global export markets, featuring a curated product catalog, container freight estimator, and commodity quality certification verification.',
+      'A bilingual (ID/EN) export platform empowering Indonesian spice and agricultural producers to reach global markets, featuring a curated commodity catalog (cloves, nutmeg, vanilla, cocoa, tea, mace, cardamom, ginger) and direct WhatsApp B2B export inquiry.',
     highlights: [
-      'Digital Artisan Tea Catalog (White, Green, Black, Oolong)',
-      'B2B Export Order Inquiry & Container Volume Negotiation',
-      'Export Logistics & Freight Cost Estimator',
+      'Curated Nusantara Spice & Commodity Catalog (Export-Grade)',
+      'Bilingual ID/EN Experience with Direct WhatsApp B2B Inquiry',
+      'Export Logistics & Container Volume Consultation',
       'Quality Certification Traceability (Halal, BPOM, Organic)',
-      'Multi-Currency Invoicing & International Payment Support',
     ],
     metrics: '100+ Farmers • Global Market',
     repoUrl: '',
     liveUrl: '#',
-    banner: '/portfolio_photos/wangsa-tea.webp',
+    banner: '/portfolio_photos/warisan-wangsa.jpg',
   },
   {
     id: 'ai-chat-voice-vision',
@@ -303,7 +282,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: 'Open-Source AI Companion with Qwen 2.5B & Kokoro TTS',
     category: 'AI & Machine Learning',
     client: 'Open Source AI',
-    year: '2026',
+    year: 'Oct 2026',
     status: 'Open Source',
     stack: ['Qwen 2.5B', 'Kokoro TTS', 'WebRTC', 'Python', 'React'],
     summary:
@@ -317,7 +296,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: '< 300ms Latency • Kokoro 82M',
     repoUrl: 'https://github.com/deriana/my-bini-gweh',
     liveUrl: '#',
-    banner: '/portfolio_photos/ai-chat-waifu.webp',
+    banner: '/portfolio_photos/ai-chat-voice-vision.jpg',
   },
   {
     id: 'neuro-learn',
@@ -325,7 +304,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: 'Self-Paced Learning Platform Powered by Fine-Tuned AI',
     category: 'AI & Machine Learning',
     client: 'Neuro Learn',
-    year: '2026',
+    year: 'Oct 2025',
     status: 'Featured',
     stack: ['React', 'FastAPI', 'Python', 'LLM', 'Tailwind CSS'],
     summary:
@@ -339,27 +318,27 @@ export const PROJECTS: ProjectItem[] = [
     metrics: '100% Local • < 400ms',
     repoUrl: 'https://github.com/deriana/ai-e-learning',
     liveUrl: '#',
-    banner: '/portfolio_photos/neuro-learn.webp',
+    banner: '/portfolio_photos/neuro-learn.png',
   },
   {
     id: 'garment-oms',
-    name: 'Garment & Order Management',
-    tagline: 'End-to-End Apparel Production & Order Management System',
-    category: 'ERP & Manufacturing',
-    client: 'Textile Manufacturing',
-    year: '2025',
+    name: 'Apparel Store & Order Management',
+    tagline: 'Clothing Store Operations, Ordering & Full Transaction Reporting System',
+    category: 'Web & Business',
+    client: 'Apparel Retail Store (Confidential)',
+    year: 'Aug – Sep 2025',
     status: 'Production',
     nda: true,
-    stack: ['Laravel', 'PHP', 'MySQL', 'ERP', 'Tailwind CSS'],
+    stack: ['Laravel', 'PHP', 'MySQL', 'POS', 'Tailwind CSS'],
     summary:
-      'An end-to-end garment manufacturing operations system tracking production orders from cutting, sewing, and QC to shipping, alongside raw fabric and accessory inventory management.',
+      'An end-to-end clothing store management system handling apparel inventory, customer order processing, cashier checkout, and comprehensive reports for every transaction across the store.',
     highlights: [
-      'Production Stage Tracking (Cutting, Sewing, QC, Packing)',
-      'Raw Fabric & Accessory Inventory Control',
-      'Automated Delivery Notes & Shipping Label Generation',
-      'Financial Reporting & Profit Margin per Purchase Order',
+      'Clothing Store Inventory & Size/Variant Stock Management',
+      'Customer Order Processing, Reservations & Fulfillment Tracking',
+      'Comprehensive Store Transaction Ledger & Daily/Monthly Sales Reports',
+      'Profit Margin, Expense & Cashier Settlement Reporting',
     ],
-    metrics: '100% Real-Time • +45% Speed',
+    metrics: '100% Real-Time • Full Store Reports',
     repoUrl: '',
     liveUrl: '#',
     banner: '/portfolio_photos/garment-oms.svg',
@@ -370,7 +349,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: 'Hospital Information System & Electronic Medical Records (EMR)',
     category: 'HealthTech',
     client: 'Integrated Healthcare',
-    year: '2025',
+    year: 'Jun – Jul 2025',
     status: 'Production',
     nda: true,
     stack: ['Laravel', 'PHP', 'PostgreSQL', 'SIMRS', 'HealthTech'],
@@ -393,7 +372,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: 'Integrated Palm Oil Harvest & Mill Logistics Platform',
     category: 'AgriTech & Logistics',
     client: 'Agro Enterprise',
-    year: '2025',
+    year: 'Jun – Jul 2025',
     status: 'Production',
     nda: true,
     stack: ['Laravel', 'PHP', 'MySQL', 'REST API', 'Supply Chain'],
@@ -412,39 +391,38 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'banking-cashflow',
-    name: 'Intercompany Banking Cash Flow',
-    tagline: 'Intercompany Cash Flow & Liquidity Ledger for Banking Subsidiaries',
+    name: 'Banking Operations Portal Modernization',
+    tagline: 'Legacy Laravel-to-Go Microservices Remake for Internal Banking Operations (Confidential)',
     category: 'FinTech & Banking',
-    client: 'National Banking Group (Confidential)',
-    year: '2026',
+    client: 'Regional Banking Institution (Confidential)',
+    year: 'Apr – Jun 2026',
     status: 'Production',
     nda: true,
-    stack: ['Golang', 'PostgreSQL', 'Redis', 'REST API', 'Docker', 'Microservices'],
+    stack: ['Golang', 'gRPC', 'PostgreSQL', 'Redis', 'React', 'TypeScript', 'Docker'],
     summary:
-      'An enterprise backend system for tracking and reconciling working capital flows between a national bank and its subsidiaries using Go microservices and ACID-compliant PostgreSQL.',
+      'A full-scale modernization and re-architecture of a legacy Laravel banking internal operations portal into a high-throughput Go microservices and React/TypeScript platform, delivering stronger concurrency, ACID-compliant PostgreSQL ledgers, and sub-15ms API latency.',
     highlights: [
-      'Multi-Entity Financial Ledger for Parent-to-Subsidiary Cash Flows',
-      'Automated Liquidity Threshold Validation & Daily Settlement',
-      'High-Throughput Backend Built with Go Microservices',
-      'ACID PostgreSQL Storage with Redis Idempotency Locks',
-      'Consolidated Financial Reporting & Regulatory Audit Trail',
+      'Legacy Laravel Monolith Re-Architected into Go Microservices',
+      'Modern React + TypeScript Internal Operations & Reporting Dashboard',
+      'ACID-Compliant PostgreSQL Ledger with Redis Idempotency & Caching',
+      'gRPC Inter-Service Communication, RBAC & Regulatory Audit Trail',
     ],
-    metrics: '99.99% Reconciliation • < 15ms',
+    metrics: 'Laravel → Go Remake • < 15ms',
     repoUrl: '',
     liveUrl: '#',
     banner: '/portfolio_photos/banking-cashflow.svg',
   },
   {
     id: 'enterprise-hris-ujikom',
-    name: 'Enterprise HRIS Platform',
+    name: 'Enterprise HRIS Platform (Ujikom)',
     tagline: 'Headless HRIS Backend API (Laravel 12) & React 19 TypeScript SPA',
     category: 'Enterprise HRIS',
-    client: 'Open Source HRIS',
-    year: '2026',
-    status: 'Production',
+    client: 'Vocational Competency Exam (Ujikom) • School Capstone',
+    year: 'Jan 2026',
+    status: 'Open Source',
     stack: ['Laravel 12', 'PHP', 'React 19', 'TypeScript', 'REST API', 'MySQL'],
     summary:
-      'A decoupled Human Resource Information System (HRIS) pairing a headless Laravel 12 RESTful API with a React 19 TypeScript SPA, covering employee lifecycle management, daily attendance, leave requests, payroll processing, and internal ticketing.',
+      'Built as a school vocational competency exam (Ujikom) capstone project — a decoupled Human Resource Information System (HRIS) pairing a headless Laravel 12 RESTful API with a React 19 TypeScript SPA, covering employee lifecycle management, daily attendance, leave requests, payroll processing, and internal ticketing.',
     highlights: [
       'Headless Laravel 12 REST API with Role-Based Access Control (RBAC)',
       'React 19 + TypeScript Frontend with FullCalendar & Modular Dashboard',
@@ -454,29 +432,29 @@ export const PROJECTS: ProjectItem[] = [
     metrics: '190+ Commits • Laravel + React 19',
     repoUrl: 'https://github.com/deriana/ujikom-backend-laravel',
     liveUrl: 'https://github.com/deriana/ujikom-frontend-react',
-    banner: '',
+    banner: '/portfolio_photos/hris-system.png',
   },
   {
     id: 'jlptmaster',
     name: 'JLPTMaster',
-    tagline: 'Offline-First JLPT N4 & N3 Study App with Live2D & VOICEVOX',
+    tagline: 'Offline-First JLPT N4 & N3 Study App with Real-Time Japanese Video/Audio Transcription',
     category: 'Fullstack & AI',
     client: 'Personal Open Source',
-    year: '2026',
+    year: 'Nov 2026',
     status: 'Featured',
-    stack: ['Golang', 'Gin', 'SQLite', 'React 19', 'TypeScript', 'VOICEVOX', 'Ollama'],
+    stack: ['Golang', 'Gin', 'SQLite', 'React 19', 'TypeScript', 'Faster-Whisper', 'VOICEVOX', 'Ollama'],
     summary:
-      'An offline-first Japanese language study platform (JLPT N4 & N3) powered by a Go Clean Architecture backend, OpenJLPT SQLite dataset, VOICEVOX TTS bridge, and a React 19 + Shadcn Admin frontend with Live2D avatar integration.',
+      'An offline-first Japanese language study platform (JLPT N4 & N3) powered by a Go Clean Architecture backend and React 19 frontend (built with frontend collaboration from github.com/nans30). Features real-time SSE Japanese video/audio-to-text transcription via Faster-Whisper—turning raw Japanese dialogue into timestamped transcripts, N5/N4/N3 vocabulary breakdowns, .srt subtitles, and one-click sentence mining with original .wav audio.',
     highlights: [
+      'Real-Time Japanese Video/Audio-to-Text Transcription via Faster-Whisper & SSE Streaming',
+      'Instant Sentence Mining with Original .wav Audio Clips, .srt Export & N5/N4/N3 Tokenization',
       'Go (Gin) Modular Clean Architecture & OpenJLPT SQLite Dataset',
-      'Windows VOICEVOX TTS Bridge & Local AI Tutor via Ollama',
-      'React 19 + TypeScript + Shadcn Admin + Live2D Cubism Frontend',
-      'Flashcards, Kanji/Vocabulary Quizzes & Subtitle Tokenization',
+      'Windows VOICEVOX TTS Bridge, Local AI Tutor (Ollama) & Live2D Cubism Frontend (feat. @nans30)',
     ],
-    metrics: 'Go + React 19 • Offline-First',
+    metrics: 'Go + React 19 • Faster-Whisper SSE',
     repoUrl: 'https://github.com/deriana/jlpt-be',
     liveUrl: 'https://github.com/deriana/jlpt-fe',
-    banner: '',
+    banner: '/portfolio_photos/jlptmaster.jpg',
   },
   {
     id: 'maple-car-diagnostic',
@@ -484,7 +462,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: 'Multi-Module Android Vehicle Diagnostics App via Bluetooth OBD2',
     category: 'Mobile & IoT',
     client: 'Automotive Tech',
-    year: '2026',
+    year: 'Oct 2026',
     status: 'Open Source',
     stack: ['Kotlin', 'Android', 'Bluetooth', 'OBD2 ECU', 'Clean Architecture'],
     summary:
@@ -505,7 +483,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: 'Game Audio Extraction & GPT-SoVITS Voice Cloning Dataset Pipeline',
     category: 'AI & Data Engineering',
     client: 'Open Source AI',
-    year: '2026',
+    year: 'Dec 2026',
     status: 'Open Source',
     stack: ['Python', 'GPT-SoVITS', 'Librosa', 'SoundFile', 'Dataset Pipeline'],
     summary:
@@ -520,7 +498,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: '14,418 Clips • 7 Titles',
     repoUrl: 'https://github.com/deriana/nekopara-datasets-builder',
     liveUrl: 'https://huggingface.co/datasets/deryana/nekopara-jp-en-speech',
-    banner: '',
+    banner: '/portfolio_photos/nekopara-dataset-builder.svg',
   },
   {
     id: 'hf-ruriru-qwen25-3b-lora',
@@ -528,7 +506,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: 'Fine-Tuned Qwen 2.5 3B LoRA Adapter for Ruriru Persona (HuggingFace)',
     category: 'AI & Machine Learning',
     client: 'HuggingFace Model',
-    year: '2026',
+    year: 'Dec 2026',
     status: 'Open Source',
     stack: ['Qwen 2.5 3B', 'LoRA', 'Fine-Tuning', 'LLM', 'HuggingFace'],
     summary:
@@ -541,7 +519,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: '3B Params LoRA • HuggingFace',
     repoUrl: 'https://huggingface.co/deryana/ruriru-qwen2.5-3b-lora',
     liveUrl: 'https://huggingface.co/deryana/ruriru-qwen2.5-3b-lora',
-    banner: '',
+    banner: '/portfolio_photos/ruriru-qwen25-3b-lora.svg',
   },
   {
     id: 'gov-datahub',
@@ -549,7 +527,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: 'Central Transaction & Data Exchange Backbone Across 5 Microservices',
     category: 'Distributed Systems',
     client: 'Government Ecosystem (Confidential)',
-    year: '2026',
+    year: 'Jul – Dec 2026',
     status: 'Featured',
     nda: true,
     stack: ['Golang', 'gRPC', 'Protobuf', 'PostgreSQL', 'Redis', 'MinIO', 'Kubernetes'],
@@ -589,7 +567,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: 'Neural Text-to-Speech (TTS) Voice Cloning Model on HuggingFace',
     category: 'AI & Machine Learning',
     client: 'HuggingFace Model',
-    year: '2026',
+    year: 'Dec 2026',
     status: 'Open Source',
     stack: ['GPT-SoVITS', 'Voice Cloning', 'TTS', 'PyTorch', 'HuggingFace'],
     summary:
@@ -603,7 +581,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: 'GPT-SoVITS • Neural TTS',
     repoUrl: 'https://huggingface.co/deryana/nekopara-gpt-sovits',
     liveUrl: 'https://huggingface.co/deryana/nekopara-gpt-sovits',
-    banner: '',
+    banner: '/portfolio_photos/nekopara-gpt-sovits.svg',
   },
   {
     id: 'hf-nekopara-jp-en-speech',
@@ -611,7 +589,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: 'Bilingual (JP/EN) Speech Audio Dataset Extracted from Game Assets',
     category: 'AI & Data Engineering',
     client: 'HuggingFace Dataset',
-    year: '2026',
+    year: 'Dec 2026',
     status: 'Open Source',
     stack: ['Dataset', 'Speech Audio', 'Japanese', 'English', 'HuggingFace'],
     summary:
@@ -625,7 +603,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: '210+ Downloads • Speech Dataset',
     repoUrl: 'https://huggingface.co/datasets/deryana/nekopara-jp-en-speech',
     liveUrl: 'https://huggingface.co/datasets/deryana/nekopara-jp-en-speech',
-    banner: '',
+    banner: '/portfolio_photos/nekopara-jp-en-speech.svg',
   },
   {
     id: 'hf-nekopara-chat-pairs',
@@ -633,7 +611,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: 'Structured Instruction & Conversational Pairs Dataset for LLM Fine-Tuning',
     category: 'AI & Data Engineering',
     client: 'HuggingFace Dataset',
-    year: '2026',
+    year: 'Dec 2026',
     status: 'Open Source',
     stack: ['Dataset', 'Instruction Tuning', 'JSONL', 'LLM', 'HuggingFace'],
     summary:
@@ -647,7 +625,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: 'SFT Chat Pairs • HuggingFace',
     repoUrl: 'https://huggingface.co/datasets/deryana/nekopara-chat-pairs',
     liveUrl: 'https://huggingface.co/datasets/deryana/nekopara-chat-pairs',
-    banner: '',
+    banner: '/portfolio_photos/nekopara-chat-pairs.svg',
   },
   {
     id: 'nlp-chatbot-first-ai',
@@ -655,7 +633,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: 'First Custom Neural Network AI Model Built from Scratch in PyTorch',
     category: 'AI & Machine Learning',
     client: 'First AI Milestone',
-    year: '2025',
+    year: 'Jun 2025',
     status: 'Milestone',
     stack: ['Python', 'PyTorch', 'NLP', 'Neural Network'],
     summary:
@@ -668,7 +646,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: 'First AI Model • PyTorch',
     repoUrl: 'https://github.com/deriana/nlp_chatbot',
     liveUrl: '#',
-    banner: '',
+    banner: '/portfolio_photos/nlp-chatbot-first-ai.svg',
   },
   {
     id: 'pos-laravel',
@@ -676,7 +654,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: 'Retail Cashier & Sales System with PDF, Excel & Barcode Export',
     category: 'Web & Business',
     client: 'Retail & SME',
-    year: '2025',
+    year: 'Apr 2025',
     status: 'Open Source',
     stack: ['Laravel', 'PHP', 'MySQL', 'DomPDF', 'Excel', 'Barcode'],
     summary:
@@ -697,7 +675,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: 'Cross-Platform Flutter Mobile App with Qibla Compass Utility',
     category: 'Mobile App',
     client: 'Open Source Mobile',
-    year: '2025',
+    year: 'Jan 2025',
     status: 'Open Source',
     stack: ['Flutter', 'Dart', 'Android', 'iOS', 'Compass Sensor'],
     summary:
@@ -718,7 +696,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: 'Personal Portfolio Website & Interactive Hyprland Desktop Simulation',
     category: 'Web & UI',
     client: 'Personal Branding',
-    year: '2026',
+    year: 'Dec 2026',
     status: 'Production',
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Hyprland UI'],
     summary:
@@ -731,30 +709,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: '50+ Commits • Live Workspace',
     repoUrl: 'https://github.com/deriana/hyprland-personal-page',
     liveUrl: '#',
-    banner: '',
-  },
-  {
-    id: 'gov-eis-dashboard',
-    name: 'Executive Information System (EIS)',
-    tagline: 'Read-Only Multi-Database Analytics & Dynamic Executive Dashboard Backend',
-    category: 'Backend & Cloud',
-    client: 'National Government Agency (Confidential)',
-    year: '2026',
-    status: 'Production',
-    nda: true,
-    stack: ['Golang', 'GoFiber', 'PostgreSQL', 'pgx', 'Redis', 'Docker'],
-    summary:
-      'A GoFiber and pgx analytical backend powering a 3-level dynamic executive dashboard across 6 isolated PostgreSQL databases and 5 core government services, complete with Redis caching, thread-safe in-memory fallback, and sensitive-column isolation.',
-    highlights: [
-      'Read-Only Multi-Database Scraping Across 6 PostgreSQL Sources',
-      'Dynamic 3-Level Analytics Hierarchy (Service → Module → Metric Widget)',
-      'YoY Executive KPI Aggregation & Cross-Database FK Lookup',
-      'Redis Cache Layer with In-Memory Fallback & Sensitive Column Filtering',
-    ],
-    metrics: '6 Databases • 5 Services',
-    repoUrl: '',
-    liveUrl: '#',
-    banner: '',
+    banner: '/portfolio_photos/hyprland-personal-os.jpg',
   },
   {
     id: 'public-tte-verification',
@@ -762,7 +717,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: 'Stateless Ed25519 / AES QR Verification & PDF Inspection Service',
     category: 'Backend & Cloud',
     client: 'National Government Agency (Confidential)',
-    year: '2026',
+    year: 'Sep – Dec 2026',
     status: 'Production',
     nda: true,
     stack: ['Golang', 'GoFiber', 'Ed25519 / AES', 'MinIO', 'pdfcpu', 'Altcha', 'React 18'],
@@ -799,53 +754,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: 'Stateless • Ed25519 + MinIO',
     repoUrl: '',
     liveUrl: '#',
-    banner: '',
-  },
-  {
-    id: 'orbiteam-mobile-hris',
-    name: 'Mobile HRIS & Geofenced Attendance API',
-    tagline: 'Java 21 & Spring Boot 4 Backend with gRPC Sync & Real-Time XMPP Notifications',
-    category: 'Enterprise HRIS',
-    client: 'National Government Agency (Confidential)',
-    year: '2026',
-    status: 'Production',
-    nda: true,
-    stack: ['Java 21', 'Spring Boot 4', 'gRPC', 'XMPP', 'PostgreSQL', 'MinIO'],
-    summary:
-      'Enterprise mobile HRIS backend supporting field personnel attendance, overnight standby reward claims, leave approvals, and real-time XMPP push notifications with gRPC master-data synchronization and Keycloak OAuth2/JWT security.',
-    highlights: [
-      'Java 21 & Spring Boot 4 REST + gRPC Microservice Architecture',
-      'Real-Time XMPP Notification Pipeline for Mobile Clients',
-      'Routine & Overnight Standby Attendance Validation Workflows',
-      'Keycloak OAuth2/JWT Authentication & MinIO Media Storage',
-    ],
-    metrics: 'Java 21 • gRPC + XMPP',
-    repoUrl: '',
-    liveUrl: '#',
-    banner: '',
-  },
-  {
-    id: 'gov-identity-owasp-migration',
-    name: 'Identity Cleansing & OWASP NIK Migration',
-    tagline: 'Multi-DB Identity Sync, Keycloak SSO Theme & HMAC-SHA256 Migration Pipelines',
-    category: 'DevOps & Cloud',
-    client: 'National Government Agency (Confidential)',
-    year: '2026',
-    status: 'Production',
-    nda: true,
-    stack: ['Python', 'PostgreSQL', 'Keycloak', 'HMAC-SHA256', 'SQL', 'Docker'],
-    summary:
-      'Large-scale multi-database identity reconciliation, custom Keycloak SSO theming with brute-force lockout notifications, and OWASP-compliant NIK HMAC-SHA256 hashing and re-encryption pipelines with deterministic dry-run and rollback SQL.',
-    highlights: [
-      'Multi-Database Identity Sync & Cleansing Pipelines (150+ Commits)',
-      'OWASP-Compliant NIK HMAC-SHA256 Migration with Rollback SQL',
-      'Custom Keycloak Realm Theme & Lockout Notifier Service',
-      'Automated Dry-Run Verification & Audit Trail Generation',
-    ],
-    metrics: '150+ Commits • Zero Data Loss',
-    repoUrl: '',
-    liveUrl: '#',
-    banner: '',
+    banner: '/portfolio_photos/public-tte-verification.svg',
   },
   {
     id: 'er-osint',
@@ -867,29 +776,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: 'Zero-Dep Core • UU PDP Ready',
     repoUrl: 'https://github.com/nabildzr/er-osint',
     liveUrl: '#',
-    banner: '',
-  },
-  {
-    id: 'kece-run-mobile',
-    name: 'KECE RUN Mobile',
-    tagline: 'Cross-Platform Running & Marathon Community App Built with Expo 57',
-    category: 'Mobile App',
-    client: 'KECE RUN Community',
-    year: '2026',
-    status: 'In Development',
-    stack: ['React Native', 'Expo 57', 'TypeScript', 'React 19', 'WebView'],
-    summary:
-      'Official mobile application for the KECE RUN running and marathon community built with React Native and Expo 57, featuring interactive race route maps, race category guides, mandatory gear checklists, and event history tracking.',
-    highlights: [
-      'Interactive Race Route Map & Long-Distance Safety Notices',
-      'Race Categories, Mandatory Gear & Event History Modules',
-      'Cross-Platform Delivery (Android, iOS & Web via Expo 57)',
-      'Type-Safe React 19 & TypeScript Architecture',
-    ],
-    metrics: 'Expo 57 • React Native',
-    repoUrl: 'https://github.com/Raguna633/kece-run-mobile-fe',
-    liveUrl: '#',
-    banner: '',
+    banner: '/portfolio_photos/er-osint.svg',
   },
   {
     id: 'ai-short-skill-story',
@@ -897,7 +784,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: 'Installable AI Agent Skill for <60s Indonesian Short-Form Storytelling',
     category: 'AI & Machine Learning',
     client: 'Open Source AI Skill',
-    year: '2026',
+    year: 'Dec 2026',
     status: 'Open Source',
     stack: ['Agent Skills', 'Prompt Engineering', 'Markdown', 'LLM Workflow'],
     summary:
@@ -911,7 +798,76 @@ export const PROJECTS: ProjectItem[] = [
     metrics: 'Open Source • Agent Skill',
     repoUrl: 'https://github.com/deriana/ai-short-skill-story',
     liveUrl: '#',
-    banner: '',
+    banner: '/portfolio_photos/ai-short-skill-story.svg',
+  },
+  {
+    id: 'my-entrepreneurship-portal',
+    name: 'Micro-Entrepreneurship & Training Portal',
+    tagline: 'Internal Coaching, Program & Business Development Platform (Confidential)',
+    category: 'Web & Business',
+    client: 'Regional Entrepreneurship Organization (Confidential)',
+    year: 'Jul – Aug 2025',
+    status: 'Production',
+    nda: true,
+    stack: ['Laravel 11', 'PHP', 'MySQL', 'REST API', 'Tailwind CSS'],
+    summary:
+      'An internal Laravel 11 web platform built for an entrepreneurship development organization to manage micro-entrepreneurship training cohorts, participant business profiling, mentorship tracking, and program impact reporting.',
+    highlights: [
+      'Participant Onboarding, Business Profiling & Cohort Management',
+      'Mentorship & Financial Coaching Session Tracking',
+      'Program Milestone Monitoring & Impact Analytics Reporting',
+      'Role-Based Internal Operations Portal Built with Laravel 11',
+    ],
+    metrics: 'Laravel 11 • Internal NDA',
+    repoUrl: '',
+    liveUrl: '#',
+    banner: '/portfolio_photos/entrepreneurship-portal.svg',
+  },
+  {
+    id: 'my-community-census-portal',
+    name: 'Rural & Community Socioeconomic Data System',
+    tagline: 'Village & Community Socioeconomic Data Collection Platform (Confidential)',
+    category: 'GovTech & HRIS',
+    client: 'Regional Community Initiative (Confidential)',
+    year: 'Sep 2026',
+    status: 'Production',
+    nda: true,
+    stack: ['Laravel 12', 'PHP', 'PostgreSQL', 'REST API', 'Tailwind CSS'],
+    summary:
+      'An internal Laravel 12 web system designed for structured community and village-level data collection, centralizing household demographics, socioeconomic indicators, and regional reporting for local administrators.',
+    highlights: [
+      'Structured Village & Household Demographic Data Collection',
+      'Socioeconomic Profiling & Community Needs Assessment',
+      'Regional Aggregation Dashboards & Exportable Audit Reports',
+      'Multi-Tier Access Control & Data Validation Built with Laravel 12',
+    ],
+    metrics: 'Laravel 12 • Internal NDA',
+    repoUrl: '',
+    liveUrl: '#',
+    banner: '/portfolio_photos/community-census-portal.svg',
+  },
+  {
+    id: 'gov-data-migration',
+    name: 'Government Data Migration & Reconciliation Engine',
+    tagline: 'Python ETL, PostgreSQL Schema Migration, LDAP OU & Keycloak SSO Sync (Confidential)',
+    category: 'Backend & Cloud',
+    client: 'National Government Agency (Confidential)',
+    year: 'Sep – Dec 2026',
+    status: 'Production',
+    nda: true,
+    stack: ['Python', 'PostgreSQL', 'SQL', 'LDAP', 'Keycloak', 'MinIO'],
+    summary:
+      'An end-to-end Python data migration and reconciliation suite transferring legacy personnel, career history, leave balances, and regional work-unit records into a modern PostgreSQL, LDAP OU, Keycloak SSO, and MinIO ecosystem — backed by 40+ unit tests and deterministic audit reports.',
+    highlights: [
+      'Multi-Source Legacy ETL (CSV, Excel, GeoJSON & Historical Tables) into PostgreSQL',
+      'Automated LDAP OU Restructuring, NIP Standardization & Keycloak SSO Account Linking',
+      'Production-vs-Raw Reconciliation Diffing, Leave Balance Re-Baselining & MinIO Asset Sync',
+      '40+ Unit Tests with Mock PostgreSQL & Read-Only Verification Guards',
+    ],
+    metrics: '40+ Unit Tests • Zero Data Loss',
+    repoUrl: '',
+    liveUrl: '#',
+    banner: '/portfolio_photos/gov-data-migration.svg',
   },
 ];
 

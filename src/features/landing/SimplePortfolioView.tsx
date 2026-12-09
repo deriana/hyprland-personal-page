@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Disc3, Pause, Play, Search, Volume2, VolumeX } from 'lucide-react';
+import { ArrowUp, Disc3, Pause, Play, Search, Volume2, VolumeX } from 'lucide-react';
 import wallpaperImg from '../../assets/wallpaper.webp';
 import type { ProjectItem } from '../../data/portfolio';
 import type { ThemePalette } from '../../data/themes';
@@ -73,6 +73,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
   const [activeNav, setActiveNav] = useState<NavSectionId>(
     focusHyprlandOnMount ? 'hyprland-os' : 'home'
   );
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [clockText, setClockText] = useState(() => formatClock(new Date()));
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
@@ -188,6 +189,7 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
     const updateActiveOnScroll = () => {
       rafId = 0;
       const { scrollTop, clientHeight, scrollHeight } = rootEl;
+      setShowBackToTop(scrollTop > 420);
       if (scrollTop + clientHeight >= scrollHeight - 40) {
         setActiveNav((prev) => (prev === 'contact' ? prev : 'contact'));
         return;
@@ -472,6 +474,20 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
             </button>
           </div>
         </div>
+      )}
+
+      {showBackToTop && (
+        <button
+          type="button"
+          onClick={() => scrollContainerRef.current?.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label="Back to top"
+          title="Back to top"
+          className={`fixed right-4 sm:right-6 z-40 w-10 h-10 rounded-full border shadow-xl backdrop-blur-md flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
+            currentTrack && !isMobile ? 'bottom-20 sm:bottom-22' : 'bottom-6'
+          } ${neutral.elevated}`}
+        >
+          <ArrowUp className="w-4 h-4" aria-hidden="true" />
+        </button>
       )}
 
       {logoAchievement && (

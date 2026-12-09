@@ -3,19 +3,25 @@ import {
   ArrowLeft,
   ChevronLeft,
   ChevronRight,
-  Code2,
   ExternalLink,
   Grid2X2,
   Rows3,
   Sparkles,
+  ZoomIn,
 } from 'lucide-react';
 import {
   PROJECT_FILTER_CATEGORIES,
+  PROJECT_VISIBILITY_FILTERS,
   PROJECTS,
+  getProjectExternalLinks,
   matchesProjectCategory,
+  matchesProjectVisibility,
   type ProjectFilterCategory,
   type ProjectItem,
+  type ProjectVisibilityFilter,
 } from '../../data/portfolio';
+import { SocialIcon } from '../../shared/components/BrandIcon';
+import { ImageLightbox } from '../../shared/components/ImageLightbox';
 import { ProjectBanner } from '../../shared/components/ProjectBanner';
 import type { ThemePalette } from '../../data/themes';
 
@@ -27,12 +33,16 @@ const CATEGORIES = PROJECT_FILTER_CATEGORIES;
 
 export const MobileProjectsGallery: React.FC<MobileProjectsGalleryProps> = ({ theme }) => {
   const [category, setCategory] = useState<ProjectFilterCategory>('All');
+  const [visibility, setVisibility] = useState<ProjectVisibilityFilter>('All');
   const [layout, setLayout] = useState<'grid' | 'feed'>('grid');
+  const [lightboxOpen, setLightboxOpen] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const filtered = useMemo(() => {
-    return PROJECTS.filter((p) => matchesProjectCategory(p, category));
-  }, [category]);
+    return PROJECTS.filter(
+      (p) => matchesProjectCategory(p, category) && matchesProjectVisibility(p, visibility)
+    );
+  }, [category, visibility]);
 
   const selectedIndex = selectedId
     ? filtered.findIndex((p) => p.id === selectedId)
@@ -45,6 +55,7 @@ export const MobileProjectsGallery: React.FC<MobileProjectsGalleryProps> = ({ th
     const hasNext = selectedIndex < filtered.length - 1;
 
     return (
+      <>
       <div
         className="h-full flex flex-col hypr-window-enter"
         style={{ backgroundColor: 'var(--app-bg)', color: 'var(--card-text)' }}
@@ -93,7 +104,14 @@ export const MobileProjectsGallery: React.FC<MobileProjectsGalleryProps> = ({ th
 
         {/* Scrollable Photo + Info Sheet */}
         <div className="flex-1 overflow-y-auto hypr-scroll">
-          <div className="relative aspect-[16/10] w-full overflow-hidden bg-black/30">
+          <div
+            className={`relative aspect-[16/10] w-full overflow-hidden bg-black/30 ${
+              selectedProject.banner ? 'cursor-zoom-in' : ''
+            }`}
+            onClick={() => {
+              if (selectedProject.banner) setLightboxOpen(true);
+            }}
+          >
             <ProjectBanner
               banner={selectedProject.banner}
               name={selectedProject.name}
@@ -106,6 +124,20 @@ export const MobileProjectsGallery: React.FC<MobileProjectsGalleryProps> = ({ th
                 background: `linear-gradient(to top, ${theme.swatches[0]}ee 0%, transparent 60%)`,
               }}
             />
+            {selectedProject.banner && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setLightboxOpen(true);
+                }}
+                aria-label="Enlarge project image"
+                className="absolute top-3 right-3 inline-flex items-center gap-1 px-2 py-1 rounded-full bg-black/75 border border-white/20 text-white font-mono-code text-[10px]"
+              >
+                <ZoomIn className="w-3 h-3" aria-hidden="true" />
+                <span>Enlarge</span>
+              </button>
+            )}
             <div className="absolute bottom-3 left-3.5 right-3.5">
               <div className="flex items-center gap-1.5 mb-1">
                 <span
@@ -115,7 +147,7 @@ export const MobileProjectsGallery: React.FC<MobileProjectsGalleryProps> = ({ th
                   {selectedProject.status}
                 </span>
                 {selectedProject.nda && (
-                  <span className="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200">
+                  <span className="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded-full bg-amber-950/90 border border-amber-400/50 text-amber-200">
                     NDA
                   </span>
                 )}
@@ -222,38 +254,42 @@ export const MobileProjectsGallery: React.FC<MobileProjectsGalleryProps> = ({ th
                   <ExternalLink className="w-3.5 h-3.5" /> Download PDF
                 </a>
               )}
-              {selectedProject.repoUrl && (
+              {getProjectExternalLinks(selectedProject).map((link, idx) => (
                 <a
-                  href={selectedProject.repoUrl}
+                  key={link.url}
+                  href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 min-w-[130px] py-2.5 rounded-2xl border text-xs font-extrabold flex items-center justify-center gap-1.5 active:scale-95 transition"
-                  style={{
-                    backgroundColor: 'var(--app-surface)',
-                    borderColor: 'var(--card-border)',
-                  }}
+                  style={
+                    idx === 0
+                      ? {
+                          backgroundColor: theme.swatches[3],
+                          borderColor: theme.swatches[3],
+                          color: theme.swatches[0],
+                        }
+                      : {
+                          backgroundColor: 'var(--app-surface)',
+                          borderColor: 'var(--card-border)',
+                        }
+                  }
                 >
-                  <Code2 className="w-3.5 h-3.5" /> Source Code
+                  <SocialIcon platform={link.platform} className="w-3.5 h-3.5" />
+                  <span>{link.label}</span>
+                  <ExternalLink className="w-3 h-3 opacity-80" />
                 </a>
-              )}
-              {selectedProject.liveUrl && selectedProject.liveUrl !== '#' && (
-                <a
-                  href={selectedProject.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 min-w-[130px] py-2.5 rounded-2xl text-xs font-extrabold flex items-center justify-center gap-1.5 active:scale-95 transition"
-                  style={{
-                    backgroundColor: theme.swatches[3],
-                    color: theme.swatches[0],
-                  }}
-                >
-                  <ExternalLink className="w-3.5 h-3.5" /> Live Demo
-                </a>
-              )}
+              ))}
             </div>
           </div>
         </div>
       </div>
+      <ImageLightbox
+        src={lightboxOpen && selectedProject.banner ? selectedProject.banner : null}
+        alt={selectedProject.name}
+        title={`${selectedProject.name} — ${selectedProject.category} (${selectedProject.year})`}
+        onClose={() => setLightboxOpen(false)}
+      />
+      </>
     );
   }
 
@@ -320,6 +356,32 @@ export const MobileProjectsGallery: React.FC<MobileProjectsGalleryProps> = ({ th
                 }}
               >
                 {cat}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="flex items-center gap-1.5">
+          {PROJECT_VISIBILITY_FILTERS.map((vis) => {
+            const active = visibility === vis;
+            return (
+              <button
+                key={vis}
+                onClick={() => setVisibility(vis)}
+                className="px-2.5 py-1 rounded-full text-[10px] font-bold transition active:scale-95"
+                style={{
+                  backgroundColor: active
+                    ? vis === 'NDA'
+                      ? '#451a03'
+                      : theme.swatches[2]
+                    : 'var(--app-surface)',
+                  color: active ? (vis === 'NDA' ? '#fde68a' : '#fff') : 'var(--card-text)',
+                  border: `1px solid ${
+                    active ? (vis === 'NDA' ? '#f59e0b80' : theme.swatches[2]) : 'var(--card-border)'
+                  }`,
+                }}
+              >
+                {vis}
               </button>
             );
           })}
@@ -399,7 +461,7 @@ export const MobileProjectsGallery: React.FC<MobileProjectsGalleryProps> = ({ th
                   />
                   <div className="absolute top-2.5 right-2.5 flex items-center gap-1.5">
                     {project.nda && (
-                      <span className="px-2 py-0.5 rounded-full text-[9px] font-mono-code font-bold bg-amber-500/25 border border-amber-400/40 text-amber-200">
+                      <span className="px-2 py-0.5 rounded-full text-[9px] font-mono-code font-bold bg-amber-950/90 border border-amber-400/50 text-amber-200">
                         NDA
                       </span>
                     )}

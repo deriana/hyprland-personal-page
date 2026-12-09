@@ -243,16 +243,43 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = R
                     </div>
                   </div>
 
-                  {/* Center: Clock */}
+                  {/* Center: Time | Workspace Pills | Date */}
                   <div
-                    title="System Clock & Calendar"
-                    className="group/tip relative md:absolute md:left-1/2 md:-translate-x-1/2 px-3 py-1 rounded-full flex items-center gap-1.5 backdrop-blur-md tabular-nums"
+                    title="Workspaces, System Clock & Calendar"
+                    className="group/tip relative md:absolute md:left-1/2 md:-translate-x-1/2 px-2.5 py-1 rounded-full flex items-center gap-1.5 backdrop-blur-md tabular-nums"
                     style={{
                       backgroundColor: hypr.barBg,
                       color: hypr.text,
                     }}
                   >
-                    <span className="font-bold">{clockText}</span>
+                    <span className="font-bold px-0.5">{clockText}</span>
+                    <span
+                      className="w-px h-2.5 opacity-20"
+                      style={{ backgroundColor: 'currentColor' }}
+                      aria-hidden="true"
+                    />
+                    <span className="inline-flex items-center gap-1 px-0.5" aria-hidden="true">
+                      <span
+                        className="w-5 h-2 rounded-full"
+                        style={{
+                          backgroundColor: theme.swatches[3],
+                          boxShadow: `0 0 8px ${theme.swatches[3]}88`,
+                        }}
+                      />
+                      <span
+                        className="w-2 h-2 rounded-full"
+                        style={{
+                          backgroundColor: isLight
+                            ? 'rgba(0, 0, 0, 0.25)'
+                            : 'rgba(255, 255, 255, 0.28)',
+                        }}
+                      />
+                    </span>
+                    <span
+                      className="hidden sm:block w-px h-2.5 opacity-20"
+                      style={{ backgroundColor: 'currentColor' }}
+                      aria-hidden="true"
+                    />
                     <Calendar className="w-3 h-3 opacity-70 hidden sm:inline" />
                     <span className="opacity-75 hidden sm:inline">Tue, Dec 8</span>
                     <span
@@ -263,7 +290,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = R
                         borderColor: `color-mix(in srgb, ${theme.swatches[3]} 35%, transparent)`,
                       }}
                     >
-                      System Clock &amp; Date
+                      Workspaces, Clock &amp; Date
                     </span>
                   </div>
 

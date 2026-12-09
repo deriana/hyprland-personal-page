@@ -32,6 +32,14 @@ const INITIAL_PROCS: ProcRow[] = [
   { pid: 17746, program: 'pipewire', command: '/usr/bin/pipewire', user: 'dery+', mem: '16M', cpu: 0.8 },
   { pid: 11729, program: 'fish', command: '/usr/bin/fish', user: 'dery+', mem: '12M', cpu: 0.4 },
   { pid: 6769, program: 'claude', command: 'claude --tui', user: 'dery+', mem: '202M', cpu: 0.7 },
+  { pid: 4120, program: 'ollama', command: 'ollama serve', user: 'dery+', mem: '2.4G', cpu: 3.4 },
+  { pid: 2218, program: 'dockerd', command: '/usr/bin/dockerd -H fd://', user: 'root', mem: '148M', cpu: 1.3 },
+  { pid: 14902, program: 'gopls', command: 'gopls -mode=stdio', user: 'dery+', mem: '412M', cpu: 1.5 },
+  { pid: 15110, program: 'node', command: 'vite --port 5173', user: 'dery+', mem: '164M', cpu: 1.1 },
+  { pid: 1284, program: 'postgres', command: '/usr/lib/postgresql/bin/postgres', user: 'postgres', mem: '96M', cpu: 0.6 },
+  { pid: 1812, program: 'waybar', command: 'waybar -c ~/.config/waybar', user: 'dery+', mem: '38M', cpu: 0.5 },
+  { pid: 1844, program: 'swaync', command: 'swaync --style', user: 'dery+', mem: '24M', cpu: 0.3 },
+  { pid: 1905, program: 'swww-d', command: 'swww-daemon --format xrgb', user: 'dery+', mem: '64M', cpu: 0.2 },
 ];
 
 const MATRIX_CHARS =
@@ -328,6 +336,7 @@ export const TerminalRiceWorkspace: React.FC<TerminalRiceWorkspaceProps> = ({
       {/* LEFT PANE: btop System Monitor */}
       <section
         onMouseDown={() => setFocusedPane('btop')}
+        onMouseEnter={() => setFocusedPane('btop')}
         aria-label="btop system monitor terminal"
         style={getPaneStyle('btop')}
         className="h-full rounded-xl border-[2px] backdrop-blur-[5px] p-2.5 flex flex-col gap-1.5 font-mono-code text-[10px] sm:text-[11px] leading-tight overflow-hidden select-none transition-all duration-200"
@@ -498,7 +507,7 @@ export const TerminalRiceWorkspace: React.FC<TerminalRiceWorkspaceProps> = ({
 
             {/* Net */}
             <div
-              className="rounded-lg border p-2 shrink-0 space-y-1"
+              className="rounded-lg border p-2 flex-1 flex flex-col justify-between min-h-0"
               style={{ borderColor: `color-mix(in srgb, ${theme.swatches[2]} 45%, transparent)` }}
             >
               <div className="flex items-center justify-between text-[10px]">
@@ -507,13 +516,40 @@ export const TerminalRiceWorkspace: React.FC<TerminalRiceWorkspaceProps> = ({
                 </span>
                 <span className="opacity-75">&lt;- b wlan0 -&gt;</span>
               </div>
-              <div className="flex items-center justify-between text-[10px]">
-                <span className="opacity-75">▼ download</span>
-                <span className="font-bold text-emerald-300">{netDown.toFixed(2)} KiB/s</span>
+
+              <div className="space-y-1.5 my-1">
+                <div className="flex items-center justify-between text-[10px]">
+                  <span className="opacity-75">▼ download</span>
+                  <span className="font-bold text-emerald-300">{netDown.toFixed(2)} KiB/s</span>
+                </div>
+                <div className="h-5 flex items-end gap-[2px]">
+                  {cpuHistory.slice(-18).map((v, i) => (
+                    <span
+                      key={`rx-${i}`}
+                      className="flex-1 rounded-t-[1px] bg-emerald-400/75 transition-all duration-300"
+                      style={{ height: `${Math.max(15, Math.min(100, v + ((i * 11) % 30)))}%` }}
+                    />
+                  ))}
+                </div>
+
+                <div className="flex items-center justify-between text-[10px] pt-0.5">
+                  <span className="opacity-75">▲ upload</span>
+                  <span className="font-bold text-sky-300">{netUp.toFixed(2)} KiB/s</span>
+                </div>
+                <div className="h-5 flex items-end gap-[2px]">
+                  {cpuHistory.slice(-18).map((v, i) => (
+                    <span
+                      key={`tx-${i}`}
+                      className="flex-1 rounded-t-[1px] bg-sky-400/75 transition-all duration-300"
+                      style={{ height: `${Math.max(12, Math.min(100, (v * 0.7) + ((i * 7) % 25)))}%` }}
+                    />
+                  ))}
+                </div>
               </div>
-              <div className="flex items-center justify-between text-[10px]">
-                <span className="opacity-75">▲ upload</span>
-                <span className="font-bold text-sky-300">{netUp.toFixed(2)} KiB/s</span>
+
+              <div className="flex items-center justify-between text-[9.5px] opacity-70 pt-1 border-t border-white/10">
+                <span>Total: 1.84 GiB / 612 MiB</span>
+                <span>192.168.1.42</span>
               </div>
             </div>
           </div>
@@ -576,6 +612,7 @@ export const TerminalRiceWorkspace: React.FC<TerminalRiceWorkspaceProps> = ({
         {/* TOP-RIGHT PANE: cmatrix */}
         <section
           onMouseDown={() => setFocusedPane('cmatrix')}
+          onMouseEnter={() => setFocusedPane('cmatrix')}
           aria-label="cmatrix terminal"
           style={getPaneStyle('cmatrix')}
           className="relative h-full rounded-xl border-[2px] backdrop-blur-[5px] overflow-hidden transition-all duration-200"
@@ -589,6 +626,7 @@ export const TerminalRiceWorkspace: React.FC<TerminalRiceWorkspaceProps> = ({
         {/* BOTTOM-RIGHT PANE: cava */}
         <section
           onMouseDown={() => setFocusedPane('cava')}
+          onMouseEnter={() => setFocusedPane('cava')}
           aria-label="cava audio visualizer terminal"
           style={getPaneStyle('cava')}
           className="relative h-full rounded-xl border-[2px] backdrop-blur-[5px] overflow-hidden transition-all duration-200"

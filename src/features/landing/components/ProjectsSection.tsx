@@ -2,10 +2,13 @@ import React, { useMemo, useState } from 'react';
 import { ArrowRight, Search, X } from 'lucide-react';
 import {
   PROJECT_FILTER_CATEGORIES,
+  PROJECT_VISIBILITY_FILTERS,
   PROJECTS,
   matchesProjectCategory,
+  matchesProjectVisibility,
   type ProjectFilterCategory,
   type ProjectItem,
+  type ProjectVisibilityFilter,
 } from '../../../data/portfolio';
 import { ProjectBanner } from '../../../shared/components/ProjectBanner';
 import { SpotlightCard } from '../../../shared/components/SpotlightCard';
@@ -27,12 +30,23 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   onSelectProject,
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<ProjectFilterCategory>('All');
+  const [visibilityFilter, setVisibilityFilter] = useState<ProjectVisibilityFilter>('All');
   const [searchQuery, setSearchQuery] = useState('');
 
   const categoryCounts = useMemo(() => {
     const counts = {} as Record<ProjectFilterCategory, number>;
     for (const cat of PROJECT_FILTER_CATEGORIES) {
-      counts[cat] = PROJECTS.filter((p) => matchesProjectCategory(p, cat)).length;
+      counts[cat] = PROJECTS.filter(
+        (p) => matchesProjectCategory(p, cat) && matchesProjectVisibility(p, visibilityFilter)
+      ).length;
+    }
+    return counts;
+  }, [visibilityFilter]);
+
+  const visibilityCounts = useMemo(() => {
+    const counts = {} as Record<ProjectVisibilityFilter, number>;
+    for (const vis of PROJECT_VISIBILITY_FILTERS) {
+      counts[vis] = PROJECTS.filter((p) => matchesProjectVisibility(p, vis)).length;
     }
     return counts;
   }, []);
@@ -41,6 +55,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
     const q = searchQuery.trim().toLowerCase();
     return PROJECTS.filter((project) => {
       if (!matchesProjectCategory(project, selectedCategory)) return false;
+      if (!matchesProjectVisibility(project, visibilityFilter)) return false;
       if (!q) return true;
       return (
         project.name.toLowerCase().includes(q) ||
@@ -49,7 +64,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
         project.stack.some((tech) => tech.toLowerCase().includes(q))
       );
     });
-  }, [selectedCategory, searchQuery]);
+  }, [selectedCategory, visibilityFilter, searchQuery]);
 
   const totalProjectPages = Math.max(1, Math.ceil(filteredProjects.length / PROJECTS_PER_PAGE));
   const safePage = Math.min(projectPage, totalProjectPages);
@@ -63,6 +78,11 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
     onPageChange(1);
   };
 
+  const handleVisibilityChange = (vis: ProjectVisibilityFilter) => {
+    setVisibilityFilter(vis);
+    onPageChange(1);
+  };
+
   const handleSearchChange = (value: string) => {
     setSearchQuery(value);
     onPageChange(1);
@@ -70,6 +90,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 
   const handleResetFilters = () => {
     setSelectedCategory('All');
+    setVisibilityFilter('All');
     setSearchQuery('');
     onPageChange(1);
   };
@@ -102,62 +123,118 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
         </span>
       </div>
 
-      {/* Category Filter Pills & Search */}
-      <div className="glass-surface rounded-2xl p-3 sm:p-4 mb-8 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div
-          className="flex flex-wrap items-center gap-1.5"
-          role="tablist"
-          aria-label="Filter projects by category"
-        >
-          {PROJECT_FILTER_CATEGORIES.map((cat) => {
-            const isActive = selectedCategory === cat;
-            return (
-              <button
-                key={cat}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => handleCategoryChange(cat)}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-medium border transition-all duration-150 cursor-pointer ${
-                  isActive
-                    ? neutral.primaryBtn
-                    : `${neutral.elevated} hover:border-white/25`
-                }`}
-              >
-                <span>{cat}</span>
-                <span
-                  className={`font-mono-code text-[10px] tabular-nums px-1.5 py-0.5 rounded-full ${
-                    isActive ? 'bg-black/15 text-current' : 'bg-white/5 opacity-75'
+      {/* Category Filter Pills, Visibility & Search */}
+      <div className="glass-surface rounded-2xl p-3 sm:p-4 mb-8 flex flex-col gap-3">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div
+            className="flex flex-wrap items-center gap-1.5"
+            role="tablist"
+            aria-label="Filter projects by category"
+          >
+            {PROJECT_FILTER_CATEGORIES.map((cat) => {
+              const isActive = selectedCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => handleCategoryChange(cat)}
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-medium border transition-all duration-150 cursor-pointer ${
+                    isActive
+                      ? neutral.primaryBtn
+                      : `${neutral.elevated} hover:border-white/25`
                   }`}
                 >
-                  {categoryCounts[cat]}
-                </span>
+                  <span>{cat}</span>
+                  <span
+                    className={`font-mono-code text-[10px] tabular-nums px-1.5 py-0.5 rounded-full ${
+                      isActive ? 'bg-black/15 text-current' : 'bg-white/5 opacity-75'
+                    }`}
+                  >
+                    {categoryCounts[cat]}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="relative w-full lg:w-64 shrink-0">
+            <Search
+              className={`w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none ${neutral.textMuted}`}
+              aria-hidden="true"
+            />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => handleSearchChange(e.target.value)}
+              placeholder="Filter by tech, name..."
+              aria-label="Search projects"
+              className={`w-full pl-9 pr-8 py-2 rounded-full text-[12px] border outline-none transition-colors ${neutral.elevated} focus:border-white/30`}
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => handleSearchChange('')}
+                aria-label="Clear search"
+                className={`absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 rounded-full hover:bg-white/10 cursor-pointer ${neutral.textMuted}`}
+              >
+                <X className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
-            );
-          })}
+            )}
+          </div>
         </div>
 
-        <div className="relative w-full lg:w-64 shrink-0">
-          <Search
-            className={`w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none ${neutral.textMuted}`}
-            aria-hidden="true"
-          />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => handleSearchChange(e.target.value)}
-            placeholder="Filter by tech, name..."
-            aria-label="Search projects"
-            className={`w-full pl-9 pr-8 py-2 rounded-full text-[12px] border outline-none transition-colors ${neutral.elevated} focus:border-white/30`}
-          />
-          {searchQuery && (
+        <div
+          className={`flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t ${
+            isLight ? 'border-black/10' : 'border-white/10'
+          }`}
+        >
+          <div className="flex flex-wrap items-center gap-2">
+            <span className={`font-mono-code text-[11px] uppercase tracking-wider ${neutral.textMuted}`}>
+              Scope
+            </span>
+            <div
+              className={`inline-flex items-center gap-1 p-1 rounded-full border ${
+                isLight ? 'border-black/10 bg-black/[0.03]' : 'border-white/10 bg-black/20'
+              }`}
+              role="group"
+              aria-label="Filter projects by visibility"
+            >
+              {PROJECT_VISIBILITY_FILTERS.map((vis) => {
+                const isActive = visibilityFilter === vis;
+                return (
+                  <button
+                    key={vis}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => handleVisibilityChange(vis)}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium transition-all cursor-pointer ${
+                      isActive
+                        ? vis === 'NDA'
+                          ? 'bg-amber-950/90 text-amber-200 border border-amber-400/50'
+                          : neutral.primaryBtn
+                        : `${neutral.textSecondary} hover:opacity-100`
+                    }`}
+                  >
+                    <span>{vis}</span>
+                    <span className="font-mono-code text-[10px] opacity-75 tabular-nums">
+                      {visibilityCounts[vis]}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {(selectedCategory !== 'All' || visibilityFilter !== 'All' || searchQuery) && (
             <button
               type="button"
-              onClick={() => handleSearchChange('')}
-              aria-label="Clear search"
-              className={`absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 rounded-full hover:bg-white/10 cursor-pointer ${neutral.textMuted}`}
+              onClick={handleResetFilters}
+              className={`inline-flex items-center gap-1 text-[11px] font-mono-code px-2.5 py-1 rounded-full border transition-colors cursor-pointer ${neutral.elevated}`}
             >
-              <X className="w-3.5 h-3.5" aria-hidden="true" />
+              <X className="w-3 h-3" aria-hidden="true" />
+              <span>Reset</span>
             </button>
           )}
         </div>
@@ -212,7 +289,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                 </div>
                 <div className="absolute top-3 right-3 flex items-center gap-1.5">
                   {project.nda && (
-                    <span className="px-2.5 py-1 rounded-full bg-amber-500/20 md:backdrop-blur-md border border-amber-400/40 font-mono-code text-[10px] font-semibold text-amber-200 uppercase tracking-wider">
+                    <span className="px-2.5 py-1 rounded-full bg-amber-950/90 md:backdrop-blur-md border border-amber-400/50 font-mono-code text-[10px] font-semibold text-amber-200 uppercase tracking-wider">
                       NDA
                     </span>
                   )}
