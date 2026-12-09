@@ -856,7 +856,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                     {clockText}
                   </span>
                   <div
-                    className="px-2.5 py-1 rounded-full flex items-center gap-1.5 backdrop-blur-md border max-w-[140px]"
+                    className="px-2.5 py-1 rounded-full flex items-center gap-1.5 border max-w-[140px]"
                     style={{
                       backgroundColor: 'rgba(12, 12, 16, 0.78)',
                       borderColor: 'rgba(255, 255, 255, 0.12)',
@@ -898,7 +898,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                     {clockText}
                   </div>
                   <div
-                    className="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[9px] font-bold backdrop-blur-md"
+                    className="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[9px] font-bold"
                     style={{
                       backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 65%, transparent)`,
                       color: theme.swatches[4],
@@ -910,7 +910,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
 
                 {/* Mobile Profile Card */}
                 <div
-                  className="rounded-2xl overflow-hidden border backdrop-blur-xl"
+                  className="rounded-2xl overflow-hidden border"
                   style={{
                     backgroundColor: hypr.cardBg,
                     borderColor: isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.12)',
@@ -970,7 +970,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                 {/* Mobile 2-Col Widgets: Music + Weather */}
                 <div className="grid grid-cols-2 gap-2">
                   <div
-                    className="rounded-2xl p-2.5 flex flex-col justify-between gap-2 border relative overflow-hidden backdrop-blur-xl"
+                    className="rounded-2xl p-2.5 flex flex-col justify-between gap-2 border relative overflow-hidden"
                     style={{
                       backgroundColor: hypr.cardBg,
                       borderColor: isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.12)',
@@ -996,7 +996,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                   </div>
 
                   <div
-                    className="rounded-2xl p-2.5 flex flex-col justify-between gap-1.5 border backdrop-blur-xl"
+                    className="rounded-2xl p-2.5 flex flex-col justify-between gap-1.5 border"
                     style={{
                       backgroundColor: hypr.cardBg,
                       borderColor: isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.12)',
@@ -1020,7 +1020,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
 
                 {/* Mobile Social Links Row */}
                 <div
-                  className="rounded-2xl p-2 grid grid-cols-4 gap-1.5 border backdrop-blur-xl"
+                  className="rounded-2xl p-2 grid grid-cols-4 gap-1.5 border"
                   style={{
                     backgroundColor: hypr.cardBg,
                     borderColor: isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.12)',
@@ -1048,7 +1048,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                   ].map((app) => (
                     <div key={app.label} className="flex flex-col items-center gap-1">
                       <div
-                        className="w-10 h-10 rounded-xl flex items-center justify-center shadow-md backdrop-blur-md"
+                        className="w-10 h-10 rounded-xl flex items-center justify-center shadow-md"
                         style={{
                           backgroundColor: app.accent ? theme.swatches[3] : hypr.cardBg,
                           color: app.accent ? theme.swatches[0] : hypr.text,
@@ -1071,7 +1071,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
 
                 {/* Mobile Compact Palette Row */}
                 <div
-                  className="rounded-2xl p-2 flex items-center justify-between gap-1.5 border backdrop-blur-xl"
+                  className="rounded-2xl p-2 flex items-center justify-between gap-1.5 border"
                   style={{
                     backgroundColor: hypr.cardBg,
                     borderColor: isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.12)',
@@ -1122,7 +1122,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                 {/* Mobile Smartphone Floating Bottom Dock */}
                 <div className="pt-1">
                   <div
-                    className="mx-auto max-w-[240px] rounded-2xl px-2 py-1.5 grid grid-cols-4 gap-1 backdrop-blur-xl border shadow-xl"
+                    className="mx-auto max-w-[240px] rounded-2xl px-2 py-1.5 grid grid-cols-4 gap-1 border shadow-xl"
                     style={{
                       backgroundColor: hypr.barBg,
                       borderColor: isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.12)',

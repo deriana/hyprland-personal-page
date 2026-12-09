@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Download, Globe, MapPin, RefreshCw, Terminal } from 'lucide-react';
 import avatarImg from '../../../assets/avatar.webp';
 import { PROFILE } from '../../../data/portfolio';
@@ -6,6 +6,7 @@ import { SocialIcon } from '../../../shared/components/BrandIcon';
 import { SkeletonImage } from '../../../shared/components/Skeletons';
 import { SpotlightCard } from '../../../shared/components/SpotlightCard';
 import {
+  HELLO_SNIPPETS,
   pickRandomAzuki,
   pickRandomProfilePhoto,
   type NavSectionId,
@@ -13,8 +14,52 @@ import {
   type PreviewMediaState,
 } from '../data/landingData';
 
+const TypewriterHello: React.FC = () => {
+  const [helloText, setHelloText] = useState(HELLO_SNIPPETS[0]);
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    let snippetIdx = 0;
+    let charIdx = HELLO_SNIPPETS[0].length;
+    let deleting = true;
+    let timeoutId: number;
+
+    const tick = () => {
+      const current = HELLO_SNIPPETS[snippetIdx];
+      if (!deleting) {
+        charIdx += 1;
+        setHelloText(current.slice(0, charIdx));
+        if (charIdx >= current.length) {
+          deleting = true;
+          timeoutId = window.setTimeout(tick, 1600);
+          return;
+        }
+        timeoutId = window.setTimeout(tick, 55);
+      } else {
+        charIdx -= 1;
+        setHelloText(current.slice(0, Math.max(0, charIdx)));
+        if (charIdx <= 0) {
+          deleting = false;
+          snippetIdx = (snippetIdx + 1) % HELLO_SNIPPETS.length;
+          timeoutId = window.setTimeout(tick, 320);
+          return;
+        }
+        timeoutId = window.setTimeout(tick, 28);
+      }
+    };
+
+    timeoutId = window.setTimeout(tick, 1800);
+    return () => window.clearTimeout(timeoutId);
+  }, []);
+
+  return <span>{helloText}</span>;
+};
+
 interface HeroSectionProps {
-  helloText: string;
   activeWallpaper: string;
   isLight: boolean;
   neutral: NeutralTokens;
@@ -24,7 +69,6 @@ interface HeroSectionProps {
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
-  helloText,
   activeWallpaper,
   isLight,
   neutral,
@@ -46,7 +90,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <span
               className={`inline-flex items-center gap-1 min-h-[20px] font-mono-code text-[13px] font-medium tracking-wide ${neutral.accentText}`}
             >
-              <span>{helloText}</span>
+              <TypewriterHello />
               <span
                 className={`inline-block w-[7px] h-[14px] terminal-cursor ${
                   isLight ? 'bg-[#18181B]' : 'bg-[#E4E4E7]'

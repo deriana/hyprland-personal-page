@@ -28,7 +28,6 @@ const ProjectDetailModal = lazy(() =>
 );
 import {
   formatClock,
-  HELLO_SNIPPETS,
   type HyprTokens,
   type NavSectionId,
   type NeutralTokens,
@@ -76,7 +75,6 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
   );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [clockText, setClockText] = useState(() => formatClock(new Date()));
-  const [helloText, setHelloText] = useState(HELLO_SNIPPETS[0]);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [cvModalOpen, setCvModalOpen] = useState(false);
   const [projectPage, setProjectPage] = useState<number>(1);
@@ -161,45 +159,6 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
   }, [selectedProject, previewMedia, cvModalOpen]);
 
   useEffect(() => {
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
-    let snippetIdx = 0;
-    let charIdx = HELLO_SNIPPETS[0].length;
-    let deleting = true;
-    let timeoutId: number;
-
-    const tick = () => {
-      const current = HELLO_SNIPPETS[snippetIdx];
-      if (!deleting) {
-        charIdx += 1;
-        setHelloText(current.slice(0, charIdx));
-        if (charIdx >= current.length) {
-          deleting = true;
-          timeoutId = window.setTimeout(tick, 1600);
-          return;
-        }
-        timeoutId = window.setTimeout(tick, 55);
-      } else {
-        charIdx -= 1;
-        setHelloText(current.slice(0, Math.max(0, charIdx)));
-        if (charIdx <= 0) {
-          deleting = false;
-          snippetIdx = (snippetIdx + 1) % HELLO_SNIPPETS.length;
-          timeoutId = window.setTimeout(tick, 320);
-          return;
-        }
-        timeoutId = window.setTimeout(tick, 28);
-      }
-    };
-
-    timeoutId = window.setTimeout(tick, 1800);
-    return () => window.clearTimeout(timeoutId);
-  }, []);
-
-  useEffect(() => {
     const timer = window.setInterval(() => {
       setClockText(formatClock(new Date()));
     }, 15_000);
@@ -218,10 +177,13 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
       'contact',
     ];
 
+    let rafId = 0;
+
     const updateActiveOnScroll = () => {
+      rafId = 0;
       const { scrollTop, clientHeight, scrollHeight } = rootEl;
       if (scrollTop + clientHeight >= scrollHeight - 40) {
-        setActiveNav('contact');
+        setActiveNav((prev) => (prev === 'contact' ? prev : 'contact'));
         return;
       }
 
@@ -237,12 +199,20 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
         }
       }
 
-      setActiveNav(current);
+      setActiveNav((prev) => (prev === current ? prev : current));
+    };
+
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(updateActiveOnScroll);
     };
 
     updateActiveOnScroll();
-    rootEl.addEventListener('scroll', updateActiveOnScroll, { passive: true });
-    return () => rootEl.removeEventListener('scroll', updateActiveOnScroll);
+    rootEl.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      rootEl.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
   const handleProjectPageChange = (nextPage: number) => {
@@ -348,7 +318,6 @@ export const SimplePortfolioView: React.FC<SimplePortfolioViewProps> = ({
 
         <main className="flex-1">
           <HeroSection
-            helloText={helloText}
             activeWallpaper={activeWallpaper}
             isLight={isLight}
             neutral={neutral}

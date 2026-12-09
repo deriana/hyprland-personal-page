@@ -21,6 +21,10 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
   const [spotlight, setSpotlight] = useState({ x: 0, y: 0, active: false });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches) {
+      onMouseMove?.(e);
+      return;
+    }
     const rect = cardRef.current?.getBoundingClientRect();
     if (rect) {
       setSpotlight({
