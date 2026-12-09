@@ -186,7 +186,9 @@ export const DesktopWidgets: React.FC<DesktopWidgetsProps> = ({
           }}
           title="Triple-click for Unix Epoch"
           className={`pointer-events-auto cursor-pointer font-black tracking-tight leading-none tabular-nums drop-shadow-[0_6px_24px_rgba(0,0,0,0.45)] transition-transform active:scale-95 ${
-            unixMode ? 'text-4xl lg:text-5xl font-mono-code' : 'text-6xl lg:text-[76px]'
+            unixMode
+              ? 'text-4xl lg:text-5xl font-mono-code'
+              : 'text-5xl lg:text-[76px] [@media(max-height:760px)]:text-5xl'
           }`}
           style={{
             color: theme.swatches[4],
@@ -206,8 +208,8 @@ export const DesktopWidgets: React.FC<DesktopWidgetsProps> = ({
       </div>
 
       {/* LEFT WIDGET STACK */}
-      <div className="hidden md:block fixed left-0 top-14 bottom-16 pl-4 pr-8 pb-6 w-[292px] z-10 pointer-events-none overflow-y-auto no-scrollbar">
-        <div className="flex flex-col gap-2.5 w-[244px] pointer-events-auto">
+      <div className="hidden md:block fixed left-0 top-12 bottom-14 pl-3.5 pr-6 pb-4 w-[284px] z-10 pointer-events-none overflow-y-auto no-scrollbar">
+        <div className="flex flex-col gap-2.5 w-[244px] pointer-events-auto origin-top-left [@media(max-height:840px)]:scale-[0.88] [@media(max-height:730px)]:scale-[0.78] [@media(max-height:640px)]:scale-[0.70]">
           {/* 1. Profile Card */}
         <div className="rice-card overflow-hidden shrink-0">
           <div className="h-20 relative overflow-hidden">
@@ -579,7 +581,8 @@ export const DesktopWidgets: React.FC<DesktopWidgetsProps> = ({
       </div>
 
       {/* RIGHT WIDGET STACK */}
-      <div className="hidden lg:flex flex-col items-end gap-2.5 fixed right-4 top-14 w-[244px] z-10 pointer-events-auto">
+      <div className="hidden lg:block fixed right-0 top-12 bottom-14 pr-3.5 pl-6 pb-4 w-[284px] z-10 pointer-events-none overflow-y-auto no-scrollbar">
+        <div className="flex flex-col items-end gap-2.5 w-[244px] ml-auto pointer-events-auto origin-top-right [@media(max-height:840px)]:scale-[0.88] [@media(max-height:730px)]:scale-[0.78] [@media(max-height:640px)]:scale-[0.70]">
         {/* Weather Widget (Live Geolocation + Open-Meteo) */}
         <div className="rice-card p-3 w-full">
           <div
@@ -754,6 +757,7 @@ export const DesktopWidgets: React.FC<DesktopWidgetsProps> = ({
             <Mail className="w-3 h-3" />
             <span>{PROFILE.email}</span>
           </button>
+        </div>
         </div>
       </div>
     </>

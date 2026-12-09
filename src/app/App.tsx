@@ -843,8 +843,10 @@ export function App() {
 
       {/* Floating Hyprland Dock (Bottom Center — auto-hides when maximized, reveals on bottom mouse hover) */}
       <div
-        className={`fixed left-1/2 -translate-x-1/2 z-[60] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          hasMaximizedWindow || activeWorkspace === 2 ? 'bottom-3' : 'bottom-14'
+        className={`fixed left-1/2 -translate-x-1/2 z-[60] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] [@media(max-height:740px)]:scale-90 origin-bottom ${
+          hasMaximizedWindow || activeWorkspace === 2
+            ? 'bottom-3'
+            : 'bottom-14 [@media(max-height:740px)]:bottom-10'
         } ${
           isDockHidden ? 'translate-y-24 opacity-0 pointer-events-none' : 'translate-y-0 opacity-100'
         }`}

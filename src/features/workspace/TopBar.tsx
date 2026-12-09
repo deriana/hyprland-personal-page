@@ -131,7 +131,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           <span>Apps</span>
         </button>
 
-        <div className="hidden sm:flex items-center gap-1 pl-1.5 pr-2 py-0.5 rounded-full hover:bg-white/10 transition max-w-[230px] relative">
+        <div className="hidden sm:flex items-center gap-1 pl-1.5 pr-2 py-0.5 rounded-full hover:bg-white/10 transition max-w-[150px] lg:max-w-[220px] relative">
           <button
             onClick={onTogglePlay}
             className="p-0.5 rounded-full hover:bg-white/15 transition cursor-pointer shrink-0"
@@ -259,7 +259,7 @@ export const TopBar: React.FC<TopBarProps> = ({
         />
 
         <span className="font-mono-code tracking-tight px-1">{timeStr}</span>
-        <span className="hidden md:inline-flex items-center gap-1 opacity-80 pr-1.5">
+        <span className="hidden xl:inline-flex items-center gap-1 opacity-80 pr-1.5">
           <CalendarIcon className="w-3 h-3" />
           {dateStr}
         </span>

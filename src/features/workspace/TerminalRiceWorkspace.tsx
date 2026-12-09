@@ -360,7 +360,7 @@ export const TerminalRiceWorkspace: React.FC<TerminalRiceWorkspaceProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-[1.1fr_1.4fr] gap-2.5 items-center">
             {/* CPU Sparkline */}
-            <div className="h-14 flex items-end gap-0.5 px-1 py-1 rounded bg-black/20">
+            <div className="h-10 xl:h-14 flex items-end gap-0.5 px-1 py-1 rounded bg-black/20">
               {cpuHistory.map((val, idx) => (
                 <div
                   key={idx}

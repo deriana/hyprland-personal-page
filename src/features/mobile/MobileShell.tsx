@@ -306,7 +306,7 @@ export const MobileShell: React.FC<MobileShellProps> = ({
                   style={{ borderColor: 'var(--card)' }}
                 />
               </div>
-              <div className="pt-7 min-w-0">
+              <div className="pt-9 min-w-0">
                 <h2 className="text-sm font-black truncate">{PROFILE.fullName}</h2>
                 <p className="text-[11px] opacity-75 truncate">{PROFILE.role}</p>
               </div>

@@ -949,7 +949,7 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = (
                         />
                         <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-black" />
                       </div>
-                      <div className="min-w-0 pt-6 pb-0.5">
+                      <div className="min-w-0 pt-7 pb-0.5">
                         <p className="text-[11px] font-extrabold truncate leading-tight">
                           {PROFILE.fullName}
                         </p>
