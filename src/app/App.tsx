@@ -706,110 +706,105 @@ export function App() {
             onResetSession={handleResetSession}
           />
 
-      {/* Hyprland Workspace Slider: Workspace 1 (Desktop) <-> Workspace 2 (Terminal) */}
-      <div className="fixed inset-0 z-10 overflow-hidden pointer-events-none">
-        <div
-          className={`flex w-[200%] h-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
-            activeWorkspace === 2 ? '-translate-x-1/2' : 'translate-x-0'
-          }`}
-        >
-          {/* Workspace 1: Desktop Widgets & Windows */}
-          <div
-            className={`relative w-1/2 h-full shrink-0 ${
-              activeWorkspace === 1 ? 'pointer-events-auto' : 'pointer-events-none'
-            }`}
-          >
-            {showWidgets && (
-              <DesktopWidgets
-                theme={theme}
-                wallpaperUrl={customWallpaperUrl}
-                onSelectTheme={handleSelectTheme}
-                onUndoTheme={handleUndoTheme}
-                canUndoTheme={themeHistory.length > 1}
-                onOpenApp={openApp}
-                onSyncWallpaperPalette={handleSyncWallpaperPalette}
-              />
-            )}
+      {/* Workspace 1: Desktop Widgets & Windows */}
+      <div
+        className={`fixed inset-0 z-10 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
+          activeWorkspace === 1
+            ? 'translate-x-0 pointer-events-auto'
+            : '-translate-x-full pointer-events-none'
+        }`}
+      >
+        {showWidgets && (
+          <DesktopWidgets
+            theme={theme}
+            wallpaperUrl={customWallpaperUrl}
+            onSelectTheme={handleSelectTheme}
+            onUndoTheme={handleUndoTheme}
+            canUndoTheme={themeHistory.length > 1}
+            onOpenApp={openApp}
+            onSyncWallpaperPalette={handleSyncWallpaperPalette}
+          />
+        )}
 
-            {/* Windows Layer (Workspace 1) */}
-            {windows
-              .filter((w) => w.workspace === 1)
-              .map((win) => (
-                <HyprWindow
-                  key={win.id}
-                  win={win}
-                  isActive={win.zIndex === highestZ}
-                  theme={theme}
-                  onFocus={() => focusWindow(win.id)}
-                  onClose={() =>
-                    setWindows((prev) => prev.filter((w) => w.id !== win.id))
-                  }
-                  onMinimize={() =>
-                    setWindows((prev) =>
-                      prev.map((w) =>
-                        w.id === win.id ? { ...w, isMinimized: true } : w
-                      )
-                    )
-                  }
-                  onToggleMaximize={() =>
-                    setWindows((prev) =>
-                      prev.map((w) =>
-                        w.id === win.id ? { ...w, isMaximized: !w.isMaximized } : w
-                      )
-                    )
-                  }
-                  onToggleFloating={() =>
-                    setWindows((prev) =>
-                      prev.map((w) =>
-                        w.id === win.id ? { ...w, isFloating: !w.isFloating } : w
-                      )
-                    )
-                  }
-                  onMove={(x, y) =>
-                    setWindows((prev) =>
-                      prev.map((w) => (w.id === win.id ? { ...w, x, y } : w))
-                    )
-                  }
-                  onResize={(width, height) =>
-                    setWindows((prev) =>
-                      prev.map((w) => (w.id === win.id ? { ...w, width, height } : w))
-                    )
-                  }
-                >
-                  <Suspense fallback={<HyprWindowSkeleton appId={win.appId} />}>
-                    {win.appId === 'terminal' && (
-                      <TerminalApp
-                        theme={theme}
-                        onOpenApp={openApp}
-                        onSelectWorkspace={setActiveWorkspace}
-                        onSelectTheme={handleSelectTheme}
-                      />
-                    )}
-                    {win.appId === 'files' && (
-                      <FileManagerApp theme={theme} onOpenApp={openApp} />
-                    )}
-                    {win.appId === 'about' && (
-                      <AboutApp theme={theme} wallpaperUrl={customWallpaperUrl} onOpenApp={openApp} />
-                    )}
-                    {win.appId === 'projects' && (
-                      <ProjectsApp theme={theme} isMaximized={win.isMaximized} />
-                    )}
-                    {win.appId === 'resume' && <ResumeApp theme={theme} />}
-                    {win.appId === 'contact' && <ContactApp theme={theme} />}
-                  </Suspense>
-                </HyprWindow>
-              ))}
-          </div>
+        {/* Windows Layer (Workspace 1) */}
+        {windows
+          .filter((w) => w.workspace === 1)
+          .map((win) => (
+            <HyprWindow
+              key={win.id}
+              win={win}
+              isActive={win.zIndex === highestZ}
+              theme={theme}
+              onFocus={() => focusWindow(win.id)}
+              onClose={() =>
+                setWindows((prev) => prev.filter((w) => w.id !== win.id))
+              }
+              onMinimize={() =>
+                setWindows((prev) =>
+                  prev.map((w) =>
+                    w.id === win.id ? { ...w, isMinimized: true } : w
+                  )
+                )
+              }
+              onToggleMaximize={() =>
+                setWindows((prev) =>
+                  prev.map((w) =>
+                    w.id === win.id ? { ...w, isMaximized: !w.isMaximized } : w
+                  )
+                )
+              }
+              onToggleFloating={() =>
+                setWindows((prev) =>
+                  prev.map((w) =>
+                    w.id === win.id ? { ...w, isFloating: !w.isFloating } : w
+                  )
+                )
+              }
+              onMove={(x, y) =>
+                setWindows((prev) =>
+                  prev.map((w) => (w.id === win.id ? { ...w, x, y } : w))
+                )
+              }
+              onResize={(width, height) =>
+                setWindows((prev) =>
+                  prev.map((w) => (w.id === win.id ? { ...w, width, height } : w))
+                )
+              }
+            >
+              <Suspense fallback={<HyprWindowSkeleton appId={win.appId} />}>
+                {win.appId === 'terminal' && (
+                  <TerminalApp
+                    theme={theme}
+                    onOpenApp={openApp}
+                    onSelectWorkspace={setActiveWorkspace}
+                    onSelectTheme={handleSelectTheme}
+                  />
+                )}
+                {win.appId === 'files' && (
+                  <FileManagerApp theme={theme} onOpenApp={openApp} />
+                )}
+                {win.appId === 'about' && (
+                  <AboutApp theme={theme} wallpaperUrl={customWallpaperUrl} onOpenApp={openApp} />
+                )}
+                {win.appId === 'projects' && (
+                  <ProjectsApp theme={theme} isMaximized={win.isMaximized} />
+                )}
+                {win.appId === 'resume' && <ResumeApp theme={theme} />}
+                {win.appId === 'contact' && <ContactApp theme={theme} />}
+              </Suspense>
+            </HyprWindow>
+          ))}
+      </div>
 
-          {/* Workspace 2: Full Terminal Rice (btop + cmatrix + cava) */}
-          <div
-            className={`relative w-1/2 h-full shrink-0 ${
-              activeWorkspace === 2 ? 'pointer-events-auto' : 'pointer-events-none'
-            }`}
-          >
-            <TerminalRiceWorkspace theme={theme} isPlaying={isPlaying} />
-          </div>
-        </div>
+      {/* Workspace 2: Full Terminal Rice (btop + cmatrix + cava) */}
+      <div
+        className={`fixed inset-0 z-20 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
+          activeWorkspace === 2
+            ? 'translate-x-0 pointer-events-auto'
+            : 'translate-x-full pointer-events-none'
+        }`}
+      >
+        <TerminalRiceWorkspace theme={theme} isPlaying={isPlaying} />
       </div>
 
       {/* Floating Hyprland Dock (Bottom Center — auto-hides when maximized, reveals on bottom mouse hover) */}

@@ -332,7 +332,7 @@ export const TerminalRiceWorkspace: React.FC<TerminalRiceWorkspaceProps> = ({
   };
 
   return (
-    <div className="fixed inset-x-3 top-12 bottom-16 z-20 grid grid-cols-1 lg:grid-cols-2 gap-2.5 pointer-events-auto">
+    <div className="fixed inset-x-3 top-12 bottom-3 z-20 grid grid-cols-1 lg:grid-cols-2 gap-2.5 pointer-events-auto">
       {/* LEFT PANE: btop System Monitor */}
       <section
         onMouseDown={() => setFocusedPane('btop')}

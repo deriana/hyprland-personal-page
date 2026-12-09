@@ -41,6 +41,7 @@ import avatarImg from '../../../assets/avatar.webp';
 import { PROFILE } from '../../../data/portfolio';
 import type { ThemePalette } from '../../../data/themes';
 import { SocialIcon } from '../../../shared/components/BrandIcon';
+import { readStorage, writeStorage } from '../../../shared/utils/storage';
 import type { MusicTrack } from '../../workspace/MusicModal';
 import { pickRandomAzuki, type HyprTokens, type NeutralTokens } from '../data/landingData';
 
@@ -74,6 +75,14 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = R
   onBootToOs,
 }) => {
   const [azukiAvatar] = useState<string>(() => pickRandomAzuki());
+  const [previewWorkspace, setPreviewWorkspace] = useState<1 | 2>(() =>
+    readStorage<number>('hypr_workspace', 1) === 2 ? 2 : 1
+  );
+  const handleSelectPreviewWorkspace = (e: React.MouseEvent, ws: 1 | 2) => {
+    e.stopPropagation();
+    setPreviewWorkspace(ws);
+    writeStorage('hypr_workspace', ws);
+  };
   return (          <section id="hyprland-os" className="scroll-mt-24 max-w-[1200px] mx-auto px-6 py-16 lg:py-24">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
               <div className="flex flex-col gap-3 max-w-2xl">
@@ -258,22 +267,33 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = R
                       style={{ backgroundColor: 'currentColor' }}
                       aria-hidden="true"
                     />
-                    <span className="inline-flex items-center gap-1 px-0.5" aria-hidden="true">
-                      <span
-                        className="w-5 h-2 rounded-full"
-                        style={{
-                          backgroundColor: theme.swatches[3],
-                          boxShadow: `0 0 8px ${theme.swatches[3]}88`,
-                        }}
-                      />
-                      <span
-                        className="w-2 h-2 rounded-full"
-                        style={{
-                          backgroundColor: isLight
-                            ? 'rgba(0, 0, 0, 0.25)'
-                            : 'rgba(255, 255, 255, 0.28)',
-                        }}
-                      />
+                    <span className="inline-flex items-center gap-1 px-0.5">
+                      {([1, 2] as const).map((ws) => {
+                        const isActive = previewWorkspace === ws;
+                        return (
+                          <button
+                            key={ws}
+                            type="button"
+                            onClick={(e) => handleSelectPreviewWorkspace(e, ws)}
+                            aria-label={`Preview Workspace ${ws}`}
+                            className={`h-2 rounded-full transition-all duration-200 cursor-pointer ${
+                              isActive ? 'w-5' : 'w-2 hover:opacity-90'
+                            }`}
+                            style={
+                              isActive
+                                ? {
+                                    backgroundColor: theme.swatches[3],
+                                    boxShadow: `0 0 8px ${theme.swatches[3]}88`,
+                                  }
+                                : {
+                                    backgroundColor: isLight
+                                      ? 'rgba(0, 0, 0, 0.25)'
+                                      : 'rgba(255, 255, 255, 0.28)',
+                                  }
+                            }
+                          />
+                        );
+                      })}
                     </span>
                     <span
                       className="hidden sm:block w-px h-2.5 opacity-20"
@@ -355,6 +375,207 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = R
                   </div>
                 </div>
 
+                {previewWorkspace === 2 ? (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 flex-1 min-h-[380px] font-mono-code text-[8px] leading-tight">
+                    {/* Left: Full Mini btop */}
+                    <div
+                      className="rounded-xl border p-2 backdrop-blur-md flex flex-col gap-1.5"
+                      style={{
+                        backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 65%, transparent)`,
+                        borderColor: theme.swatches[3],
+                        color: hypr.text,
+                      }}
+                    >
+                      <div className="flex items-center justify-between text-[7.5px] opacity-80">
+                        <span><b className="text-rose-400">¹</b>cpu <b className="text-rose-400">²</b>menu preset *</span>
+                        <span>23:03:27  BAT <span className="text-emerald-400">●</span> 100%  0.00W  2000ms</span>
+                      </div>
+
+                      {/* CPU + GPU Box */}
+                      <div className="rounded-lg border border-white/15 p-1.5 grid grid-cols-[1.05fr_0.95fr] gap-2">
+                        <div className="flex flex-col justify-between gap-1">
+                          <div className="flex justify-between text-[7.5px]">
+                            <span style={{ color: theme.swatches[3] }}>i5-10210U</span>
+                            <span className="opacity-70">17%</span>
+                          </div>
+                          <div className="h-5 flex items-end gap-[1.5px]">
+                            {[34, 48, 38, 62, 54, 46, 70, 58, 42, 50, 66, 44, 52, 38, 48, 42].map((v, i) => (
+                              <span
+                                key={i}
+                                className="flex-1 rounded-t-[1px]"
+                                style={{ height: `${v}%`, backgroundColor: theme.swatches[3], opacity: 0.8 }}
+                              />
+                            ))}
+                          </div>
+                          <div className="text-[7px] opacity-80">
+                            GPU <span className="text-amber-300">■■■■■■■■</span>···· 54% <span className="text-sky-300">1.64W</span>
+                          </div>
+                        </div>
+                        <div className="flex flex-col justify-between text-[7px]">
+                          <div className="flex justify-between opacity-80">
+                            <span>CPU</span>
+                            <span>2.4 GHz · 59°C</span>
+                          </div>
+                          <div className="grid grid-cols-2 gap-x-2 gap-y-0.5">
+                            <span>C0 16% 56°C</span><span>C1 14% 57°C</span>
+                            <span>C2 18% 58°C</span><span>C3 20% 59°C</span>
+                            <span>C4 22% 56°C</span><span>C5 17% 57°C</span>
+                            <span>C6 17% 58°C</span><span>C7 15% 59°C</span>
+                          </div>
+                          <div className="text-right opacity-70">Load avg: 2.81 2.63 1.60</div>
+                        </div>
+                      </div>
+
+                      {/* Bottom Split: Mem/Disks/Net + Proc */}
+                      <div className="grid grid-cols-[0.88fr_1.12fr] gap-1.5 flex-1 min-h-0">
+                        <div className="flex flex-col gap-1.5 min-h-0">
+                          <div className="rounded-lg border border-white/15 p-1.5 grid grid-cols-2 gap-1.5">
+                            <div className="space-y-1">
+                              <div className="flex justify-between text-[7.5px]"><span><b className="text-rose-400">³</b>mem</span><span>15.2G</span></div>
+                              <div><div className="flex justify-between text-[7px]"><span>Used</span><span>7.89G</span></div><div className="h-1 rounded bg-amber-400/80 w-3/4" /></div>
+                              <div><div className="flex justify-between text-[7px]"><span>Avail</span><span>7.37G</span></div><div className="h-1 rounded bg-yellow-400/75 w-1/2" /></div>
+                              <div><div className="flex justify-between text-[7px]"><span>Cache</span><span>8.46G</span></div><div className="h-1 rounded bg-sky-400/80 w-4/5" /></div>
+                              <div><div className="flex justify-between text-[7px]"><span>Free</span><span>432M</span></div><div className="h-1 rounded bg-emerald-400/80 w-1/5" /></div>
+                            </div>
+                            <div className="space-y-1">
+                              <div className="flex justify-between text-[7.5px]"><span>disks</span><span>IO</span></div>
+                              <div><div className="flex justify-between text-[7px]"><span>root</span><span>234G</span></div><div className="h-1 rounded bg-rose-400/80 w-4/5" /></div>
+                              <div><div className="flex justify-between text-[7px]"><span>swap</span><span>15G</span></div><div className="h-1 rounded bg-rose-400/60 w-1/6" /></div>
+                              <div><div className="flex justify-between text-[7px]"><span>home</span><span>234G</span></div><div className="h-1 rounded bg-rose-400/80 w-3/4" /></div>
+                              <div><div className="flex justify-between text-[7px]"><span>srv</span><span>234G</span></div><div className="h-1 rounded bg-rose-400/70 w-1/3" /></div>
+                            </div>
+                          </div>
+
+                          <div className="rounded-lg border border-white/15 p-1.5 flex-1 flex flex-col justify-between">
+                            <div className="flex justify-between text-[7.5px]">
+                              <span><b className="text-rose-400">⁴</b>net</span>
+                              <span className="opacity-70">&lt;- b wlan0 -&gt;</span>
+                            </div>
+                            <div className="space-y-1">
+                              <div className="flex justify-between text-[7px]"><span className="opacity-75">▼ download</span><span className="text-emerald-300 font-bold">5.34 KiB/s</span></div>
+                              <div className="h-2.5 flex items-end gap-[1.5px]">
+                                {[35, 55, 40, 70, 45, 80, 50, 65, 38, 72, 48, 60].map((v, i) => (
+                                  <span key={i} className="flex-1 bg-emerald-400/75 rounded-t-[1px]" style={{ height: `${v}%` }} />
+                                ))}
+                              </div>
+                              <div className="flex justify-between text-[7px]"><span className="opacity-75">▲ upload</span><span className="text-sky-300 font-bold">6.93 KiB/s</span></div>
+                              <div className="h-2.5 flex items-end gap-[1.5px]">
+                                {[28, 45, 62, 35, 52, 40, 68, 44, 58, 36, 50, 42].map((v, i) => (
+                                  <span key={i} className="flex-1 bg-sky-400/75 rounded-t-[1px]" style={{ height: `${v}%` }} />
+                                ))}
+                              </div>
+                            </div>
+                            <div className="flex justify-between text-[6.5px] opacity-65 pt-0.5 border-t border-white/10">
+                              <span>1.84 GiB / 612 MiB</span>
+                              <span>192.168.1.42</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="rounded-lg border border-white/15 p-1.5 flex flex-col justify-between overflow-hidden">
+                          <div className="flex justify-between text-[7.5px] mb-0.5">
+                            <span><b className="text-rose-400">⁵</b>proc <span className="opacity-70">filter</span></span>
+                            <span className="opacity-70">reverse · tree</span>
+                          </div>
+                          <div className="grid grid-cols-[26px_46px_1fr_28px_24px] gap-1 text-[7px] opacity-75 border-b border-white/10 pb-0.5">
+                            <span>Pid</span><span>Prog</span><span>Cmd</span><span className="text-right">Mem</span><span className="text-right">Cpu</span>
+                          </div>
+                          <div className="space-y-[2px] flex-1 overflow-hidden py-0.5">
+                            {[
+                              ['16266', 'spotify', '/opt/spotify', '582M', '8.3'],
+                              ['7744', 'firefox', '/usr/lib/ff', '908M', '6.1'],
+                              ['16118', 'spotify', '/opt/spotify', '870M', '4.7'],
+                              ['19386', 'cava', 'cava', '17M', '2.5'],
+                              ['1694', 'Hyprland', '--wayland', '186M', '2.8'],
+                              ['949', 'k3s-serv', '/usr/bin/k3s', '706M', '1.6'],
+                              ['8259', 'qs', 'qs -c sekaipo', '186M', '1.4'],
+                              ['10029', 'Isolated', '/usr/lib/ff', '788M', '1.2'],
+                              ['18667', 'kitty', 'kitty --fish', '42M', '2.2'],
+                              ['19359', 'cmatrix', 'cmatrix -b', '3.4M', '1.1'],
+                              ['7303', 'btop', 'btop --utf', '19M', '1.9'],
+                              ['4120', 'ollama', 'ollama serve', '2.4G', '3.4'],
+                              ['2218', 'dockerd', 'dockerd', '148M', '1.3'],
+                              ['14902', 'gopls', 'gopls -stdio', '412M', '1.5'],
+                            ].map(([pid, prog, cmd, mem, cpu]) => (
+                              <div
+                                key={pid}
+                                className={`grid grid-cols-[26px_46px_1fr_28px_24px] gap-1 px-0.5 rounded text-[7px] ${
+                                  pid === '10029' ? 'bg-rose-700/85 text-white font-bold' : 'opacity-85'
+                                }`}
+                              >
+                                <span className="opacity-70">{pid}</span>
+                                <span className="truncate font-semibold">{prog}</span>
+                                <span className="truncate opacity-70">{cmd}</span>
+                                <span className="text-right">{mem}</span>
+                                <span className="text-right">{cpu}</span>
+                              </div>
+                            ))}
+                          </div>
+                          <div className="flex justify-between text-[6.5px] opacity-65 pt-0.5 border-t border-white/10">
+                            <span>↑ select · ↵ info · k kill</span>
+                            <span>22/378</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Right: Dense Static cmatrix + cava */}
+                    <div className="grid grid-rows-2 gap-2.5">
+                      <div
+                        className="rounded-xl border p-2.5 backdrop-blur-md relative overflow-hidden flex flex-col justify-between"
+                        style={{
+                          backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 58%, transparent)`,
+                          borderColor: `color-mix(in srgb, ${theme.swatches[2]} 45%, transparent)`,
+                          color: theme.swatches[3],
+                        }}
+                      >
+                        <div className="grid grid-cols-14 gap-x-1 gap-y-0.5 text-[9px] leading-[1.15] text-center select-none my-auto">
+                          {[
+                            ['テ','ヤ','オ','シ','ク','マ','ワ','カ','サ','タ','ナ','ハ','ラ','ン'],
+                            ['ス','ン','ン','レ','ソ','リ','サ','キ','シ','チ','ニ','ヒ','リ','ア'],
+                            ['ト','ク','ヴ','ン','ネ','ル','ト','ク','ス','ツ','ヌ','フ','ル','イ'],
+                            ['ル','ス','ラ','ハ','ヤ','レ','ホ','ケ','セ','テ','ネ','ヘ','レ','ウ'],
+                            ['フ','0','キ','ミ','8','0','4','コ','ソ','ト','ノ','ホ','ロ','エ'],
+                            ['ト','7','1','9','2','6','3','5','1','8','4','2','9','0'],
+                          ].map((row, rIdx) =>
+                            row.map((ch, cIdx) => (
+                              <span
+                                key={`${rIdx}-${cIdx}`}
+                                style={{
+                                  color: rIdx === 5 && cIdx % 3 === 0 ? '#ffffff' : theme.swatches[3],
+                                  opacity: 0.25 + ((rIdx + (cIdx % 4)) * 0.12),
+                                }}
+                              >
+                                {ch}
+                              </span>
+                            ))
+                          )}
+                        </div>
+                        <span className="absolute top-1.5 right-2.5 text-[8px] opacity-45">cmatrix</span>
+                      </div>
+                      <div
+                        className="rounded-xl border p-2.5 backdrop-blur-md relative flex flex-col justify-end"
+                        style={{
+                          backgroundColor: `color-mix(in srgb, ${theme.swatches[0]} 58%, transparent)`,
+                          borderColor: `color-mix(in srgb, ${theme.swatches[2]} 45%, transparent)`,
+                          color: hypr.text,
+                        }}
+                      >
+                        <span className="absolute top-1.5 right-2.5 text-[8px] opacity-45">cava · idle</span>
+                        <div className="h-24 flex items-end gap-1">
+                          {[16, 28, 44, 36, 62, 78, 52, 42, 74, 60, 48, 68, 40, 56, 30, 46, 72, 58, 38, 64, 50, 34, 24, 18].map((v, i) => (
+                            <span
+                              key={i}
+                              className="flex-1 rounded-t-[2px]"
+                              style={{ height: `${v}%`, backgroundColor: theme.swatches[3], opacity: 0.85 }}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                <>
                 {/* Mini 3-Column Desktop Widgets + Center Clock */}
                 <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 flex-1">
                   {/* Left Column Widgets */}
@@ -874,6 +1095,8 @@ export const WorkspacePreviewSection: React.FC<WorkspacePreviewSectionProps> = R
                     <span className="sm:hidden text-[10px] opacity-85">Tap to Enter Workspace</span>
                   </div>
                 </div>
+                </>
+                )}
               </div>
               )}
 
