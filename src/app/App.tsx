@@ -710,10 +710,11 @@ export function App() {
       {/* Workspace 1: DevOps & AI Lab (journalctl + k9s + nano yaml) */}
       <div
         className={`fixed inset-0 z-20 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
-          activeWorkspace === 1
-            ? 'translate-x-0 pointer-events-auto'
-            : '-translate-x-full pointer-events-none'
+          activeWorkspace === 1 ? 'pointer-events-auto' : 'pointer-events-none'
         }`}
+        style={{
+          transform: activeWorkspace === 1 ? 'translate3d(0, 0, 0)' : 'translate3d(-100%, 0, 0)',
+        }}
       >
         <DevopsAiWorkspace theme={theme} />
       </div>
@@ -721,12 +722,16 @@ export function App() {
       {/* Workspace 2: Desktop Widgets & Windows (Center Homepage) */}
       <div
         className={`fixed inset-0 z-10 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
-          activeWorkspace === 2
-            ? 'translate-x-0 pointer-events-auto'
-            : activeWorkspace < 2
-              ? 'translate-x-full pointer-events-none'
-              : '-translate-x-full pointer-events-none'
+          activeWorkspace === 2 ? 'pointer-events-auto' : 'pointer-events-none'
         }`}
+        style={{
+          transform:
+            activeWorkspace === 2
+              ? 'translate3d(0, 0, 0)'
+              : activeWorkspace < 2
+                ? 'translate3d(100%, 0, 0)'
+                : 'translate3d(-100%, 0, 0)',
+        }}
       >
         {showWidgets && (
           <DesktopWidgets
@@ -740,9 +745,9 @@ export function App() {
           />
         )}
 
-        {/* Windows Layer (Workspace 1) */}
+        {/* Windows Layer (Workspace 2) */}
         {windows
-          .filter((w) => w.workspace === 1)
+          .filter((w) => w.workspace === 2)
           .map((win) => (
             <HyprWindow
               key={win.id}
@@ -813,10 +818,11 @@ export function App() {
       {/* Workspace 3: Full Terminal Rice (btop + cmatrix + cava) */}
       <div
         className={`fixed inset-0 z-20 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
-          activeWorkspace === 3
-            ? 'translate-x-0 pointer-events-auto'
-            : 'translate-x-full pointer-events-none'
+          activeWorkspace === 3 ? 'pointer-events-auto' : 'pointer-events-none'
         }`}
+        style={{
+          transform: activeWorkspace === 3 ? 'translate3d(0, 0, 0)' : 'translate3d(100%, 0, 0)',
+        }}
       >
         <TerminalRiceWorkspace theme={theme} isPlaying={isPlaying} />
       </div>
