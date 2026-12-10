@@ -282,25 +282,22 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                   className="w-full h-full object-cover"
                   loading="lazy"
                 />
-                <div className="absolute top-3 left-3">
-                  <span className="px-2.5 py-1 rounded-full bg-black/80 md:bg-black/70 md:backdrop-blur-md border border-white/15 font-mono-code text-[11px] text-white">
-                    {project.category}
+                {project.nda && (
+                  <span className="absolute top-3 right-3 px-2 py-0.5 rounded-md bg-amber-950/90 border border-amber-400/50 font-mono-code text-[10px] font-semibold text-amber-200 uppercase tracking-wider">
+                    NDA
                   </span>
-                </div>
-                <div className="absolute top-3 right-3 flex items-center gap-1.5">
-                  {project.nda && (
-                    <span className="px-2.5 py-1 rounded-full bg-amber-950/90 md:backdrop-blur-md border border-amber-400/50 font-mono-code text-[10px] font-semibold text-amber-200 uppercase tracking-wider">
-                      NDA
-                    </span>
-                  )}
-                  <span className="px-2.5 py-1 rounded-full bg-black/80 md:bg-black/70 md:backdrop-blur-md border border-white/15 font-mono-code text-[11px] tabular-nums text-zinc-200">
-                    {project.year}
-                  </span>
-                </div>
+                )}
               </div>
 
               <div className="p-5 sm:p-6 flex flex-col gap-3 min-w-0">
                 <div className="min-w-0">
+                  <p
+                    className={`font-mono-code text-[11px] uppercase tracking-wider mb-2 ${neutral.textMuted}`}
+                  >
+                    {project.category}
+                    <span aria-hidden="true" className="mx-1.5 opacity-50">/</span>
+                    <span className="tabular-nums normal-case tracking-normal">{project.year}</span>
+                  </p>
                   <h3 className={`text-[19px] leading-[26px] font-semibold break-words ${neutral.textHighlight}`}>
                     {project.name}
                   </h3>

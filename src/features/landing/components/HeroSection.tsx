@@ -140,15 +140,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
           {/* Small Metadata */}
           <div
-            className={`flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 font-mono-code text-[11px] ${neutral.textMuted}`}
+            className={`flex flex-col items-start sm:flex-row sm:flex-wrap sm:items-center gap-x-4 gap-y-1.5 pt-3 font-mono-code text-[12px] ${neutral.textMuted}`}
           >
             <span className="inline-flex items-center gap-1.5">
               <MapPin className="w-[14px] h-[14px]" aria-hidden="true" />
               <span>Based in Indonesia</span>
             </span>
-            <span aria-hidden="true">/</span>
+            <span aria-hidden="true" className="hidden sm:inline">/</span>
             <span>Backend &amp; AI engineering</span>
-            <span aria-hidden="true">/</span>
+            <span aria-hidden="true" className="hidden sm:inline">/</span>
             <span>Linux &amp; Cloud Infrastructure</span>
           </div>
         </div>

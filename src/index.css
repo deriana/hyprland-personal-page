@@ -55,13 +55,18 @@ body {
   color: var(--ink);
 }
 
-.font-mono-code,
 .font-display {
   font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
 }
 
+/* Labels, tags, metadata and code snippets are monospace everywhere,
+   not only inside the Hyprland workspace section. */
+.font-mono-code {
+  font-family: 'JetBrainsMono Nerd Font', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-variant-ligatures: none;
+}
+
 .hypr-section,
-.hypr-section .font-mono-code,
 .hypr-section .font-display {
   font-family: 'JetBrainsMono Nerd Font', ui-monospace, SFMono-Regular, monospace;
 }
