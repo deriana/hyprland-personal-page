@@ -22,7 +22,7 @@ Deryana Maruf is a Backend, DevOps & AI Systems Engineer based in Indonesia (WIB
 - **Linux Server Incident Response & Web Defacement Hardening:** Security investigation, forensic cleanup, and server hardening case study.
 - **Government Core Data Hub:** Central transaction and data exchange backbone across 5 microservices.
 - **Ruriru Companion:** Open-source Live2D AI desktop companion built with Tauri v2 and Rust.
-- **Nekopara Qwen 2.5 3B & Ruriru Qwen 2.5 3B LoRA:** Fine-tuned local LLMs and speech/chat datasets published on Hugging Face.
+- **Nekopara LLM Persona & Ruriru Qwen 2.5 3B LoRA:** Fine-tuned local LLMs and speech/chat datasets published on Hugging Face. Nekopara LLM Persona is a multi-persona character chat model on Qwen 2.5 7B/3B. It uses emotion tags, and its v4 release adds memory of earlier conversation turns, checked with a custom eval suite and blind A/B tests.
 - **Enterprise HRIS Platform:** Headless HRIS backend API (Laravel 12) and React 19 TypeScript SPA.
 - **Hyprland Personal OS Portfolio:** Personal portfolio website with an interactive Hyprland Wayland desktop simulation (`/workspace`).
 
